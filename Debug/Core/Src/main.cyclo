@@ -1,0 +1,4 @@
+../Core/Src/main.c:67:17:MT6701_ReadRaw14	3
+../Core/Src/main.c:89:5:main	4
+../Core/Src/main.c:171:6:SystemClock_Config	4
+../Core/Src/main.c:221:6:Error_Handler	1

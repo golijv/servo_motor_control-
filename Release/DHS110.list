@@ -1,0 +1,3816 @@
+
+DHS110.elf:     file format elf32-littlearm
+
+Sections:
+Idx Name          Size      VMA       LMA       File off  Algn
+  0 .isr_vector   0000010c  08000000  08000000  00001000  2**0
+                  CONTENTS, ALLOC, LOAD, READONLY, DATA
+  1 .text         000024b0  0800010c  0800010c  0000110c  2**2
+                  CONTENTS, ALLOC, LOAD, READONLY, CODE
+  2 .rodata       0000002c  080025bc  080025bc  000035bc  2**0
+                  CONTENTS, ALLOC, LOAD, READONLY, DATA
+  3 .ARM.extab    00000000  080025e8  080025e8  0000400c  2**0
+                  CONTENTS
+  4 .ARM          00000000  080025e8  080025e8  0000400c  2**0
+                  CONTENTS
+  5 .preinit_array 00000000  080025e8  080025e8  0000400c  2**0
+                  CONTENTS, ALLOC, LOAD, DATA
+  6 .init_array   00000004  080025e8  080025e8  000035e8  2**2
+                  CONTENTS, ALLOC, LOAD, READONLY, DATA
+  7 .fini_array   00000004  080025ec  080025ec  000035ec  2**2
+                  CONTENTS, ALLOC, LOAD, READONLY, DATA
+  8 .data         0000000c  20000000  080025f0  00004000  2**2
+                  CONTENTS, ALLOC, LOAD, DATA
+  9 .bss          00000184  2000000c  080025fc  0000400c  2**2
+                  ALLOC
+ 10 ._user_heap_stack 00000600  20000190  080025fc  00004190  2**0
+                  ALLOC
+ 11 .ARM.attributes 00000029  00000000  00000000  0000400c  2**0
+                  CONTENTS, READONLY
+ 12 .comment      00000043  00000000  00000000  00004035  2**0
+                  CONTENTS, READONLY
+ 13 .debug_frame  000000bc  00000000  00000000  00004078  2**2
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+
+Disassembly of section .text:
+
+0800010c <__do_global_dtors_aux>:
+ 800010c:	b510      	push	{r4, lr}
+ 800010e:	4c05      	ldr	r4, [pc, #20]	@ (8000124 <__do_global_dtors_aux+0x18>)
+ 8000110:	7823      	ldrb	r3, [r4, #0]
+ 8000112:	b933      	cbnz	r3, 8000122 <__do_global_dtors_aux+0x16>
+ 8000114:	4b04      	ldr	r3, [pc, #16]	@ (8000128 <__do_global_dtors_aux+0x1c>)
+ 8000116:	b113      	cbz	r3, 800011e <__do_global_dtors_aux+0x12>
+ 8000118:	4804      	ldr	r0, [pc, #16]	@ (800012c <__do_global_dtors_aux+0x20>)
+ 800011a:	f3af 8000 	nop.w
+ 800011e:	2301      	movs	r3, #1
+ 8000120:	7023      	strb	r3, [r4, #0]
+ 8000122:	bd10      	pop	{r4, pc}
+ 8000124:	2000000c 	.word	0x2000000c
+ 8000128:	00000000 	.word	0x00000000
+ 800012c:	080025a4 	.word	0x080025a4
+
+08000130 <frame_dummy>:
+ 8000130:	b508      	push	{r3, lr}
+ 8000132:	4b03      	ldr	r3, [pc, #12]	@ (8000140 <frame_dummy+0x10>)
+ 8000134:	b11b      	cbz	r3, 800013e <frame_dummy+0xe>
+ 8000136:	4903      	ldr	r1, [pc, #12]	@ (8000144 <frame_dummy+0x14>)
+ 8000138:	4803      	ldr	r0, [pc, #12]	@ (8000148 <frame_dummy+0x18>)
+ 800013a:	f3af 8000 	nop.w
+ 800013e:	bd08      	pop	{r3, pc}
+ 8000140:	00000000 	.word	0x00000000
+ 8000144:	20000010 	.word	0x20000010
+ 8000148:	080025a4 	.word	0x080025a4
+
+0800014c <__aeabi_fmul>:
+ 800014c:	f04f 0cff 	mov.w	ip, #255	@ 0xff
+ 8000150:	ea1c 52d0 	ands.w	r2, ip, r0, lsr #23
+ 8000154:	bf1e      	ittt	ne
+ 8000156:	ea1c 53d1 	andsne.w	r3, ip, r1, lsr #23
+ 800015a:	ea92 0f0c 	teqne	r2, ip
+ 800015e:	ea93 0f0c 	teqne	r3, ip
+ 8000162:	d06f      	beq.n	8000244 <__aeabi_fmul+0xf8>
+ 8000164:	441a      	add	r2, r3
+ 8000166:	ea80 0c01 	eor.w	ip, r0, r1
+ 800016a:	0240      	lsls	r0, r0, #9
+ 800016c:	bf18      	it	ne
+ 800016e:	ea5f 2141 	movsne.w	r1, r1, lsl #9
+ 8000172:	d01e      	beq.n	80001b2 <__aeabi_fmul+0x66>
+ 8000174:	f04f 6300 	mov.w	r3, #134217728	@ 0x8000000
+ 8000178:	ea43 1050 	orr.w	r0, r3, r0, lsr #5
+ 800017c:	ea43 1151 	orr.w	r1, r3, r1, lsr #5
+ 8000180:	fba0 3101 	umull	r3, r1, r0, r1
+ 8000184:	f00c 4000 	and.w	r0, ip, #2147483648	@ 0x80000000
+ 8000188:	f5b1 0f00 	cmp.w	r1, #8388608	@ 0x800000
+ 800018c:	bf3e      	ittt	cc
+ 800018e:	0049      	lslcc	r1, r1, #1
+ 8000190:	ea41 71d3 	orrcc.w	r1, r1, r3, lsr #31
+ 8000194:	005b      	lslcc	r3, r3, #1
+ 8000196:	ea40 0001 	orr.w	r0, r0, r1
+ 800019a:	f162 027f 	sbc.w	r2, r2, #127	@ 0x7f
+ 800019e:	2afd      	cmp	r2, #253	@ 0xfd
+ 80001a0:	d81d      	bhi.n	80001de <__aeabi_fmul+0x92>
+ 80001a2:	f1b3 4f00 	cmp.w	r3, #2147483648	@ 0x80000000
+ 80001a6:	eb40 50c2 	adc.w	r0, r0, r2, lsl #23
+ 80001aa:	bf08      	it	eq
+ 80001ac:	f020 0001 	biceq.w	r0, r0, #1
+ 80001b0:	4770      	bx	lr
+ 80001b2:	f090 0f00 	teq	r0, #0
+ 80001b6:	f00c 4c00 	and.w	ip, ip, #2147483648	@ 0x80000000
+ 80001ba:	bf08      	it	eq
+ 80001bc:	0249      	lsleq	r1, r1, #9
+ 80001be:	ea4c 2050 	orr.w	r0, ip, r0, lsr #9
+ 80001c2:	ea40 2051 	orr.w	r0, r0, r1, lsr #9
+ 80001c6:	3a7f      	subs	r2, #127	@ 0x7f
+ 80001c8:	bfc2      	ittt	gt
+ 80001ca:	f1d2 03ff 	rsbsgt	r3, r2, #255	@ 0xff
+ 80001ce:	ea40 50c2 	orrgt.w	r0, r0, r2, lsl #23
+ 80001d2:	4770      	bxgt	lr
+ 80001d4:	f440 0000 	orr.w	r0, r0, #8388608	@ 0x800000
+ 80001d8:	f04f 0300 	mov.w	r3, #0
+ 80001dc:	3a01      	subs	r2, #1
+ 80001de:	dc5d      	bgt.n	800029c <__aeabi_fmul+0x150>
+ 80001e0:	f112 0f19 	cmn.w	r2, #25
+ 80001e4:	bfdc      	itt	le
+ 80001e6:	f000 4000 	andle.w	r0, r0, #2147483648	@ 0x80000000
+ 80001ea:	4770      	bxle	lr
+ 80001ec:	f1c2 0200 	rsb	r2, r2, #0
+ 80001f0:	0041      	lsls	r1, r0, #1
+ 80001f2:	fa21 f102 	lsr.w	r1, r1, r2
+ 80001f6:	f1c2 0220 	rsb	r2, r2, #32
+ 80001fa:	fa00 fc02 	lsl.w	ip, r0, r2
+ 80001fe:	ea5f 0031 	movs.w	r0, r1, rrx
+ 8000202:	f140 0000 	adc.w	r0, r0, #0
+ 8000206:	ea53 034c 	orrs.w	r3, r3, ip, lsl #1
+ 800020a:	bf08      	it	eq
+ 800020c:	ea20 70dc 	biceq.w	r0, r0, ip, lsr #31
+ 8000210:	4770      	bx	lr
+ 8000212:	f092 0f00 	teq	r2, #0
+ 8000216:	f000 4c00 	and.w	ip, r0, #2147483648	@ 0x80000000
+ 800021a:	bf02      	ittt	eq
+ 800021c:	0040      	lsleq	r0, r0, #1
+ 800021e:	f410 0f00 	tsteq.w	r0, #8388608	@ 0x800000
+ 8000222:	3a01      	subeq	r2, #1
+ 8000224:	d0f9      	beq.n	800021a <__aeabi_fmul+0xce>
+ 8000226:	ea40 000c 	orr.w	r0, r0, ip
+ 800022a:	f093 0f00 	teq	r3, #0
+ 800022e:	f001 4c00 	and.w	ip, r1, #2147483648	@ 0x80000000
+ 8000232:	bf02      	ittt	eq
+ 8000234:	0049      	lsleq	r1, r1, #1
+ 8000236:	f411 0f00 	tsteq.w	r1, #8388608	@ 0x800000
+ 800023a:	3b01      	subeq	r3, #1
+ 800023c:	d0f9      	beq.n	8000232 <__aeabi_fmul+0xe6>
+ 800023e:	ea41 010c 	orr.w	r1, r1, ip
+ 8000242:	e78f      	b.n	8000164 <__aeabi_fmul+0x18>
+ 8000244:	ea0c 53d1 	and.w	r3, ip, r1, lsr #23
+ 8000248:	ea92 0f0c 	teq	r2, ip
+ 800024c:	bf18      	it	ne
+ 800024e:	ea93 0f0c 	teqne	r3, ip
+ 8000252:	d00a      	beq.n	800026a <__aeabi_fmul+0x11e>
+ 8000254:	f030 4c00 	bics.w	ip, r0, #2147483648	@ 0x80000000
+ 8000258:	bf18      	it	ne
+ 800025a:	f031 4c00 	bicsne.w	ip, r1, #2147483648	@ 0x80000000
+ 800025e:	d1d8      	bne.n	8000212 <__aeabi_fmul+0xc6>
+ 8000260:	ea80 0001 	eor.w	r0, r0, r1
+ 8000264:	f000 4000 	and.w	r0, r0, #2147483648	@ 0x80000000
+ 8000268:	4770      	bx	lr
+ 800026a:	f090 0f00 	teq	r0, #0
+ 800026e:	bf17      	itett	ne
+ 8000270:	f090 4f00 	teqne	r0, #2147483648	@ 0x80000000
+ 8000274:	4608      	moveq	r0, r1
+ 8000276:	f091 0f00 	teqne	r1, #0
+ 800027a:	f091 4f00 	teqne	r1, #2147483648	@ 0x80000000
+ 800027e:	d014      	beq.n	80002aa <__aeabi_fmul+0x15e>
+ 8000280:	ea92 0f0c 	teq	r2, ip
+ 8000284:	d101      	bne.n	800028a <__aeabi_fmul+0x13e>
+ 8000286:	0242      	lsls	r2, r0, #9
+ 8000288:	d10f      	bne.n	80002aa <__aeabi_fmul+0x15e>
+ 800028a:	ea93 0f0c 	teq	r3, ip
+ 800028e:	d103      	bne.n	8000298 <__aeabi_fmul+0x14c>
+ 8000290:	024b      	lsls	r3, r1, #9
+ 8000292:	bf18      	it	ne
+ 8000294:	4608      	movne	r0, r1
+ 8000296:	d108      	bne.n	80002aa <__aeabi_fmul+0x15e>
+ 8000298:	ea80 0001 	eor.w	r0, r0, r1
+ 800029c:	f000 4000 	and.w	r0, r0, #2147483648	@ 0x80000000
+ 80002a0:	f040 40fe 	orr.w	r0, r0, #2130706432	@ 0x7f000000
+ 80002a4:	f440 0000 	orr.w	r0, r0, #8388608	@ 0x800000
+ 80002a8:	4770      	bx	lr
+ 80002aa:	f040 40fe 	orr.w	r0, r0, #2130706432	@ 0x7f000000
+ 80002ae:	f440 0040 	orr.w	r0, r0, #12582912	@ 0xc00000
+ 80002b2:	4770      	bx	lr
+
+080002b4 <__aeabi_frsub>:
+ 80002b4:	f080 4000 	eor.w	r0, r0, #2147483648	@ 0x80000000
+ 80002b8:	e002      	b.n	80002c0 <__addsf3>
+ 80002ba:	bf00      	nop
+
+080002bc <__aeabi_fsub>:
+ 80002bc:	f081 4100 	eor.w	r1, r1, #2147483648	@ 0x80000000
+
+080002c0 <__addsf3>:
+ 80002c0:	0042      	lsls	r2, r0, #1
+ 80002c2:	bf1f      	itttt	ne
+ 80002c4:	ea5f 0341 	movsne.w	r3, r1, lsl #1
+ 80002c8:	ea92 0f03 	teqne	r2, r3
+ 80002cc:	ea7f 6c22 	mvnsne.w	ip, r2, asr #24
+ 80002d0:	ea7f 6c23 	mvnsne.w	ip, r3, asr #24
+ 80002d4:	d06a      	beq.n	80003ac <__addsf3+0xec>
+ 80002d6:	ea4f 6212 	mov.w	r2, r2, lsr #24
+ 80002da:	ebd2 6313 	rsbs	r3, r2, r3, lsr #24
+ 80002de:	bfc1      	itttt	gt
+ 80002e0:	18d2      	addgt	r2, r2, r3
+ 80002e2:	4041      	eorgt	r1, r0
+ 80002e4:	4048      	eorgt	r0, r1
+ 80002e6:	4041      	eorgt	r1, r0
+ 80002e8:	bfb8      	it	lt
+ 80002ea:	425b      	neglt	r3, r3
+ 80002ec:	2b19      	cmp	r3, #25
+ 80002ee:	bf88      	it	hi
+ 80002f0:	4770      	bxhi	lr
+ 80002f2:	f010 4f00 	tst.w	r0, #2147483648	@ 0x80000000
+ 80002f6:	f440 0000 	orr.w	r0, r0, #8388608	@ 0x800000
+ 80002fa:	f020 407f 	bic.w	r0, r0, #4278190080	@ 0xff000000
+ 80002fe:	bf18      	it	ne
+ 8000300:	4240      	negne	r0, r0
+ 8000302:	f011 4f00 	tst.w	r1, #2147483648	@ 0x80000000
+ 8000306:	f441 0100 	orr.w	r1, r1, #8388608	@ 0x800000
+ 800030a:	f021 417f 	bic.w	r1, r1, #4278190080	@ 0xff000000
+ 800030e:	bf18      	it	ne
+ 8000310:	4249      	negne	r1, r1
+ 8000312:	ea92 0f03 	teq	r2, r3
+ 8000316:	d03f      	beq.n	8000398 <__addsf3+0xd8>
+ 8000318:	f1a2 0201 	sub.w	r2, r2, #1
+ 800031c:	fa41 fc03 	asr.w	ip, r1, r3
+ 8000320:	eb10 000c 	adds.w	r0, r0, ip
+ 8000324:	f1c3 0320 	rsb	r3, r3, #32
+ 8000328:	fa01 f103 	lsl.w	r1, r1, r3
+ 800032c:	f000 4300 	and.w	r3, r0, #2147483648	@ 0x80000000
+ 8000330:	d502      	bpl.n	8000338 <__addsf3+0x78>
+ 8000332:	4249      	negs	r1, r1
+ 8000334:	eb60 0040 	sbc.w	r0, r0, r0, lsl #1
+ 8000338:	f5b0 0f00 	cmp.w	r0, #8388608	@ 0x800000
+ 800033c:	d313      	bcc.n	8000366 <__addsf3+0xa6>
+ 800033e:	f1b0 7f80 	cmp.w	r0, #16777216	@ 0x1000000
+ 8000342:	d306      	bcc.n	8000352 <__addsf3+0x92>
+ 8000344:	0840      	lsrs	r0, r0, #1
+ 8000346:	ea4f 0131 	mov.w	r1, r1, rrx
+ 800034a:	f102 0201 	add.w	r2, r2, #1
+ 800034e:	2afe      	cmp	r2, #254	@ 0xfe
+ 8000350:	d251      	bcs.n	80003f6 <__addsf3+0x136>
+ 8000352:	f1b1 4f00 	cmp.w	r1, #2147483648	@ 0x80000000
+ 8000356:	eb40 50c2 	adc.w	r0, r0, r2, lsl #23
+ 800035a:	bf08      	it	eq
+ 800035c:	f020 0001 	biceq.w	r0, r0, #1
+ 8000360:	ea40 0003 	orr.w	r0, r0, r3
+ 8000364:	4770      	bx	lr
+ 8000366:	0049      	lsls	r1, r1, #1
+ 8000368:	eb40 0000 	adc.w	r0, r0, r0
+ 800036c:	3a01      	subs	r2, #1
+ 800036e:	bf28      	it	cs
+ 8000370:	f5b0 0f00 	cmpcs.w	r0, #8388608	@ 0x800000
+ 8000374:	d2ed      	bcs.n	8000352 <__addsf3+0x92>
+ 8000376:	fab0 fc80 	clz	ip, r0
+ 800037a:	f1ac 0c08 	sub.w	ip, ip, #8
+ 800037e:	ebb2 020c 	subs.w	r2, r2, ip
+ 8000382:	fa00 f00c 	lsl.w	r0, r0, ip
+ 8000386:	bfaa      	itet	ge
+ 8000388:	eb00 50c2 	addge.w	r0, r0, r2, lsl #23
+ 800038c:	4252      	neglt	r2, r2
+ 800038e:	4318      	orrge	r0, r3
+ 8000390:	bfbc      	itt	lt
+ 8000392:	40d0      	lsrlt	r0, r2
+ 8000394:	4318      	orrlt	r0, r3
+ 8000396:	4770      	bx	lr
+ 8000398:	f092 0f00 	teq	r2, #0
+ 800039c:	f481 0100 	eor.w	r1, r1, #8388608	@ 0x800000
+ 80003a0:	bf06      	itte	eq
+ 80003a2:	f480 0000 	eoreq.w	r0, r0, #8388608	@ 0x800000
+ 80003a6:	3201      	addeq	r2, #1
+ 80003a8:	3b01      	subne	r3, #1
+ 80003aa:	e7b5      	b.n	8000318 <__addsf3+0x58>
+ 80003ac:	ea4f 0341 	mov.w	r3, r1, lsl #1
+ 80003b0:	ea7f 6c22 	mvns.w	ip, r2, asr #24
+ 80003b4:	bf18      	it	ne
+ 80003b6:	ea7f 6c23 	mvnsne.w	ip, r3, asr #24
+ 80003ba:	d021      	beq.n	8000400 <__addsf3+0x140>
+ 80003bc:	ea92 0f03 	teq	r2, r3
+ 80003c0:	d004      	beq.n	80003cc <__addsf3+0x10c>
+ 80003c2:	f092 0f00 	teq	r2, #0
+ 80003c6:	bf08      	it	eq
+ 80003c8:	4608      	moveq	r0, r1
+ 80003ca:	4770      	bx	lr
+ 80003cc:	ea90 0f01 	teq	r0, r1
+ 80003d0:	bf1c      	itt	ne
+ 80003d2:	2000      	movne	r0, #0
+ 80003d4:	4770      	bxne	lr
+ 80003d6:	f012 4f7f 	tst.w	r2, #4278190080	@ 0xff000000
+ 80003da:	d104      	bne.n	80003e6 <__addsf3+0x126>
+ 80003dc:	0040      	lsls	r0, r0, #1
+ 80003de:	bf28      	it	cs
+ 80003e0:	f040 4000 	orrcs.w	r0, r0, #2147483648	@ 0x80000000
+ 80003e4:	4770      	bx	lr
+ 80003e6:	f112 7200 	adds.w	r2, r2, #33554432	@ 0x2000000
+ 80003ea:	bf3c      	itt	cc
+ 80003ec:	f500 0000 	addcc.w	r0, r0, #8388608	@ 0x800000
+ 80003f0:	4770      	bxcc	lr
+ 80003f2:	f000 4300 	and.w	r3, r0, #2147483648	@ 0x80000000
+ 80003f6:	f043 40fe 	orr.w	r0, r3, #2130706432	@ 0x7f000000
+ 80003fa:	f440 0000 	orr.w	r0, r0, #8388608	@ 0x800000
+ 80003fe:	4770      	bx	lr
+ 8000400:	ea7f 6222 	mvns.w	r2, r2, asr #24
+ 8000404:	bf16      	itet	ne
+ 8000406:	4608      	movne	r0, r1
+ 8000408:	ea7f 6323 	mvnseq.w	r3, r3, asr #24
+ 800040c:	4601      	movne	r1, r0
+ 800040e:	0242      	lsls	r2, r0, #9
+ 8000410:	bf06      	itte	eq
+ 8000412:	ea5f 2341 	movseq.w	r3, r1, lsl #9
+ 8000416:	ea90 0f01 	teqeq	r0, r1
+ 800041a:	f440 0080 	orrne.w	r0, r0, #4194304	@ 0x400000
+ 800041e:	4770      	bx	lr
+
+08000420 <__aeabi_ui2f>:
+ 8000420:	f04f 0300 	mov.w	r3, #0
+ 8000424:	e004      	b.n	8000430 <__aeabi_i2f+0x8>
+ 8000426:	bf00      	nop
+
+08000428 <__aeabi_i2f>:
+ 8000428:	f010 4300 	ands.w	r3, r0, #2147483648	@ 0x80000000
+ 800042c:	bf48      	it	mi
+ 800042e:	4240      	negmi	r0, r0
+ 8000430:	ea5f 0c00 	movs.w	ip, r0
+ 8000434:	bf08      	it	eq
+ 8000436:	4770      	bxeq	lr
+ 8000438:	f043 4396 	orr.w	r3, r3, #1258291200	@ 0x4b000000
+ 800043c:	4601      	mov	r1, r0
+ 800043e:	f04f 0000 	mov.w	r0, #0
+ 8000442:	e01c      	b.n	800047e <__aeabi_l2f+0x2a>
+
+08000444 <__aeabi_ul2f>:
+ 8000444:	ea50 0201 	orrs.w	r2, r0, r1
+ 8000448:	bf08      	it	eq
+ 800044a:	4770      	bxeq	lr
+ 800044c:	f04f 0300 	mov.w	r3, #0
+ 8000450:	e00a      	b.n	8000468 <__aeabi_l2f+0x14>
+ 8000452:	bf00      	nop
+
+08000454 <__aeabi_l2f>:
+ 8000454:	ea50 0201 	orrs.w	r2, r0, r1
+ 8000458:	bf08      	it	eq
+ 800045a:	4770      	bxeq	lr
+ 800045c:	f011 4300 	ands.w	r3, r1, #2147483648	@ 0x80000000
+ 8000460:	d502      	bpl.n	8000468 <__aeabi_l2f+0x14>
+ 8000462:	4240      	negs	r0, r0
+ 8000464:	eb61 0141 	sbc.w	r1, r1, r1, lsl #1
+ 8000468:	ea5f 0c01 	movs.w	ip, r1
+ 800046c:	bf02      	ittt	eq
+ 800046e:	4684      	moveq	ip, r0
+ 8000470:	4601      	moveq	r1, r0
+ 8000472:	2000      	moveq	r0, #0
+ 8000474:	f043 43b6 	orr.w	r3, r3, #1526726656	@ 0x5b000000
+ 8000478:	bf08      	it	eq
+ 800047a:	f1a3 5380 	subeq.w	r3, r3, #268435456	@ 0x10000000
+ 800047e:	f5a3 0300 	sub.w	r3, r3, #8388608	@ 0x800000
+ 8000482:	fabc f28c 	clz	r2, ip
+ 8000486:	3a08      	subs	r2, #8
+ 8000488:	eba3 53c2 	sub.w	r3, r3, r2, lsl #23
+ 800048c:	db10      	blt.n	80004b0 <__aeabi_l2f+0x5c>
+ 800048e:	fa01 fc02 	lsl.w	ip, r1, r2
+ 8000492:	4463      	add	r3, ip
+ 8000494:	fa00 fc02 	lsl.w	ip, r0, r2
+ 8000498:	f1c2 0220 	rsb	r2, r2, #32
+ 800049c:	f1bc 4f00 	cmp.w	ip, #2147483648	@ 0x80000000
+ 80004a0:	fa20 f202 	lsr.w	r2, r0, r2
+ 80004a4:	eb43 0002 	adc.w	r0, r3, r2
+ 80004a8:	bf08      	it	eq
+ 80004aa:	f020 0001 	biceq.w	r0, r0, #1
+ 80004ae:	4770      	bx	lr
+ 80004b0:	f102 0220 	add.w	r2, r2, #32
+ 80004b4:	fa01 fc02 	lsl.w	ip, r1, r2
+ 80004b8:	f1c2 0220 	rsb	r2, r2, #32
+ 80004bc:	ea50 004c 	orrs.w	r0, r0, ip, lsl #1
+ 80004c0:	fa21 f202 	lsr.w	r2, r1, r2
+ 80004c4:	eb43 0002 	adc.w	r0, r3, r2
+ 80004c8:	bf08      	it	eq
+ 80004ca:	ea20 70dc 	biceq.w	r0, r0, ip, lsr #31
+ 80004ce:	4770      	bx	lr
+
+080004d0 <MX_ADC1_Init>:
+ 80004d0:	b51f      	push	{r0, r1, r2, r3, r4, lr}
+ 80004d2:	4811      	ldr	r0, [pc, #68]	@ (8000518 <MX_ADC1_Init+0x48>)
+ 80004d4:	4a11      	ldr	r2, [pc, #68]	@ (800051c <MX_ADC1_Init+0x4c>)
+ 80004d6:	2300      	movs	r3, #0
+ 80004d8:	2401      	movs	r4, #1
+ 80004da:	6002      	str	r2, [r0, #0]
+ 80004dc:	f44f 2260 	mov.w	r2, #917504	@ 0xe0000
+ 80004e0:	e9cd 3301 	strd	r3, r3, [sp, #4]
+ 80004e4:	9303      	str	r3, [sp, #12]
+ 80004e6:	6083      	str	r3, [r0, #8]
+ 80004e8:	7303      	strb	r3, [r0, #12]
+ 80004ea:	7503      	strb	r3, [r0, #20]
+ 80004ec:	61c2      	str	r2, [r0, #28]
+ 80004ee:	6043      	str	r3, [r0, #4]
+ 80004f0:	6104      	str	r4, [r0, #16]
+ 80004f2:	f000 fc69 	bl	8000dc8 <HAL_ADC_Init>
+ 80004f6:	b108      	cbz	r0, 80004fc <MX_ADC1_Init+0x2c>
+ 80004f8:	f000 f980 	bl	80007fc <Error_Handler>
+ 80004fc:	2300      	movs	r3, #0
+ 80004fe:	4806      	ldr	r0, [pc, #24]	@ (8000518 <MX_ADC1_Init+0x48>)
+ 8000500:	a901      	add	r1, sp, #4
+ 8000502:	e9cd 4401 	strd	r4, r4, [sp, #4]
+ 8000506:	9303      	str	r3, [sp, #12]
+ 8000508:	f000 fbba 	bl	8000c80 <HAL_ADC_ConfigChannel>
+ 800050c:	b108      	cbz	r0, 8000512 <MX_ADC1_Init+0x42>
+ 800050e:	f000 f975 	bl	80007fc <Error_Handler>
+ 8000512:	b004      	add	sp, #16
+ 8000514:	bd10      	pop	{r4, pc}
+ 8000516:	bf00      	nop
+ 8000518:	20000028 	.word	0x20000028
+ 800051c:	40012400 	.word	0x40012400
+
+08000520 <HAL_ADC_MspInit>:
+ 8000520:	b510      	push	{r4, lr}
+ 8000522:	4604      	mov	r4, r0
+ 8000524:	b086      	sub	sp, #24
+ 8000526:	2210      	movs	r2, #16
+ 8000528:	2100      	movs	r1, #0
+ 800052a:	a802      	add	r0, sp, #8
+ 800052c:	f002 f80e 	bl	800254c <memset>
+ 8000530:	6822      	ldr	r2, [r4, #0]
+ 8000532:	4b10      	ldr	r3, [pc, #64]	@ (8000574 <HAL_ADC_MspInit+0x54>)
+ 8000534:	429a      	cmp	r2, r3
+ 8000536:	d11b      	bne.n	8000570 <HAL_ADC_MspInit+0x50>
+ 8000538:	f503 436c 	add.w	r3, r3, #60416	@ 0xec00
+ 800053c:	699a      	ldr	r2, [r3, #24]
+ 800053e:	480e      	ldr	r0, [pc, #56]	@ (8000578 <HAL_ADC_MspInit+0x58>)
+ 8000540:	f442 7200 	orr.w	r2, r2, #512	@ 0x200
+ 8000544:	619a      	str	r2, [r3, #24]
+ 8000546:	699a      	ldr	r2, [r3, #24]
+ 8000548:	a902      	add	r1, sp, #8
+ 800054a:	f402 7200 	and.w	r2, r2, #512	@ 0x200
+ 800054e:	9200      	str	r2, [sp, #0]
+ 8000550:	9a00      	ldr	r2, [sp, #0]
+ 8000552:	699a      	ldr	r2, [r3, #24]
+ 8000554:	f042 0204 	orr.w	r2, r2, #4
+ 8000558:	619a      	str	r2, [r3, #24]
+ 800055a:	699b      	ldr	r3, [r3, #24]
+ 800055c:	2202      	movs	r2, #2
+ 800055e:	f003 0304 	and.w	r3, r3, #4
+ 8000562:	9301      	str	r3, [sp, #4]
+ 8000564:	9b01      	ldr	r3, [sp, #4]
+ 8000566:	2303      	movs	r3, #3
+ 8000568:	e9cd 2302 	strd	r2, r3, [sp, #8]
+ 800056c:	f000 fd00 	bl	8000f70 <HAL_GPIO_Init>
+ 8000570:	b006      	add	sp, #24
+ 8000572:	bd10      	pop	{r4, pc}
+ 8000574:	40012400 	.word	0x40012400
+ 8000578:	40010800 	.word	0x40010800
+
+0800057c <MX_GPIO_Init>:
+ 800057c:	2210      	movs	r2, #16
+ 800057e:	b510      	push	{r4, lr}
+ 8000580:	b088      	sub	sp, #32
+ 8000582:	eb0d 0002 	add.w	r0, sp, r2
+ 8000586:	2100      	movs	r1, #0
+ 8000588:	f001 ffe0 	bl	800254c <memset>
+ 800058c:	4b1d      	ldr	r3, [pc, #116]	@ (8000604 <MX_GPIO_Init+0x88>)
+ 800058e:	4c1e      	ldr	r4, [pc, #120]	@ (8000608 <MX_GPIO_Init+0x8c>)
+ 8000590:	699a      	ldr	r2, [r3, #24]
+ 8000592:	4620      	mov	r0, r4
+ 8000594:	f042 0210 	orr.w	r2, r2, #16
+ 8000598:	619a      	str	r2, [r3, #24]
+ 800059a:	699a      	ldr	r2, [r3, #24]
+ 800059c:	f44f 5100 	mov.w	r1, #8192	@ 0x2000
+ 80005a0:	f002 0210 	and.w	r2, r2, #16
+ 80005a4:	9200      	str	r2, [sp, #0]
+ 80005a6:	9a00      	ldr	r2, [sp, #0]
+ 80005a8:	699a      	ldr	r2, [r3, #24]
+ 80005aa:	f042 0220 	orr.w	r2, r2, #32
+ 80005ae:	619a      	str	r2, [r3, #24]
+ 80005b0:	699a      	ldr	r2, [r3, #24]
+ 80005b2:	f002 0220 	and.w	r2, r2, #32
+ 80005b6:	9201      	str	r2, [sp, #4]
+ 80005b8:	9a01      	ldr	r2, [sp, #4]
+ 80005ba:	699a      	ldr	r2, [r3, #24]
+ 80005bc:	f042 0204 	orr.w	r2, r2, #4
+ 80005c0:	619a      	str	r2, [r3, #24]
+ 80005c2:	699a      	ldr	r2, [r3, #24]
+ 80005c4:	f002 0204 	and.w	r2, r2, #4
+ 80005c8:	9202      	str	r2, [sp, #8]
+ 80005ca:	9a02      	ldr	r2, [sp, #8]
+ 80005cc:	699a      	ldr	r2, [r3, #24]
+ 80005ce:	f042 0208 	orr.w	r2, r2, #8
+ 80005d2:	619a      	str	r2, [r3, #24]
+ 80005d4:	699b      	ldr	r3, [r3, #24]
+ 80005d6:	2201      	movs	r2, #1
+ 80005d8:	f003 0308 	and.w	r3, r3, #8
+ 80005dc:	9303      	str	r3, [sp, #12]
+ 80005de:	9b03      	ldr	r3, [sp, #12]
+ 80005e0:	f000 fd9e 	bl	8001120 <HAL_GPIO_WritePin>
+ 80005e4:	f44f 5200 	mov.w	r2, #8192	@ 0x2000
+ 80005e8:	2301      	movs	r3, #1
+ 80005ea:	2100      	movs	r1, #0
+ 80005ec:	e9cd 2304 	strd	r2, r3, [sp, #16]
+ 80005f0:	2302      	movs	r3, #2
+ 80005f2:	4620      	mov	r0, r4
+ 80005f4:	e9cd 1306 	strd	r1, r3, [sp, #24]
+ 80005f8:	a904      	add	r1, sp, #16
+ 80005fa:	f000 fcb9 	bl	8000f70 <HAL_GPIO_Init>
+ 80005fe:	b008      	add	sp, #32
+ 8000600:	bd10      	pop	{r4, pc}
+ 8000602:	bf00      	nop
+ 8000604:	40021000 	.word	0x40021000
+ 8000608:	40011000 	.word	0x40011000
+
+0800060c <MX_I2C1_Init>:
+ 800060c:	b508      	push	{r3, lr}
+ 800060e:	480b      	ldr	r0, [pc, #44]	@ (800063c <MX_I2C1_Init+0x30>)
+ 8000610:	4a0b      	ldr	r2, [pc, #44]	@ (8000640 <MX_I2C1_Init+0x34>)
+ 8000612:	4b0c      	ldr	r3, [pc, #48]	@ (8000644 <MX_I2C1_Init+0x38>)
+ 8000614:	e9c0 2300 	strd	r2, r3, [r0]
+ 8000618:	2300      	movs	r3, #0
+ 800061a:	f44f 4280 	mov.w	r2, #16384	@ 0x4000
+ 800061e:	e9c0 3302 	strd	r3, r3, [r0, #8]
+ 8000622:	e9c0 2304 	strd	r2, r3, [r0, #16]
+ 8000626:	e9c0 3306 	strd	r3, r3, [r0, #24]
+ 800062a:	6203      	str	r3, [r0, #32]
+ 800062c:	f000 fefa 	bl	8001424 <HAL_I2C_Init>
+ 8000630:	b118      	cbz	r0, 800063a <MX_I2C1_Init+0x2e>
+ 8000632:	e8bd 4008 	ldmia.w	sp!, {r3, lr}
+ 8000636:	f000 b8e1 	b.w	80007fc <Error_Handler>
+ 800063a:	bd08      	pop	{r3, pc}
+ 800063c:	20000058 	.word	0x20000058
+ 8000640:	40005400 	.word	0x40005400
+ 8000644:	00061a80 	.word	0x00061a80
+
+08000648 <HAL_I2C_MspInit>:
+ 8000648:	b510      	push	{r4, lr}
+ 800064a:	4604      	mov	r4, r0
+ 800064c:	b086      	sub	sp, #24
+ 800064e:	2210      	movs	r2, #16
+ 8000650:	2100      	movs	r1, #0
+ 8000652:	a802      	add	r0, sp, #8
+ 8000654:	f001 ff7a 	bl	800254c <memset>
+ 8000658:	6822      	ldr	r2, [r4, #0]
+ 800065a:	4b11      	ldr	r3, [pc, #68]	@ (80006a0 <HAL_I2C_MspInit+0x58>)
+ 800065c:	429a      	cmp	r2, r3
+ 800065e:	d11c      	bne.n	800069a <HAL_I2C_MspInit+0x52>
+ 8000660:	4c10      	ldr	r4, [pc, #64]	@ (80006a4 <HAL_I2C_MspInit+0x5c>)
+ 8000662:	22c0      	movs	r2, #192	@ 0xc0
+ 8000664:	69a3      	ldr	r3, [r4, #24]
+ 8000666:	4810      	ldr	r0, [pc, #64]	@ (80006a8 <HAL_I2C_MspInit+0x60>)
+ 8000668:	f043 0308 	orr.w	r3, r3, #8
+ 800066c:	61a3      	str	r3, [r4, #24]
+ 800066e:	69a3      	ldr	r3, [r4, #24]
+ 8000670:	a902      	add	r1, sp, #8
+ 8000672:	f003 0308 	and.w	r3, r3, #8
+ 8000676:	9300      	str	r3, [sp, #0]
+ 8000678:	9b00      	ldr	r3, [sp, #0]
+ 800067a:	2312      	movs	r3, #18
+ 800067c:	e9cd 2302 	strd	r2, r3, [sp, #8]
+ 8000680:	2303      	movs	r3, #3
+ 8000682:	9305      	str	r3, [sp, #20]
+ 8000684:	f000 fc74 	bl	8000f70 <HAL_GPIO_Init>
+ 8000688:	69e3      	ldr	r3, [r4, #28]
+ 800068a:	f443 1300 	orr.w	r3, r3, #2097152	@ 0x200000
+ 800068e:	61e3      	str	r3, [r4, #28]
+ 8000690:	69e3      	ldr	r3, [r4, #28]
+ 8000692:	f403 1300 	and.w	r3, r3, #2097152	@ 0x200000
+ 8000696:	9301      	str	r3, [sp, #4]
+ 8000698:	9b01      	ldr	r3, [sp, #4]
+ 800069a:	b006      	add	sp, #24
+ 800069c:	bd10      	pop	{r4, pc}
+ 800069e:	bf00      	nop
+ 80006a0:	40005400 	.word	0x40005400
+ 80006a4:	40021000 	.word	0x40021000
+ 80006a8:	40010c00 	.word	0x40010c00
+
+080006ac <SystemClock_Config>:
+ 80006ac:	b510      	push	{r4, lr}
+ 80006ae:	b094      	sub	sp, #80	@ 0x50
+ 80006b0:	2214      	movs	r2, #20
+ 80006b2:	2100      	movs	r1, #0
+ 80006b4:	a80c      	add	r0, sp, #48	@ 0x30
+ 80006b6:	f001 ff49 	bl	800254c <memset>
+ 80006ba:	2214      	movs	r2, #20
+ 80006bc:	2100      	movs	r1, #0
+ 80006be:	eb0d 0002 	add.w	r0, sp, r2
+ 80006c2:	f001 ff43 	bl	800254c <memset>
+ 80006c6:	2210      	movs	r2, #16
+ 80006c8:	2100      	movs	r1, #0
+ 80006ca:	a801      	add	r0, sp, #4
+ 80006cc:	f001 ff3e 	bl	800254c <memset>
+ 80006d0:	2402      	movs	r4, #2
+ 80006d2:	f44f 3380 	mov.w	r3, #65536	@ 0x10000
+ 80006d6:	2201      	movs	r2, #1
+ 80006d8:	e9cd 4311 	strd	r4, r3, [sp, #68]	@ 0x44
+ 80006dc:	e9cd 230a 	strd	r2, r3, [sp, #40]	@ 0x28
+ 80006e0:	f44f 13e0 	mov.w	r3, #1835008	@ 0x1c0000
+ 80006e4:	a80a      	add	r0, sp, #40	@ 0x28
+ 80006e6:	920e      	str	r2, [sp, #56]	@ 0x38
+ 80006e8:	9313      	str	r3, [sp, #76]	@ 0x4c
+ 80006ea:	f001 f87f 	bl	80017ec <HAL_RCC_OscConfig>
+ 80006ee:	b108      	cbz	r0, 80006f4 <SystemClock_Config+0x48>
+ 80006f0:	b672      	cpsid	i
+ 80006f2:	e7fe      	b.n	80006f2 <SystemClock_Config+0x46>
+ 80006f4:	230f      	movs	r3, #15
+ 80006f6:	e9cd 3405 	strd	r3, r4, [sp, #20]
+ 80006fa:	f44f 6380 	mov.w	r3, #1024	@ 0x400
+ 80006fe:	9007      	str	r0, [sp, #28]
+ 8000700:	e9cd 3008 	strd	r3, r0, [sp, #32]
+ 8000704:	4621      	mov	r1, r4
+ 8000706:	a805      	add	r0, sp, #20
+ 8000708:	f001 fa32 	bl	8001b70 <HAL_RCC_ClockConfig>
+ 800070c:	b108      	cbz	r0, 8000712 <SystemClock_Config+0x66>
+ 800070e:	b672      	cpsid	i
+ 8000710:	e7fe      	b.n	8000710 <SystemClock_Config+0x64>
+ 8000712:	f44f 4300 	mov.w	r3, #32768	@ 0x8000
+ 8000716:	a801      	add	r0, sp, #4
+ 8000718:	9401      	str	r4, [sp, #4]
+ 800071a:	9303      	str	r3, [sp, #12]
+ 800071c:	f001 fad4 	bl	8001cc8 <HAL_RCCEx_PeriphCLKConfig>
+ 8000720:	b108      	cbz	r0, 8000726 <SystemClock_Config+0x7a>
+ 8000722:	b672      	cpsid	i
+ 8000724:	e7fe      	b.n	8000724 <SystemClock_Config+0x78>
+ 8000726:	b014      	add	sp, #80	@ 0x50
+ 8000728:	bd10      	pop	{r4, pc}
+	...
+
+0800072c <main>:
+ 800072c:	e92d 43f0 	stmdb	sp!, {r4, r5, r6, r7, r8, r9, lr}
+ 8000730:	b087      	sub	sp, #28
+ 8000732:	f000 fa6f 	bl	8000c14 <HAL_Init>
+ 8000736:	f7ff ffb9 	bl	80006ac <SystemClock_Config>
+ 800073a:	f7ff ff1f 	bl	800057c <MX_GPIO_Init>
+ 800073e:	f7ff fec7 	bl	80004d0 <MX_ADC1_Init>
+ 8000742:	f7ff ff63 	bl	800060c <MX_I2C1_Init>
+ 8000746:	f000 f961 	bl	8000a0c <MX_TIM1_Init>
+ 800074a:	f000 f887 	bl	800085c <MX_TIM2_Init>
+ 800074e:	f000 f9db 	bl	8000b08 <MX_TIM3_Init>
+ 8000752:	2100      	movs	r1, #0
+ 8000754:	4823      	ldr	r0, [pc, #140]	@ (80007e4 <main+0xb8>)
+ 8000756:	f001 fea3 	bl	80024a0 <HAL_TIM_PWM_Start>
+ 800075a:	f04f 5762 	mov.w	r7, #947912704	@ 0x38800000
+ 800075e:	4d22      	ldr	r5, [pc, #136]	@ (80007e8 <main+0xbc>)
+ 8000760:	4e22      	ldr	r6, [pc, #136]	@ (80007ec <main+0xc0>)
+ 8000762:	2300      	movs	r3, #0
+ 8000764:	2401      	movs	r4, #1
+ 8000766:	f04f 090a 	mov.w	r9, #10
+ 800076a:	f88d 3016 	strb.w	r3, [sp, #22]
+ 800076e:	f88d 3017 	strb.w	r3, [sp, #23]
+ 8000772:	f10d 0316 	add.w	r3, sp, #22
+ 8000776:	9300      	str	r3, [sp, #0]
+ 8000778:	2203      	movs	r2, #3
+ 800077a:	4623      	mov	r3, r4
+ 800077c:	210c      	movs	r1, #12
+ 800077e:	4628      	mov	r0, r5
+ 8000780:	e9cd 4901 	strd	r4, r9, [sp, #4]
+ 8000784:	f000 fef6 	bl	8001574 <HAL_I2C_Mem_Read>
+ 8000788:	f8df 8064 	ldr.w	r8, [pc, #100]	@ 80007f0 <main+0xc4>
+ 800078c:	b130      	cbz	r0, 800079c <main+0x70>
+ 800078e:	2300      	movs	r3, #0
+ 8000790:	f888 3000 	strb.w	r3, [r8]
+ 8000794:	2014      	movs	r0, #20
+ 8000796:	f000 fa61 	bl	8000c5c <HAL_Delay>
+ 800079a:	e7e2      	b.n	8000762 <main+0x36>
+ 800079c:	f10d 0317 	add.w	r3, sp, #23
+ 80007a0:	9300      	str	r3, [sp, #0]
+ 80007a2:	2204      	movs	r2, #4
+ 80007a4:	4623      	mov	r3, r4
+ 80007a6:	210c      	movs	r1, #12
+ 80007a8:	4628      	mov	r0, r5
+ 80007aa:	e9cd 4901 	strd	r4, r9, [sp, #4]
+ 80007ae:	f000 fee1 	bl	8001574 <HAL_I2C_Mem_Read>
+ 80007b2:	2800      	cmp	r0, #0
+ 80007b4:	d1eb      	bne.n	800078e <main+0x62>
+ 80007b6:	f89d 0017 	ldrb.w	r0, [sp, #23]
+ 80007ba:	f89d 3016 	ldrb.w	r3, [sp, #22]
+ 80007be:	0880      	lsrs	r0, r0, #2
+ 80007c0:	ea40 1083 	orr.w	r0, r0, r3, lsl #6
+ 80007c4:	4b0b      	ldr	r3, [pc, #44]	@ (80007f4 <main+0xc8>)
+ 80007c6:	f888 4000 	strb.w	r4, [r8]
+ 80007ca:	8018      	strh	r0, [r3, #0]
+ 80007cc:	f7ff fe28 	bl	8000420 <__aeabi_ui2f>
+ 80007d0:	4631      	mov	r1, r6
+ 80007d2:	f7ff fcbb 	bl	800014c <__aeabi_fmul>
+ 80007d6:	4639      	mov	r1, r7
+ 80007d8:	f7ff fcb8 	bl	800014c <__aeabi_fmul>
+ 80007dc:	4b06      	ldr	r3, [pc, #24]	@ (80007f8 <main+0xcc>)
+ 80007de:	6018      	str	r0, [r3, #0]
+ 80007e0:	e7d8      	b.n	8000794 <main+0x68>
+ 80007e2:	bf00      	nop
+ 80007e4:	200000b4 	.word	0x200000b4
+ 80007e8:	20000058 	.word	0x20000058
+ 80007ec:	43b40000 	.word	0x43b40000
+ 80007f0:	200000b2 	.word	0x200000b2
+ 80007f4:	200000b0 	.word	0x200000b0
+ 80007f8:	200000ac 	.word	0x200000ac
+
+080007fc <Error_Handler>:
+ 80007fc:	b672      	cpsid	i
+ 80007fe:	e7fe      	b.n	80007fe <Error_Handler+0x2>
+
+08000800 <HAL_MspInit>:
+ 8000800:	4b0e      	ldr	r3, [pc, #56]	@ (800083c <HAL_MspInit+0x3c>)
+ 8000802:	b082      	sub	sp, #8
+ 8000804:	699a      	ldr	r2, [r3, #24]
+ 8000806:	f042 0201 	orr.w	r2, r2, #1
+ 800080a:	619a      	str	r2, [r3, #24]
+ 800080c:	699a      	ldr	r2, [r3, #24]
+ 800080e:	f002 0201 	and.w	r2, r2, #1
+ 8000812:	9200      	str	r2, [sp, #0]
+ 8000814:	9a00      	ldr	r2, [sp, #0]
+ 8000816:	69da      	ldr	r2, [r3, #28]
+ 8000818:	f042 5280 	orr.w	r2, r2, #268435456	@ 0x10000000
+ 800081c:	61da      	str	r2, [r3, #28]
+ 800081e:	69db      	ldr	r3, [r3, #28]
+ 8000820:	4a07      	ldr	r2, [pc, #28]	@ (8000840 <HAL_MspInit+0x40>)
+ 8000822:	f003 5380 	and.w	r3, r3, #268435456	@ 0x10000000
+ 8000826:	9301      	str	r3, [sp, #4]
+ 8000828:	9b01      	ldr	r3, [sp, #4]
+ 800082a:	6853      	ldr	r3, [r2, #4]
+ 800082c:	f023 63e0 	bic.w	r3, r3, #117440512	@ 0x7000000
+ 8000830:	f043 7300 	orr.w	r3, r3, #33554432	@ 0x2000000
+ 8000834:	6053      	str	r3, [r2, #4]
+ 8000836:	b002      	add	sp, #8
+ 8000838:	4770      	bx	lr
+ 800083a:	bf00      	nop
+ 800083c:	40021000 	.word	0x40021000
+ 8000840:	40010000 	.word	0x40010000
+
+08000844 <NMI_Handler>:
+ 8000844:	e7fe      	b.n	8000844 <NMI_Handler>
+
+08000846 <HardFault_Handler>:
+ 8000846:	e7fe      	b.n	8000846 <HardFault_Handler>
+
+08000848 <MemManage_Handler>:
+ 8000848:	e7fe      	b.n	8000848 <MemManage_Handler>
+
+0800084a <BusFault_Handler>:
+ 800084a:	e7fe      	b.n	800084a <BusFault_Handler>
+
+0800084c <UsageFault_Handler>:
+ 800084c:	e7fe      	b.n	800084c <UsageFault_Handler>
+
+0800084e <SVC_Handler>:
+ 800084e:	4770      	bx	lr
+
+08000850 <DebugMon_Handler>:
+ 8000850:	4770      	bx	lr
+
+08000852 <PendSV_Handler>:
+ 8000852:	4770      	bx	lr
+
+08000854 <SysTick_Handler>:
+ 8000854:	f000 b9f0 	b.w	8000c38 <HAL_IncTick>
+
+08000858 <SystemInit>:
+ 8000858:	4770      	bx	lr
+	...
+
+0800085c <MX_TIM2_Init>:
+ 800085c:	b510      	push	{r4, lr}
+ 800085e:	2400      	movs	r4, #0
+ 8000860:	b08a      	sub	sp, #40	@ 0x28
+ 8000862:	2210      	movs	r2, #16
+ 8000864:	2100      	movs	r1, #0
+ 8000866:	a802      	add	r0, sp, #8
+ 8000868:	f001 fe70 	bl	800254c <memset>
+ 800086c:	2210      	movs	r2, #16
+ 800086e:	4621      	mov	r1, r4
+ 8000870:	a806      	add	r0, sp, #24
+ 8000872:	e9cd 4400 	strd	r4, r4, [sp]
+ 8000876:	f001 fe69 	bl	800254c <memset>
+ 800087a:	2348      	movs	r3, #72	@ 0x48
+ 800087c:	f04f 4280 	mov.w	r2, #1073741824	@ 0x40000000
+ 8000880:	481b      	ldr	r0, [pc, #108]	@ (80008f0 <MX_TIM2_Init+0x94>)
+ 8000882:	e9c0 2300 	strd	r2, r3, [r0]
+ 8000886:	f64f 73ff 	movw	r3, #65535	@ 0xffff
+ 800088a:	6084      	str	r4, [r0, #8]
+ 800088c:	e9c0 3403 	strd	r3, r4, [r0, #12]
+ 8000890:	6184      	str	r4, [r0, #24]
+ 8000892:	f001 fb41 	bl	8001f18 <HAL_TIM_Base_Init>
+ 8000896:	b108      	cbz	r0, 800089c <MX_TIM2_Init+0x40>
+ 8000898:	f7ff ffb0 	bl	80007fc <Error_Handler>
+ 800089c:	f44f 5380 	mov.w	r3, #4096	@ 0x1000
+ 80008a0:	4813      	ldr	r0, [pc, #76]	@ (80008f0 <MX_TIM2_Init+0x94>)
+ 80008a2:	a902      	add	r1, sp, #8
+ 80008a4:	9302      	str	r3, [sp, #8]
+ 80008a6:	f001 fd05 	bl	80022b4 <HAL_TIM_ConfigClockSource>
+ 80008aa:	b108      	cbz	r0, 80008b0 <MX_TIM2_Init+0x54>
+ 80008ac:	f7ff ffa6 	bl	80007fc <Error_Handler>
+ 80008b0:	480f      	ldr	r0, [pc, #60]	@ (80008f0 <MX_TIM2_Init+0x94>)
+ 80008b2:	f001 fb89 	bl	8001fc8 <HAL_TIM_IC_Init>
+ 80008b6:	b108      	cbz	r0, 80008bc <MX_TIM2_Init+0x60>
+ 80008b8:	f7ff ffa0 	bl	80007fc <Error_Handler>
+ 80008bc:	2400      	movs	r4, #0
+ 80008be:	4669      	mov	r1, sp
+ 80008c0:	480b      	ldr	r0, [pc, #44]	@ (80008f0 <MX_TIM2_Init+0x94>)
+ 80008c2:	e9cd 4400 	strd	r4, r4, [sp]
+ 80008c6:	f001 fded 	bl	80024a4 <HAL_TIMEx_MasterConfigSynchronization>
+ 80008ca:	b108      	cbz	r0, 80008d0 <MX_TIM2_Init+0x74>
+ 80008cc:	f7ff ff96 	bl	80007fc <Error_Handler>
+ 80008d0:	2301      	movs	r3, #1
+ 80008d2:	2200      	movs	r2, #0
+ 80008d4:	4806      	ldr	r0, [pc, #24]	@ (80008f0 <MX_TIM2_Init+0x94>)
+ 80008d6:	a906      	add	r1, sp, #24
+ 80008d8:	e9cd 3407 	strd	r3, r4, [sp, #28]
+ 80008dc:	9406      	str	r4, [sp, #24]
+ 80008de:	9409      	str	r4, [sp, #36]	@ 0x24
+ 80008e0:	f001 fc4c 	bl	800217c <HAL_TIM_IC_ConfigChannel>
+ 80008e4:	b108      	cbz	r0, 80008ea <MX_TIM2_Init+0x8e>
+ 80008e6:	f7ff ff89 	bl	80007fc <Error_Handler>
+ 80008ea:	b00a      	add	sp, #40	@ 0x28
+ 80008ec:	bd10      	pop	{r4, pc}
+ 80008ee:	bf00      	nop
+ 80008f0:	200000fc 	.word	0x200000fc
+
+080008f4 <HAL_TIM_Base_MspInit>:
+ 80008f4:	2210      	movs	r2, #16
+ 80008f6:	b510      	push	{r4, lr}
+ 80008f8:	4604      	mov	r4, r0
+ 80008fa:	b088      	sub	sp, #32
+ 80008fc:	eb0d 0002 	add.w	r0, sp, r2
+ 8000900:	2100      	movs	r1, #0
+ 8000902:	f001 fe23 	bl	800254c <memset>
+ 8000906:	6823      	ldr	r3, [r4, #0]
+ 8000908:	4a16      	ldr	r2, [pc, #88]	@ (8000964 <HAL_TIM_Base_MspInit+0x70>)
+ 800090a:	4293      	cmp	r3, r2
+ 800090c:	d10b      	bne.n	8000926 <HAL_TIM_Base_MspInit+0x32>
+ 800090e:	4b16      	ldr	r3, [pc, #88]	@ (8000968 <HAL_TIM_Base_MspInit+0x74>)
+ 8000910:	699a      	ldr	r2, [r3, #24]
+ 8000912:	f442 6200 	orr.w	r2, r2, #2048	@ 0x800
+ 8000916:	619a      	str	r2, [r3, #24]
+ 8000918:	699b      	ldr	r3, [r3, #24]
+ 800091a:	f403 6300 	and.w	r3, r3, #2048	@ 0x800
+ 800091e:	9301      	str	r3, [sp, #4]
+ 8000920:	9b01      	ldr	r3, [sp, #4]
+ 8000922:	b008      	add	sp, #32
+ 8000924:	bd10      	pop	{r4, pc}
+ 8000926:	f1b3 4f80 	cmp.w	r3, #1073741824	@ 0x40000000
+ 800092a:	d1fa      	bne.n	8000922 <HAL_TIM_Base_MspInit+0x2e>
+ 800092c:	f503 3304 	add.w	r3, r3, #135168	@ 0x21000
+ 8000930:	69da      	ldr	r2, [r3, #28]
+ 8000932:	480e      	ldr	r0, [pc, #56]	@ (800096c <HAL_TIM_Base_MspInit+0x78>)
+ 8000934:	f042 0201 	orr.w	r2, r2, #1
+ 8000938:	61da      	str	r2, [r3, #28]
+ 800093a:	69da      	ldr	r2, [r3, #28]
+ 800093c:	a904      	add	r1, sp, #16
+ 800093e:	f002 0201 	and.w	r2, r2, #1
+ 8000942:	9202      	str	r2, [sp, #8]
+ 8000944:	9a02      	ldr	r2, [sp, #8]
+ 8000946:	699a      	ldr	r2, [r3, #24]
+ 8000948:	f042 0204 	orr.w	r2, r2, #4
+ 800094c:	619a      	str	r2, [r3, #24]
+ 800094e:	699b      	ldr	r3, [r3, #24]
+ 8000950:	f003 0304 	and.w	r3, r3, #4
+ 8000954:	9303      	str	r3, [sp, #12]
+ 8000956:	9b03      	ldr	r3, [sp, #12]
+ 8000958:	2301      	movs	r3, #1
+ 800095a:	9304      	str	r3, [sp, #16]
+ 800095c:	f000 fb08 	bl	8000f70 <HAL_GPIO_Init>
+ 8000960:	e7df      	b.n	8000922 <HAL_TIM_Base_MspInit+0x2e>
+ 8000962:	bf00      	nop
+ 8000964:	40012c00 	.word	0x40012c00
+ 8000968:	40021000 	.word	0x40021000
+ 800096c:	40010800 	.word	0x40010800
+
+08000970 <HAL_TIM_PWM_MspInit>:
+ 8000970:	6802      	ldr	r2, [r0, #0]
+ 8000972:	4b08      	ldr	r3, [pc, #32]	@ (8000994 <HAL_TIM_PWM_MspInit+0x24>)
+ 8000974:	b082      	sub	sp, #8
+ 8000976:	429a      	cmp	r2, r3
+ 8000978:	d10a      	bne.n	8000990 <HAL_TIM_PWM_MspInit+0x20>
+ 800097a:	f503 3303 	add.w	r3, r3, #134144	@ 0x20c00
+ 800097e:	69da      	ldr	r2, [r3, #28]
+ 8000980:	f042 0202 	orr.w	r2, r2, #2
+ 8000984:	61da      	str	r2, [r3, #28]
+ 8000986:	69db      	ldr	r3, [r3, #28]
+ 8000988:	f003 0302 	and.w	r3, r3, #2
+ 800098c:	9301      	str	r3, [sp, #4]
+ 800098e:	9b01      	ldr	r3, [sp, #4]
+ 8000990:	b002      	add	sp, #8
+ 8000992:	4770      	bx	lr
+ 8000994:	40000400 	.word	0x40000400
+
+08000998 <HAL_TIM_MspPostInit>:
+ 8000998:	b510      	push	{r4, lr}
+ 800099a:	4604      	mov	r4, r0
+ 800099c:	b086      	sub	sp, #24
+ 800099e:	2210      	movs	r2, #16
+ 80009a0:	2100      	movs	r1, #0
+ 80009a2:	a802      	add	r0, sp, #8
+ 80009a4:	f001 fdd2 	bl	800254c <memset>
+ 80009a8:	6823      	ldr	r3, [r4, #0]
+ 80009aa:	4a14      	ldr	r2, [pc, #80]	@ (80009fc <HAL_TIM_MspPostInit+0x64>)
+ 80009ac:	4293      	cmp	r3, r2
+ 80009ae:	d115      	bne.n	80009dc <HAL_TIM_MspPostInit+0x44>
+ 80009b0:	4b13      	ldr	r3, [pc, #76]	@ (8000a00 <HAL_TIM_MspPostInit+0x68>)
+ 80009b2:	699a      	ldr	r2, [r3, #24]
+ 80009b4:	f042 0204 	orr.w	r2, r2, #4
+ 80009b8:	619a      	str	r2, [r3, #24]
+ 80009ba:	699b      	ldr	r3, [r3, #24]
+ 80009bc:	f003 0304 	and.w	r3, r3, #4
+ 80009c0:	9300      	str	r3, [sp, #0]
+ 80009c2:	9b00      	ldr	r3, [sp, #0]
+ 80009c4:	f44f 63e0 	mov.w	r3, #1792	@ 0x700
+ 80009c8:	9302      	str	r3, [sp, #8]
+ 80009ca:	2302      	movs	r3, #2
+ 80009cc:	480d      	ldr	r0, [pc, #52]	@ (8000a04 <HAL_TIM_MspPostInit+0x6c>)
+ 80009ce:	a902      	add	r1, sp, #8
+ 80009d0:	9303      	str	r3, [sp, #12]
+ 80009d2:	9305      	str	r3, [sp, #20]
+ 80009d4:	f000 facc 	bl	8000f70 <HAL_GPIO_Init>
+ 80009d8:	b006      	add	sp, #24
+ 80009da:	bd10      	pop	{r4, pc}
+ 80009dc:	4a0a      	ldr	r2, [pc, #40]	@ (8000a08 <HAL_TIM_MspPostInit+0x70>)
+ 80009de:	4293      	cmp	r3, r2
+ 80009e0:	d1fa      	bne.n	80009d8 <HAL_TIM_MspPostInit+0x40>
+ 80009e2:	4b07      	ldr	r3, [pc, #28]	@ (8000a00 <HAL_TIM_MspPostInit+0x68>)
+ 80009e4:	699a      	ldr	r2, [r3, #24]
+ 80009e6:	f042 0204 	orr.w	r2, r2, #4
+ 80009ea:	619a      	str	r2, [r3, #24]
+ 80009ec:	699b      	ldr	r3, [r3, #24]
+ 80009ee:	f003 0304 	and.w	r3, r3, #4
+ 80009f2:	9301      	str	r3, [sp, #4]
+ 80009f4:	9b01      	ldr	r3, [sp, #4]
+ 80009f6:	2340      	movs	r3, #64	@ 0x40
+ 80009f8:	e7e6      	b.n	80009c8 <HAL_TIM_MspPostInit+0x30>
+ 80009fa:	bf00      	nop
+ 80009fc:	40012c00 	.word	0x40012c00
+ 8000a00:	40021000 	.word	0x40021000
+ 8000a04:	40010800 	.word	0x40010800
+ 8000a08:	40000400 	.word	0x40000400
+
+08000a0c <MX_TIM1_Init>:
+ 8000a0c:	b510      	push	{r4, lr}
+ 8000a0e:	b096      	sub	sp, #88	@ 0x58
+ 8000a10:	2210      	movs	r2, #16
+ 8000a12:	2100      	movs	r1, #0
+ 8000a14:	a803      	add	r0, sp, #12
+ 8000a16:	f001 fd99 	bl	800254c <memset>
+ 8000a1a:	2400      	movs	r4, #0
+ 8000a1c:	221c      	movs	r2, #28
+ 8000a1e:	4621      	mov	r1, r4
+ 8000a20:	eb0d 0002 	add.w	r0, sp, r2
+ 8000a24:	e9cd 4401 	strd	r4, r4, [sp, #4]
+ 8000a28:	f001 fd90 	bl	800254c <memset>
+ 8000a2c:	4621      	mov	r1, r4
+ 8000a2e:	2220      	movs	r2, #32
+ 8000a30:	a80e      	add	r0, sp, #56	@ 0x38
+ 8000a32:	f001 fd8b 	bl	800254c <memset>
+ 8000a36:	2348      	movs	r3, #72	@ 0x48
+ 8000a38:	4831      	ldr	r0, [pc, #196]	@ (8000b00 <MX_TIM1_Init+0xf4>)
+ 8000a3a:	4932      	ldr	r1, [pc, #200]	@ (8000b04 <MX_TIM1_Init+0xf8>)
+ 8000a3c:	e9c0 4405 	strd	r4, r4, [r0, #20]
+ 8000a40:	e9c0 1300 	strd	r1, r3, [r0]
+ 8000a44:	f644 6320 	movw	r3, #20000	@ 0x4e20
+ 8000a48:	6084      	str	r4, [r0, #8]
+ 8000a4a:	e9c0 3403 	strd	r3, r4, [r0, #12]
+ 8000a4e:	f001 fa63 	bl	8001f18 <HAL_TIM_Base_Init>
+ 8000a52:	b108      	cbz	r0, 8000a58 <MX_TIM1_Init+0x4c>
+ 8000a54:	f7ff fed2 	bl	80007fc <Error_Handler>
+ 8000a58:	f44f 5380 	mov.w	r3, #4096	@ 0x1000
+ 8000a5c:	4828      	ldr	r0, [pc, #160]	@ (8000b00 <MX_TIM1_Init+0xf4>)
+ 8000a5e:	a903      	add	r1, sp, #12
+ 8000a60:	9303      	str	r3, [sp, #12]
+ 8000a62:	f001 fc27 	bl	80022b4 <HAL_TIM_ConfigClockSource>
+ 8000a66:	b108      	cbz	r0, 8000a6c <MX_TIM1_Init+0x60>
+ 8000a68:	f7ff fec8 	bl	80007fc <Error_Handler>
+ 8000a6c:	4824      	ldr	r0, [pc, #144]	@ (8000b00 <MX_TIM1_Init+0xf4>)
+ 8000a6e:	f001 fa7f 	bl	8001f70 <HAL_TIM_PWM_Init>
+ 8000a72:	b108      	cbz	r0, 8000a78 <MX_TIM1_Init+0x6c>
+ 8000a74:	f7ff fec2 	bl	80007fc <Error_Handler>
+ 8000a78:	2300      	movs	r3, #0
+ 8000a7a:	4821      	ldr	r0, [pc, #132]	@ (8000b00 <MX_TIM1_Init+0xf4>)
+ 8000a7c:	a901      	add	r1, sp, #4
+ 8000a7e:	e9cd 3301 	strd	r3, r3, [sp, #4]
+ 8000a82:	f001 fd0f 	bl	80024a4 <HAL_TIMEx_MasterConfigSynchronization>
+ 8000a86:	b108      	cbz	r0, 8000a8c <MX_TIM1_Init+0x80>
+ 8000a88:	f7ff feb8 	bl	80007fc <Error_Handler>
+ 8000a8c:	2400      	movs	r4, #0
+ 8000a8e:	2260      	movs	r2, #96	@ 0x60
+ 8000a90:	f240 53dc 	movw	r3, #1500	@ 0x5dc
+ 8000a94:	481a      	ldr	r0, [pc, #104]	@ (8000b00 <MX_TIM1_Init+0xf4>)
+ 8000a96:	e9cd 2307 	strd	r2, r3, [sp, #28]
+ 8000a9a:	a907      	add	r1, sp, #28
+ 8000a9c:	4622      	mov	r2, r4
+ 8000a9e:	e9cd 4409 	strd	r4, r4, [sp, #36]	@ 0x24
+ 8000aa2:	e9cd 440b 	strd	r4, r4, [sp, #44]	@ 0x2c
+ 8000aa6:	940d      	str	r4, [sp, #52]	@ 0x34
+ 8000aa8:	f001 fae6 	bl	8002078 <HAL_TIM_PWM_ConfigChannel>
+ 8000aac:	b108      	cbz	r0, 8000ab2 <MX_TIM1_Init+0xa6>
+ 8000aae:	f7ff fea5 	bl	80007fc <Error_Handler>
+ 8000ab2:	2204      	movs	r2, #4
+ 8000ab4:	4812      	ldr	r0, [pc, #72]	@ (8000b00 <MX_TIM1_Init+0xf4>)
+ 8000ab6:	a907      	add	r1, sp, #28
+ 8000ab8:	9408      	str	r4, [sp, #32]
+ 8000aba:	f001 fadd 	bl	8002078 <HAL_TIM_PWM_ConfigChannel>
+ 8000abe:	b108      	cbz	r0, 8000ac4 <MX_TIM1_Init+0xb8>
+ 8000ac0:	f7ff fe9c 	bl	80007fc <Error_Handler>
+ 8000ac4:	2208      	movs	r2, #8
+ 8000ac6:	480e      	ldr	r0, [pc, #56]	@ (8000b00 <MX_TIM1_Init+0xf4>)
+ 8000ac8:	a907      	add	r1, sp, #28
+ 8000aca:	f001 fad5 	bl	8002078 <HAL_TIM_PWM_ConfigChannel>
+ 8000ace:	b108      	cbz	r0, 8000ad4 <MX_TIM1_Init+0xc8>
+ 8000ad0:	f7ff fe94 	bl	80007fc <Error_Handler>
+ 8000ad4:	2300      	movs	r3, #0
+ 8000ad6:	f44f 5200 	mov.w	r2, #8192	@ 0x2000
+ 8000ada:	4809      	ldr	r0, [pc, #36]	@ (8000b00 <MX_TIM1_Init+0xf4>)
+ 8000adc:	a90e      	add	r1, sp, #56	@ 0x38
+ 8000ade:	e9cd 330e 	strd	r3, r3, [sp, #56]	@ 0x38
+ 8000ae2:	e9cd 3310 	strd	r3, r3, [sp, #64]	@ 0x40
+ 8000ae6:	9312      	str	r3, [sp, #72]	@ 0x48
+ 8000ae8:	9213      	str	r2, [sp, #76]	@ 0x4c
+ 8000aea:	9315      	str	r3, [sp, #84]	@ 0x54
+ 8000aec:	f001 fd08 	bl	8002500 <HAL_TIMEx_ConfigBreakDeadTime>
+ 8000af0:	b108      	cbz	r0, 8000af6 <MX_TIM1_Init+0xea>
+ 8000af2:	f7ff fe83 	bl	80007fc <Error_Handler>
+ 8000af6:	4802      	ldr	r0, [pc, #8]	@ (8000b00 <MX_TIM1_Init+0xf4>)
+ 8000af8:	f7ff ff4e 	bl	8000998 <HAL_TIM_MspPostInit>
+ 8000afc:	b016      	add	sp, #88	@ 0x58
+ 8000afe:	bd10      	pop	{r4, pc}
+ 8000b00:	20000144 	.word	0x20000144
+ 8000b04:	40012c00 	.word	0x40012c00
+
+08000b08 <MX_TIM3_Init>:
+ 8000b08:	b510      	push	{r4, lr}
+ 8000b0a:	2400      	movs	r4, #0
+ 8000b0c:	b08a      	sub	sp, #40	@ 0x28
+ 8000b0e:	4621      	mov	r1, r4
+ 8000b10:	221c      	movs	r2, #28
+ 8000b12:	a803      	add	r0, sp, #12
+ 8000b14:	e9cd 4401 	strd	r4, r4, [sp, #4]
+ 8000b18:	f001 fd18 	bl	800254c <memset>
+ 8000b1c:	2347      	movs	r3, #71	@ 0x47
+ 8000b1e:	4816      	ldr	r0, [pc, #88]	@ (8000b78 <MX_TIM3_Init+0x70>)
+ 8000b20:	4916      	ldr	r1, [pc, #88]	@ (8000b7c <MX_TIM3_Init+0x74>)
+ 8000b22:	6084      	str	r4, [r0, #8]
+ 8000b24:	e9c0 1300 	strd	r1, r3, [r0]
+ 8000b28:	f644 631f 	movw	r3, #19999	@ 0x4e1f
+ 8000b2c:	6184      	str	r4, [r0, #24]
+ 8000b2e:	e9c0 3403 	strd	r3, r4, [r0, #12]
+ 8000b32:	f001 fa1d 	bl	8001f70 <HAL_TIM_PWM_Init>
+ 8000b36:	b108      	cbz	r0, 8000b3c <MX_TIM3_Init+0x34>
+ 8000b38:	f7ff fe60 	bl	80007fc <Error_Handler>
+ 8000b3c:	480e      	ldr	r0, [pc, #56]	@ (8000b78 <MX_TIM3_Init+0x70>)
+ 8000b3e:	a901      	add	r1, sp, #4
+ 8000b40:	e9cd 4401 	strd	r4, r4, [sp, #4]
+ 8000b44:	f001 fcae 	bl	80024a4 <HAL_TIMEx_MasterConfigSynchronization>
+ 8000b48:	b108      	cbz	r0, 8000b4e <MX_TIM3_Init+0x46>
+ 8000b4a:	f7ff fe57 	bl	80007fc <Error_Handler>
+ 8000b4e:	2260      	movs	r2, #96	@ 0x60
+ 8000b50:	f240 53dc 	movw	r3, #1500	@ 0x5dc
+ 8000b54:	e9cd 2303 	strd	r2, r3, [sp, #12]
+ 8000b58:	2200      	movs	r2, #0
+ 8000b5a:	4807      	ldr	r0, [pc, #28]	@ (8000b78 <MX_TIM3_Init+0x70>)
+ 8000b5c:	a903      	add	r1, sp, #12
+ 8000b5e:	9205      	str	r2, [sp, #20]
+ 8000b60:	9207      	str	r2, [sp, #28]
+ 8000b62:	f001 fa89 	bl	8002078 <HAL_TIM_PWM_ConfigChannel>
+ 8000b66:	b108      	cbz	r0, 8000b6c <MX_TIM3_Init+0x64>
+ 8000b68:	f7ff fe48 	bl	80007fc <Error_Handler>
+ 8000b6c:	4802      	ldr	r0, [pc, #8]	@ (8000b78 <MX_TIM3_Init+0x70>)
+ 8000b6e:	f7ff ff13 	bl	8000998 <HAL_TIM_MspPostInit>
+ 8000b72:	b00a      	add	sp, #40	@ 0x28
+ 8000b74:	bd10      	pop	{r4, pc}
+ 8000b76:	bf00      	nop
+ 8000b78:	200000b4 	.word	0x200000b4
+ 8000b7c:	40000400 	.word	0x40000400
+
+08000b80 <Reset_Handler>:
+ 8000b80:	f7ff fe6a 	bl	8000858 <SystemInit>
+ 8000b84:	480b      	ldr	r0, [pc, #44]	@ (8000bb4 <LoopFillZerobss+0xe>)
+ 8000b86:	490c      	ldr	r1, [pc, #48]	@ (8000bb8 <LoopFillZerobss+0x12>)
+ 8000b88:	4a0c      	ldr	r2, [pc, #48]	@ (8000bbc <LoopFillZerobss+0x16>)
+ 8000b8a:	2300      	movs	r3, #0
+ 8000b8c:	e002      	b.n	8000b94 <LoopCopyDataInit>
+
+08000b8e <CopyDataInit>:
+ 8000b8e:	58d4      	ldr	r4, [r2, r3]
+ 8000b90:	50c4      	str	r4, [r0, r3]
+ 8000b92:	3304      	adds	r3, #4
+
+08000b94 <LoopCopyDataInit>:
+ 8000b94:	18c4      	adds	r4, r0, r3
+ 8000b96:	428c      	cmp	r4, r1
+ 8000b98:	d3f9      	bcc.n	8000b8e <CopyDataInit>
+ 8000b9a:	4a09      	ldr	r2, [pc, #36]	@ (8000bc0 <LoopFillZerobss+0x1a>)
+ 8000b9c:	4c09      	ldr	r4, [pc, #36]	@ (8000bc4 <LoopFillZerobss+0x1e>)
+ 8000b9e:	2300      	movs	r3, #0
+ 8000ba0:	e001      	b.n	8000ba6 <LoopFillZerobss>
+
+08000ba2 <FillZerobss>:
+ 8000ba2:	6013      	str	r3, [r2, #0]
+ 8000ba4:	3204      	adds	r2, #4
+
+08000ba6 <LoopFillZerobss>:
+ 8000ba6:	42a2      	cmp	r2, r4
+ 8000ba8:	d3fb      	bcc.n	8000ba2 <FillZerobss>
+ 8000baa:	f001 fcd7 	bl	800255c <__libc_init_array>
+ 8000bae:	f7ff fdbd 	bl	800072c <main>
+ 8000bb2:	4770      	bx	lr
+ 8000bb4:	20000000 	.word	0x20000000
+ 8000bb8:	2000000c 	.word	0x2000000c
+ 8000bbc:	080025f0 	.word	0x080025f0
+ 8000bc0:	2000000c 	.word	0x2000000c
+ 8000bc4:	20000190 	.word	0x20000190
+
+08000bc8 <ADC1_2_IRQHandler>:
+ 8000bc8:	e7fe      	b.n	8000bc8 <ADC1_2_IRQHandler>
+	...
+
+08000bcc <HAL_InitTick>:
+ 8000bcc:	b538      	push	{r3, r4, r5, lr}
+ 8000bce:	4b0e      	ldr	r3, [pc, #56]	@ (8000c08 <HAL_InitTick+0x3c>)
+ 8000bd0:	4605      	mov	r5, r0
+ 8000bd2:	781a      	ldrb	r2, [r3, #0]
+ 8000bd4:	f44f 737a 	mov.w	r3, #1000	@ 0x3e8
+ 8000bd8:	fbb3 f3f2 	udiv	r3, r3, r2
+ 8000bdc:	4a0b      	ldr	r2, [pc, #44]	@ (8000c0c <HAL_InitTick+0x40>)
+ 8000bde:	6810      	ldr	r0, [r2, #0]
+ 8000be0:	fbb0 f0f3 	udiv	r0, r0, r3
+ 8000be4:	f000 f9b0 	bl	8000f48 <HAL_SYSTICK_Config>
+ 8000be8:	4604      	mov	r4, r0
+ 8000bea:	b958      	cbnz	r0, 8000c04 <HAL_InitTick+0x38>
+ 8000bec:	2d0f      	cmp	r5, #15
+ 8000bee:	d809      	bhi.n	8000c04 <HAL_InitTick+0x38>
+ 8000bf0:	4602      	mov	r2, r0
+ 8000bf2:	4629      	mov	r1, r5
+ 8000bf4:	f04f 30ff 	mov.w	r0, #4294967295
+ 8000bf8:	f000 f976 	bl	8000ee8 <HAL_NVIC_SetPriority>
+ 8000bfc:	4620      	mov	r0, r4
+ 8000bfe:	4b04      	ldr	r3, [pc, #16]	@ (8000c10 <HAL_InitTick+0x44>)
+ 8000c00:	601d      	str	r5, [r3, #0]
+ 8000c02:	bd38      	pop	{r3, r4, r5, pc}
+ 8000c04:	2001      	movs	r0, #1
+ 8000c06:	e7fc      	b.n	8000c02 <HAL_InitTick+0x36>
+ 8000c08:	20000004 	.word	0x20000004
+ 8000c0c:	20000000 	.word	0x20000000
+ 8000c10:	20000008 	.word	0x20000008
+
+08000c14 <HAL_Init>:
+ 8000c14:	4a07      	ldr	r2, [pc, #28]	@ (8000c34 <HAL_Init+0x20>)
+ 8000c16:	b508      	push	{r3, lr}
+ 8000c18:	6813      	ldr	r3, [r2, #0]
+ 8000c1a:	2003      	movs	r0, #3
+ 8000c1c:	f043 0310 	orr.w	r3, r3, #16
+ 8000c20:	6013      	str	r3, [r2, #0]
+ 8000c22:	f000 f94f 	bl	8000ec4 <HAL_NVIC_SetPriorityGrouping>
+ 8000c26:	200f      	movs	r0, #15
+ 8000c28:	f7ff ffd0 	bl	8000bcc <HAL_InitTick>
+ 8000c2c:	f7ff fde8 	bl	8000800 <HAL_MspInit>
+ 8000c30:	2000      	movs	r0, #0
+ 8000c32:	bd08      	pop	{r3, pc}
+ 8000c34:	40022000 	.word	0x40022000
+
+08000c38 <HAL_IncTick>:
+ 8000c38:	4a03      	ldr	r2, [pc, #12]	@ (8000c48 <HAL_IncTick+0x10>)
+ 8000c3a:	4b04      	ldr	r3, [pc, #16]	@ (8000c4c <HAL_IncTick+0x14>)
+ 8000c3c:	6811      	ldr	r1, [r2, #0]
+ 8000c3e:	781b      	ldrb	r3, [r3, #0]
+ 8000c40:	440b      	add	r3, r1
+ 8000c42:	6013      	str	r3, [r2, #0]
+ 8000c44:	4770      	bx	lr
+ 8000c46:	bf00      	nop
+ 8000c48:	2000018c 	.word	0x2000018c
+ 8000c4c:	20000004 	.word	0x20000004
+
+08000c50 <HAL_GetTick>:
+ 8000c50:	4b01      	ldr	r3, [pc, #4]	@ (8000c58 <HAL_GetTick+0x8>)
+ 8000c52:	6818      	ldr	r0, [r3, #0]
+ 8000c54:	4770      	bx	lr
+ 8000c56:	bf00      	nop
+ 8000c58:	2000018c 	.word	0x2000018c
+
+08000c5c <HAL_Delay>:
+ 8000c5c:	b538      	push	{r3, r4, r5, lr}
+ 8000c5e:	4604      	mov	r4, r0
+ 8000c60:	f7ff fff6 	bl	8000c50 <HAL_GetTick>
+ 8000c64:	4605      	mov	r5, r0
+ 8000c66:	1c63      	adds	r3, r4, #1
+ 8000c68:	bf1e      	ittt	ne
+ 8000c6a:	4b04      	ldrne	r3, [pc, #16]	@ (8000c7c <HAL_Delay+0x20>)
+ 8000c6c:	781b      	ldrbne	r3, [r3, #0]
+ 8000c6e:	18e4      	addne	r4, r4, r3
+ 8000c70:	f7ff ffee 	bl	8000c50 <HAL_GetTick>
+ 8000c74:	1b43      	subs	r3, r0, r5
+ 8000c76:	42a3      	cmp	r3, r4
+ 8000c78:	d3fa      	bcc.n	8000c70 <HAL_Delay+0x14>
+ 8000c7a:	bd38      	pop	{r3, r4, r5, pc}
+ 8000c7c:	20000004 	.word	0x20000004
+
+08000c80 <HAL_ADC_ConfigChannel>:
+ 8000c80:	2300      	movs	r3, #0
+ 8000c82:	b573      	push	{r0, r1, r4, r5, r6, lr}
+ 8000c84:	9301      	str	r3, [sp, #4]
+ 8000c86:	f890 3024 	ldrb.w	r3, [r0, #36]	@ 0x24
+ 8000c8a:	4604      	mov	r4, r0
+ 8000c8c:	2b01      	cmp	r3, #1
+ 8000c8e:	d06c      	beq.n	8000d6a <HAL_ADC_ConfigChannel+0xea>
+ 8000c90:	2301      	movs	r3, #1
+ 8000c92:	f880 3024 	strb.w	r3, [r0, #36]	@ 0x24
+ 8000c96:	684d      	ldr	r5, [r1, #4]
+ 8000c98:	6802      	ldr	r2, [r0, #0]
+ 8000c9a:	2d06      	cmp	r5, #6
+ 8000c9c:	6808      	ldr	r0, [r1, #0]
+ 8000c9e:	eb05 0385 	add.w	r3, r5, r5, lsl #2
+ 8000ca2:	d822      	bhi.n	8000cea <HAL_ADC_ConfigChannel+0x6a>
+ 8000ca4:	261f      	movs	r6, #31
+ 8000ca6:	6b55      	ldr	r5, [r2, #52]	@ 0x34
+ 8000ca8:	3b05      	subs	r3, #5
+ 8000caa:	409e      	lsls	r6, r3
+ 8000cac:	ea25 0506 	bic.w	r5, r5, r6
+ 8000cb0:	fa00 f303 	lsl.w	r3, r0, r3
+ 8000cb4:	432b      	orrs	r3, r5
+ 8000cb6:	6353      	str	r3, [r2, #52]	@ 0x34
+ 8000cb8:	2809      	cmp	r0, #9
+ 8000cba:	688b      	ldr	r3, [r1, #8]
+ 8000cbc:	eb00 0540 	add.w	r5, r0, r0, lsl #1
+ 8000cc0:	f04f 0107 	mov.w	r1, #7
+ 8000cc4:	d929      	bls.n	8000d1a <HAL_ADC_ConfigChannel+0x9a>
+ 8000cc6:	68d6      	ldr	r6, [r2, #12]
+ 8000cc8:	3d1e      	subs	r5, #30
+ 8000cca:	40a9      	lsls	r1, r5
+ 8000ccc:	ea26 0101 	bic.w	r1, r6, r1
+ 8000cd0:	40ab      	lsls	r3, r5
+ 8000cd2:	430b      	orrs	r3, r1
+ 8000cd4:	60d3      	str	r3, [r2, #12]
+ 8000cd6:	f1a0 0310 	sub.w	r3, r0, #16
+ 8000cda:	2b01      	cmp	r3, #1
+ 8000cdc:	d925      	bls.n	8000d2a <HAL_ADC_ConfigChannel+0xaa>
+ 8000cde:	2000      	movs	r0, #0
+ 8000ce0:	2300      	movs	r3, #0
+ 8000ce2:	f884 3024 	strb.w	r3, [r4, #36]	@ 0x24
+ 8000ce6:	b002      	add	sp, #8
+ 8000ce8:	bd70      	pop	{r4, r5, r6, pc}
+ 8000cea:	2d0c      	cmp	r5, #12
+ 8000cec:	f04f 051f 	mov.w	r5, #31
+ 8000cf0:	d809      	bhi.n	8000d06 <HAL_ADC_ConfigChannel+0x86>
+ 8000cf2:	6b16      	ldr	r6, [r2, #48]	@ 0x30
+ 8000cf4:	3b23      	subs	r3, #35	@ 0x23
+ 8000cf6:	409d      	lsls	r5, r3
+ 8000cf8:	ea26 0505 	bic.w	r5, r6, r5
+ 8000cfc:	fa00 f303 	lsl.w	r3, r0, r3
+ 8000d00:	432b      	orrs	r3, r5
+ 8000d02:	6313      	str	r3, [r2, #48]	@ 0x30
+ 8000d04:	e7d8      	b.n	8000cb8 <HAL_ADC_ConfigChannel+0x38>
+ 8000d06:	6ad6      	ldr	r6, [r2, #44]	@ 0x2c
+ 8000d08:	3b41      	subs	r3, #65	@ 0x41
+ 8000d0a:	409d      	lsls	r5, r3
+ 8000d0c:	ea26 0505 	bic.w	r5, r6, r5
+ 8000d10:	fa00 f303 	lsl.w	r3, r0, r3
+ 8000d14:	432b      	orrs	r3, r5
+ 8000d16:	62d3      	str	r3, [r2, #44]	@ 0x2c
+ 8000d18:	e7ce      	b.n	8000cb8 <HAL_ADC_ConfigChannel+0x38>
+ 8000d1a:	6910      	ldr	r0, [r2, #16]
+ 8000d1c:	40a9      	lsls	r1, r5
+ 8000d1e:	ea20 0101 	bic.w	r1, r0, r1
+ 8000d22:	40ab      	lsls	r3, r5
+ 8000d24:	430b      	orrs	r3, r1
+ 8000d26:	6113      	str	r3, [r2, #16]
+ 8000d28:	e7d9      	b.n	8000cde <HAL_ADC_ConfigChannel+0x5e>
+ 8000d2a:	4b11      	ldr	r3, [pc, #68]	@ (8000d70 <HAL_ADC_ConfigChannel+0xf0>)
+ 8000d2c:	429a      	cmp	r2, r3
+ 8000d2e:	d116      	bne.n	8000d5e <HAL_ADC_ConfigChannel+0xde>
+ 8000d30:	6893      	ldr	r3, [r2, #8]
+ 8000d32:	021b      	lsls	r3, r3, #8
+ 8000d34:	d4d3      	bmi.n	8000cde <HAL_ADC_ConfigChannel+0x5e>
+ 8000d36:	6893      	ldr	r3, [r2, #8]
+ 8000d38:	2810      	cmp	r0, #16
+ 8000d3a:	f443 0300 	orr.w	r3, r3, #8388608	@ 0x800000
+ 8000d3e:	6093      	str	r3, [r2, #8]
+ 8000d40:	d1cd      	bne.n	8000cde <HAL_ADC_ConfigChannel+0x5e>
+ 8000d42:	4b0c      	ldr	r3, [pc, #48]	@ (8000d74 <HAL_ADC_ConfigChannel+0xf4>)
+ 8000d44:	4a0c      	ldr	r2, [pc, #48]	@ (8000d78 <HAL_ADC_ConfigChannel+0xf8>)
+ 8000d46:	681b      	ldr	r3, [r3, #0]
+ 8000d48:	fbb3 f3f2 	udiv	r3, r3, r2
+ 8000d4c:	220a      	movs	r2, #10
+ 8000d4e:	4353      	muls	r3, r2
+ 8000d50:	9301      	str	r3, [sp, #4]
+ 8000d52:	9b01      	ldr	r3, [sp, #4]
+ 8000d54:	2b00      	cmp	r3, #0
+ 8000d56:	d0c2      	beq.n	8000cde <HAL_ADC_ConfigChannel+0x5e>
+ 8000d58:	9b01      	ldr	r3, [sp, #4]
+ 8000d5a:	3b01      	subs	r3, #1
+ 8000d5c:	e7f8      	b.n	8000d50 <HAL_ADC_ConfigChannel+0xd0>
+ 8000d5e:	6aa3      	ldr	r3, [r4, #40]	@ 0x28
+ 8000d60:	2001      	movs	r0, #1
+ 8000d62:	f043 0320 	orr.w	r3, r3, #32
+ 8000d66:	62a3      	str	r3, [r4, #40]	@ 0x28
+ 8000d68:	e7ba      	b.n	8000ce0 <HAL_ADC_ConfigChannel+0x60>
+ 8000d6a:	2002      	movs	r0, #2
+ 8000d6c:	e7bb      	b.n	8000ce6 <HAL_ADC_ConfigChannel+0x66>
+ 8000d6e:	bf00      	nop
+ 8000d70:	40012400 	.word	0x40012400
+ 8000d74:	20000000 	.word	0x20000000
+ 8000d78:	000f4240 	.word	0x000f4240
+
+08000d7c <ADC_ConversionStop_Disable>:
+ 8000d7c:	b538      	push	{r3, r4, r5, lr}
+ 8000d7e:	6803      	ldr	r3, [r0, #0]
+ 8000d80:	4604      	mov	r4, r0
+ 8000d82:	689a      	ldr	r2, [r3, #8]
+ 8000d84:	07d1      	lsls	r1, r2, #31
+ 8000d86:	d401      	bmi.n	8000d8c <ADC_ConversionStop_Disable+0x10>
+ 8000d88:	2000      	movs	r0, #0
+ 8000d8a:	bd38      	pop	{r3, r4, r5, pc}
+ 8000d8c:	689a      	ldr	r2, [r3, #8]
+ 8000d8e:	f022 0201 	bic.w	r2, r2, #1
+ 8000d92:	609a      	str	r2, [r3, #8]
+ 8000d94:	f7ff ff5c 	bl	8000c50 <HAL_GetTick>
+ 8000d98:	4605      	mov	r5, r0
+ 8000d9a:	6823      	ldr	r3, [r4, #0]
+ 8000d9c:	689b      	ldr	r3, [r3, #8]
+ 8000d9e:	07db      	lsls	r3, r3, #31
+ 8000da0:	d5f2      	bpl.n	8000d88 <ADC_ConversionStop_Disable+0xc>
+ 8000da2:	f7ff ff55 	bl	8000c50 <HAL_GetTick>
+ 8000da6:	1b40      	subs	r0, r0, r5
+ 8000da8:	2802      	cmp	r0, #2
+ 8000daa:	d9f6      	bls.n	8000d9a <ADC_ConversionStop_Disable+0x1e>
+ 8000dac:	6823      	ldr	r3, [r4, #0]
+ 8000dae:	689b      	ldr	r3, [r3, #8]
+ 8000db0:	07da      	lsls	r2, r3, #31
+ 8000db2:	d5f2      	bpl.n	8000d9a <ADC_ConversionStop_Disable+0x1e>
+ 8000db4:	6aa3      	ldr	r3, [r4, #40]	@ 0x28
+ 8000db6:	2001      	movs	r0, #1
+ 8000db8:	f043 0310 	orr.w	r3, r3, #16
+ 8000dbc:	62a3      	str	r3, [r4, #40]	@ 0x28
+ 8000dbe:	6ae3      	ldr	r3, [r4, #44]	@ 0x2c
+ 8000dc0:	f043 0301 	orr.w	r3, r3, #1
+ 8000dc4:	62e3      	str	r3, [r4, #44]	@ 0x2c
+ 8000dc6:	e7e0      	b.n	8000d8a <ADC_ConversionStop_Disable+0xe>
+
+08000dc8 <HAL_ADC_Init>:
+ 8000dc8:	b5f8      	push	{r3, r4, r5, r6, r7, lr}
+ 8000dca:	4604      	mov	r4, r0
+ 8000dcc:	2800      	cmp	r0, #0
+ 8000dce:	d06d      	beq.n	8000eac <HAL_ADC_Init+0xe4>
+ 8000dd0:	6a83      	ldr	r3, [r0, #40]	@ 0x28
+ 8000dd2:	b923      	cbnz	r3, 8000dde <HAL_ADC_Init+0x16>
+ 8000dd4:	62c3      	str	r3, [r0, #44]	@ 0x2c
+ 8000dd6:	f880 3024 	strb.w	r3, [r0, #36]	@ 0x24
+ 8000dda:	f7ff fba1 	bl	8000520 <HAL_ADC_MspInit>
+ 8000dde:	4620      	mov	r0, r4
+ 8000de0:	f7ff ffcc 	bl	8000d7c <ADC_ConversionStop_Disable>
+ 8000de4:	6aa3      	ldr	r3, [r4, #40]	@ 0x28
+ 8000de6:	f013 0310 	ands.w	r3, r3, #16
+ 8000dea:	d161      	bne.n	8000eb0 <HAL_ADC_Init+0xe8>
+ 8000dec:	2800      	cmp	r0, #0
+ 8000dee:	d15f      	bne.n	8000eb0 <HAL_ADC_Init+0xe8>
+ 8000df0:	6aa2      	ldr	r2, [r4, #40]	@ 0x28
+ 8000df2:	6861      	ldr	r1, [r4, #4]
+ 8000df4:	f422 5288 	bic.w	r2, r2, #4352	@ 0x1100
+ 8000df8:	f022 0202 	bic.w	r2, r2, #2
+ 8000dfc:	f042 0202 	orr.w	r2, r2, #2
+ 8000e00:	69e5      	ldr	r5, [r4, #28]
+ 8000e02:	68a6      	ldr	r6, [r4, #8]
+ 8000e04:	62a2      	str	r2, [r4, #40]	@ 0x28
+ 8000e06:	7b22      	ldrb	r2, [r4, #12]
+ 8000e08:	4329      	orrs	r1, r5
+ 8000e0a:	f5b6 7f80 	cmp.w	r6, #256	@ 0x100
+ 8000e0e:	ea41 0142 	orr.w	r1, r1, r2, lsl #1
+ 8000e12:	d036      	beq.n	8000e82 <HAL_ADC_Init+0xba>
+ 8000e14:	1e77      	subs	r7, r6, #1
+ 8000e16:	427d      	negs	r5, r7
+ 8000e18:	417d      	adcs	r5, r7
+ 8000e1a:	022d      	lsls	r5, r5, #8
+ 8000e1c:	7d27      	ldrb	r7, [r4, #20]
+ 8000e1e:	2f01      	cmp	r7, #1
+ 8000e20:	d106      	bne.n	8000e30 <HAL_ADC_Init+0x68>
+ 8000e22:	bb82      	cbnz	r2, 8000e86 <HAL_ADC_Init+0xbe>
+ 8000e24:	69a2      	ldr	r2, [r4, #24]
+ 8000e26:	3a01      	subs	r2, #1
+ 8000e28:	ea45 3242 	orr.w	r2, r5, r2, lsl #13
+ 8000e2c:	f442 6500 	orr.w	r5, r2, #2048	@ 0x800
+ 8000e30:	6822      	ldr	r2, [r4, #0]
+ 8000e32:	f5b6 7f80 	cmp.w	r6, #256	@ 0x100
+ 8000e36:	6857      	ldr	r7, [r2, #4]
+ 8000e38:	f427 4769 	bic.w	r7, r7, #59648	@ 0xe900
+ 8000e3c:	ea45 0507 	orr.w	r5, r5, r7
+ 8000e40:	6055      	str	r5, [r2, #4]
+ 8000e42:	6897      	ldr	r7, [r2, #8]
+ 8000e44:	4d1d      	ldr	r5, [pc, #116]	@ (8000ebc <HAL_ADC_Init+0xf4>)
+ 8000e46:	ea05 0507 	and.w	r5, r5, r7
+ 8000e4a:	ea45 0501 	orr.w	r5, r5, r1
+ 8000e4e:	6095      	str	r5, [r2, #8]
+ 8000e50:	d001      	beq.n	8000e56 <HAL_ADC_Init+0x8e>
+ 8000e52:	2e01      	cmp	r6, #1
+ 8000e54:	d102      	bne.n	8000e5c <HAL_ADC_Init+0x94>
+ 8000e56:	6923      	ldr	r3, [r4, #16]
+ 8000e58:	3b01      	subs	r3, #1
+ 8000e5a:	051b      	lsls	r3, r3, #20
+ 8000e5c:	6ad5      	ldr	r5, [r2, #44]	@ 0x2c
+ 8000e5e:	f425 0570 	bic.w	r5, r5, #15728640	@ 0xf00000
+ 8000e62:	432b      	orrs	r3, r5
+ 8000e64:	62d3      	str	r3, [r2, #44]	@ 0x2c
+ 8000e66:	6892      	ldr	r2, [r2, #8]
+ 8000e68:	4b15      	ldr	r3, [pc, #84]	@ (8000ec0 <HAL_ADC_Init+0xf8>)
+ 8000e6a:	4013      	ands	r3, r2
+ 8000e6c:	4299      	cmp	r1, r3
+ 8000e6e:	d113      	bne.n	8000e98 <HAL_ADC_Init+0xd0>
+ 8000e70:	2300      	movs	r3, #0
+ 8000e72:	62e3      	str	r3, [r4, #44]	@ 0x2c
+ 8000e74:	6aa3      	ldr	r3, [r4, #40]	@ 0x28
+ 8000e76:	f023 0303 	bic.w	r3, r3, #3
+ 8000e7a:	f043 0301 	orr.w	r3, r3, #1
+ 8000e7e:	62a3      	str	r3, [r4, #40]	@ 0x28
+ 8000e80:	bdf8      	pop	{r3, r4, r5, r6, r7, pc}
+ 8000e82:	4635      	mov	r5, r6
+ 8000e84:	e7ca      	b.n	8000e1c <HAL_ADC_Init+0x54>
+ 8000e86:	6aa2      	ldr	r2, [r4, #40]	@ 0x28
+ 8000e88:	f042 0220 	orr.w	r2, r2, #32
+ 8000e8c:	62a2      	str	r2, [r4, #40]	@ 0x28
+ 8000e8e:	6ae2      	ldr	r2, [r4, #44]	@ 0x2c
+ 8000e90:	f042 0201 	orr.w	r2, r2, #1
+ 8000e94:	62e2      	str	r2, [r4, #44]	@ 0x2c
+ 8000e96:	e7cb      	b.n	8000e30 <HAL_ADC_Init+0x68>
+ 8000e98:	6aa3      	ldr	r3, [r4, #40]	@ 0x28
+ 8000e9a:	f023 0312 	bic.w	r3, r3, #18
+ 8000e9e:	f043 0310 	orr.w	r3, r3, #16
+ 8000ea2:	62a3      	str	r3, [r4, #40]	@ 0x28
+ 8000ea4:	6ae3      	ldr	r3, [r4, #44]	@ 0x2c
+ 8000ea6:	f043 0301 	orr.w	r3, r3, #1
+ 8000eaa:	62e3      	str	r3, [r4, #44]	@ 0x2c
+ 8000eac:	2001      	movs	r0, #1
+ 8000eae:	e7e7      	b.n	8000e80 <HAL_ADC_Init+0xb8>
+ 8000eb0:	6aa3      	ldr	r3, [r4, #40]	@ 0x28
+ 8000eb2:	f043 0310 	orr.w	r3, r3, #16
+ 8000eb6:	62a3      	str	r3, [r4, #40]	@ 0x28
+ 8000eb8:	e7f8      	b.n	8000eac <HAL_ADC_Init+0xe4>
+ 8000eba:	bf00      	nop
+ 8000ebc:	ffe1f7fd 	.word	0xffe1f7fd
+ 8000ec0:	ff1f0efe 	.word	0xff1f0efe
+
+08000ec4 <HAL_NVIC_SetPriorityGrouping>:
+ 8000ec4:	4907      	ldr	r1, [pc, #28]	@ (8000ee4 <HAL_NVIC_SetPriorityGrouping+0x20>)
+ 8000ec6:	0203      	lsls	r3, r0, #8
+ 8000ec8:	68ca      	ldr	r2, [r1, #12]
+ 8000eca:	f403 63e0 	and.w	r3, r3, #1792	@ 0x700
+ 8000ece:	f422 62e0 	bic.w	r2, r2, #1792	@ 0x700
+ 8000ed2:	0412      	lsls	r2, r2, #16
+ 8000ed4:	0c12      	lsrs	r2, r2, #16
+ 8000ed6:	4313      	orrs	r3, r2
+ 8000ed8:	f043 63bf 	orr.w	r3, r3, #100139008	@ 0x5f80000
+ 8000edc:	f443 3300 	orr.w	r3, r3, #131072	@ 0x20000
+ 8000ee0:	60cb      	str	r3, [r1, #12]
+ 8000ee2:	4770      	bx	lr
+ 8000ee4:	e000ed00 	.word	0xe000ed00
+
+08000ee8 <HAL_NVIC_SetPriority>:
+ 8000ee8:	4b15      	ldr	r3, [pc, #84]	@ (8000f40 <HAL_NVIC_SetPriority+0x58>)
+ 8000eea:	b530      	push	{r4, r5, lr}
+ 8000eec:	68dc      	ldr	r4, [r3, #12]
+ 8000eee:	f3c4 2402 	ubfx	r4, r4, #8, #3
+ 8000ef2:	f1c4 0307 	rsb	r3, r4, #7
+ 8000ef6:	1d25      	adds	r5, r4, #4
+ 8000ef8:	2b04      	cmp	r3, #4
+ 8000efa:	bf28      	it	cs
+ 8000efc:	2304      	movcs	r3, #4
+ 8000efe:	2d06      	cmp	r5, #6
+ 8000f00:	f04f 35ff 	mov.w	r5, #4294967295
+ 8000f04:	bf94      	ite	ls
+ 8000f06:	2400      	movls	r4, #0
+ 8000f08:	3c03      	subhi	r4, #3
+ 8000f0a:	fa05 f303 	lsl.w	r3, r5, r3
+ 8000f0e:	ea21 0303 	bic.w	r3, r1, r3
+ 8000f12:	40a5      	lsls	r5, r4
+ 8000f14:	ea22 0205 	bic.w	r2, r2, r5
+ 8000f18:	40a3      	lsls	r3, r4
+ 8000f1a:	2800      	cmp	r0, #0
+ 8000f1c:	ea43 0302 	orr.w	r3, r3, r2
+ 8000f20:	bfac      	ite	ge
+ 8000f22:	f100 4060 	addge.w	r0, r0, #3758096384	@ 0xe0000000
+ 8000f26:	4a07      	ldrlt	r2, [pc, #28]	@ (8000f44 <HAL_NVIC_SetPriority+0x5c>)
+ 8000f28:	ea4f 1303 	mov.w	r3, r3, lsl #4
+ 8000f2c:	b2db      	uxtb	r3, r3
+ 8000f2e:	bfab      	itete	ge
+ 8000f30:	f500 4061 	addge.w	r0, r0, #57600	@ 0xe100
+ 8000f34:	f000 000f 	andlt.w	r0, r0, #15
+ 8000f38:	f880 3300 	strbge.w	r3, [r0, #768]	@ 0x300
+ 8000f3c:	5413      	strblt	r3, [r2, r0]
+ 8000f3e:	bd30      	pop	{r4, r5, pc}
+ 8000f40:	e000ed00 	.word	0xe000ed00
+ 8000f44:	e000ed14 	.word	0xe000ed14
+
+08000f48 <HAL_SYSTICK_Config>:
+ 8000f48:	3801      	subs	r0, #1
+ 8000f4a:	f1b0 7f80 	cmp.w	r0, #16777216	@ 0x1000000
+ 8000f4e:	d20b      	bcs.n	8000f68 <HAL_SYSTICK_Config+0x20>
+ 8000f50:	f04f 23e0 	mov.w	r3, #3758153728	@ 0xe000e000
+ 8000f54:	21f0      	movs	r1, #240	@ 0xf0
+ 8000f56:	4a05      	ldr	r2, [pc, #20]	@ (8000f6c <HAL_SYSTICK_Config+0x24>)
+ 8000f58:	6158      	str	r0, [r3, #20]
+ 8000f5a:	f882 1023 	strb.w	r1, [r2, #35]	@ 0x23
+ 8000f5e:	2000      	movs	r0, #0
+ 8000f60:	2207      	movs	r2, #7
+ 8000f62:	6198      	str	r0, [r3, #24]
+ 8000f64:	611a      	str	r2, [r3, #16]
+ 8000f66:	4770      	bx	lr
+ 8000f68:	2001      	movs	r0, #1
+ 8000f6a:	4770      	bx	lr
+ 8000f6c:	e000ed00 	.word	0xe000ed00
+
+08000f70 <HAL_GPIO_Init>:
+ 8000f70:	e92d 4ff7 	stmdb	sp!, {r0, r1, r2, r4, r5, r6, r7, r8, r9, sl, fp, lr}
+ 8000f74:	2400      	movs	r4, #0
+ 8000f76:	4626      	mov	r6, r4
+ 8000f78:	f8df c188 	ldr.w	ip, [pc, #392]	@ 8001104 <HAL_GPIO_Init+0x194>
+ 8000f7c:	4b62      	ldr	r3, [pc, #392]	@ (8001108 <HAL_GPIO_Init+0x198>)
+ 8000f7e:	f8df e18c 	ldr.w	lr, [pc, #396]	@ 800110c <HAL_GPIO_Init+0x19c>
+ 8000f82:	f8df 818c 	ldr.w	r8, [pc, #396]	@ 8001110 <HAL_GPIO_Init+0x1a0>
+ 8000f86:	680a      	ldr	r2, [r1, #0]
+ 8000f88:	fa32 f506 	lsrs.w	r5, r2, r6
+ 8000f8c:	d102      	bne.n	8000f94 <HAL_GPIO_Init+0x24>
+ 8000f8e:	b003      	add	sp, #12
+ 8000f90:	e8bd 8ff0 	ldmia.w	sp!, {r4, r5, r6, r7, r8, r9, sl, fp, pc}
+ 8000f94:	2701      	movs	r7, #1
+ 8000f96:	40b7      	lsls	r7, r6
+ 8000f98:	ea02 0507 	and.w	r5, r2, r7
+ 8000f9c:	ea37 0202 	bics.w	r2, r7, r2
+ 8000fa0:	d17a      	bne.n	8001098 <HAL_GPIO_Init+0x128>
+ 8000fa2:	684a      	ldr	r2, [r1, #4]
+ 8000fa4:	2a03      	cmp	r2, #3
+ 8000fa6:	d807      	bhi.n	8000fb8 <HAL_GPIO_Init+0x48>
+ 8000fa8:	3a01      	subs	r2, #1
+ 8000faa:	2a02      	cmp	r2, #2
+ 8000fac:	f200 8083 	bhi.w	80010b6 <HAL_GPIO_Init+0x146>
+ 8000fb0:	e8df f002 	tbb	[pc, r2]
+ 8000fb4:	9792      	.short	0x9792
+ 8000fb6:	9d          	.byte	0x9d
+ 8000fb7:	00          	.byte	0x00
+ 8000fb8:	2a12      	cmp	r2, #18
+ 8000fba:	f000 8095 	beq.w	80010e8 <HAL_GPIO_Init+0x178>
+ 8000fbe:	d86d      	bhi.n	800109c <HAL_GPIO_Init+0x12c>
+ 8000fc0:	2a11      	cmp	r2, #17
+ 8000fc2:	f000 808b 	beq.w	80010dc <HAL_GPIO_Init+0x16c>
+ 8000fc6:	2dff      	cmp	r5, #255	@ 0xff
+ 8000fc8:	bf98      	it	ls
+ 8000fca:	4681      	movls	r9, r0
+ 8000fcc:	f04f 0b0f 	mov.w	fp, #15
+ 8000fd0:	bf88      	it	hi
+ 8000fd2:	f100 0904 	addhi.w	r9, r0, #4
+ 8000fd6:	ea4f 0286 	mov.w	r2, r6, lsl #2
+ 8000fda:	f8d9 7000 	ldr.w	r7, [r9]
+ 8000fde:	bf88      	it	hi
+ 8000fe0:	3a20      	subhi	r2, #32
+ 8000fe2:	fa0b fa02 	lsl.w	sl, fp, r2
+ 8000fe6:	ea27 070a 	bic.w	r7, r7, sl
+ 8000fea:	fa04 f202 	lsl.w	r2, r4, r2
+ 8000fee:	4317      	orrs	r7, r2
+ 8000ff0:	f8c9 7000 	str.w	r7, [r9]
+ 8000ff4:	f8d1 9004 	ldr.w	r9, [r1, #4]
+ 8000ff8:	f019 5f80 	tst.w	r9, #268435456	@ 0x10000000
+ 8000ffc:	d04c      	beq.n	8001098 <HAL_GPIO_Init+0x128>
+ 8000ffe:	f8dc 2018 	ldr.w	r2, [ip, #24]
+ 8001002:	f026 0703 	bic.w	r7, r6, #3
+ 8001006:	f042 0201 	orr.w	r2, r2, #1
+ 800100a:	f8cc 2018 	str.w	r2, [ip, #24]
+ 800100e:	f8dc 2018 	ldr.w	r2, [ip, #24]
+ 8001012:	f107 4780 	add.w	r7, r7, #1073741824	@ 0x40000000
+ 8001016:	f002 0201 	and.w	r2, r2, #1
+ 800101a:	9201      	str	r2, [sp, #4]
+ 800101c:	f507 3780 	add.w	r7, r7, #65536	@ 0x10000
+ 8001020:	f006 0a03 	and.w	sl, r6, #3
+ 8001024:	9a01      	ldr	r2, [sp, #4]
+ 8001026:	ea4f 0a8a 	mov.w	sl, sl, lsl #2
+ 800102a:	68ba      	ldr	r2, [r7, #8]
+ 800102c:	fa0b fb0a 	lsl.w	fp, fp, sl
+ 8001030:	ea22 0b0b 	bic.w	fp, r2, fp
+ 8001034:	4a37      	ldr	r2, [pc, #220]	@ (8001114 <HAL_GPIO_Init+0x1a4>)
+ 8001036:	4290      	cmp	r0, r2
+ 8001038:	d05d      	beq.n	80010f6 <HAL_GPIO_Init+0x186>
+ 800103a:	f502 6280 	add.w	r2, r2, #1024	@ 0x400
+ 800103e:	4290      	cmp	r0, r2
+ 8001040:	d05b      	beq.n	80010fa <HAL_GPIO_Init+0x18a>
+ 8001042:	f502 6280 	add.w	r2, r2, #1024	@ 0x400
+ 8001046:	4290      	cmp	r0, r2
+ 8001048:	d059      	beq.n	80010fe <HAL_GPIO_Init+0x18e>
+ 800104a:	f502 6280 	add.w	r2, r2, #1024	@ 0x400
+ 800104e:	4290      	cmp	r0, r2
+ 8001050:	bf14      	ite	ne
+ 8001052:	2204      	movne	r2, #4
+ 8001054:	2203      	moveq	r2, #3
+ 8001056:	fa02 f20a 	lsl.w	r2, r2, sl
+ 800105a:	ea42 020b 	orr.w	r2, r2, fp
+ 800105e:	60ba      	str	r2, [r7, #8]
+ 8001060:	689a      	ldr	r2, [r3, #8]
+ 8001062:	f419 1f80 	tst.w	r9, #1048576	@ 0x100000
+ 8001066:	bf14      	ite	ne
+ 8001068:	432a      	orrne	r2, r5
+ 800106a:	43aa      	biceq	r2, r5
+ 800106c:	609a      	str	r2, [r3, #8]
+ 800106e:	68da      	ldr	r2, [r3, #12]
+ 8001070:	f419 1f00 	tst.w	r9, #2097152	@ 0x200000
+ 8001074:	bf14      	ite	ne
+ 8001076:	432a      	orrne	r2, r5
+ 8001078:	43aa      	biceq	r2, r5
+ 800107a:	60da      	str	r2, [r3, #12]
+ 800107c:	685a      	ldr	r2, [r3, #4]
+ 800107e:	f419 3f00 	tst.w	r9, #131072	@ 0x20000
+ 8001082:	bf14      	ite	ne
+ 8001084:	432a      	orrne	r2, r5
+ 8001086:	43aa      	biceq	r2, r5
+ 8001088:	605a      	str	r2, [r3, #4]
+ 800108a:	681a      	ldr	r2, [r3, #0]
+ 800108c:	f419 3f80 	tst.w	r9, #65536	@ 0x10000
+ 8001090:	bf14      	ite	ne
+ 8001092:	432a      	orrne	r2, r5
+ 8001094:	43aa      	biceq	r2, r5
+ 8001096:	601a      	str	r2, [r3, #0]
+ 8001098:	3601      	adds	r6, #1
+ 800109a:	e774      	b.n	8000f86 <HAL_GPIO_Init+0x16>
+ 800109c:	f8df 9078 	ldr.w	r9, [pc, #120]	@ 8001118 <HAL_GPIO_Init+0x1a8>
+ 80010a0:	454a      	cmp	r2, r9
+ 80010a2:	d008      	beq.n	80010b6 <HAL_GPIO_Init+0x146>
+ 80010a4:	d810      	bhi.n	80010c8 <HAL_GPIO_Init+0x158>
+ 80010a6:	f5a9 1980 	sub.w	r9, r9, #1048576	@ 0x100000
+ 80010aa:	454a      	cmp	r2, r9
+ 80010ac:	d003      	beq.n	80010b6 <HAL_GPIO_Init+0x146>
+ 80010ae:	4572      	cmp	r2, lr
+ 80010b0:	d001      	beq.n	80010b6 <HAL_GPIO_Init+0x146>
+ 80010b2:	4542      	cmp	r2, r8
+ 80010b4:	d187      	bne.n	8000fc6 <HAL_GPIO_Init+0x56>
+ 80010b6:	688a      	ldr	r2, [r1, #8]
+ 80010b8:	b1da      	cbz	r2, 80010f2 <HAL_GPIO_Init+0x182>
+ 80010ba:	2a01      	cmp	r2, #1
+ 80010bc:	f04f 0408 	mov.w	r4, #8
+ 80010c0:	bf0c      	ite	eq
+ 80010c2:	6107      	streq	r7, [r0, #16]
+ 80010c4:	6147      	strne	r7, [r0, #20]
+ 80010c6:	e77e      	b.n	8000fc6 <HAL_GPIO_Init+0x56>
+ 80010c8:	f8df 9050 	ldr.w	r9, [pc, #80]	@ 800111c <HAL_GPIO_Init+0x1ac>
+ 80010cc:	454a      	cmp	r2, r9
+ 80010ce:	d0f2      	beq.n	80010b6 <HAL_GPIO_Init+0x146>
+ 80010d0:	f509 3980 	add.w	r9, r9, #65536	@ 0x10000
+ 80010d4:	454a      	cmp	r2, r9
+ 80010d6:	e7ed      	b.n	80010b4 <HAL_GPIO_Init+0x144>
+ 80010d8:	68cc      	ldr	r4, [r1, #12]
+ 80010da:	e774      	b.n	8000fc6 <HAL_GPIO_Init+0x56>
+ 80010dc:	68cc      	ldr	r4, [r1, #12]
+ 80010de:	3404      	adds	r4, #4
+ 80010e0:	e771      	b.n	8000fc6 <HAL_GPIO_Init+0x56>
+ 80010e2:	68cc      	ldr	r4, [r1, #12]
+ 80010e4:	3408      	adds	r4, #8
+ 80010e6:	e76e      	b.n	8000fc6 <HAL_GPIO_Init+0x56>
+ 80010e8:	68cc      	ldr	r4, [r1, #12]
+ 80010ea:	340c      	adds	r4, #12
+ 80010ec:	e76b      	b.n	8000fc6 <HAL_GPIO_Init+0x56>
+ 80010ee:	2400      	movs	r4, #0
+ 80010f0:	e769      	b.n	8000fc6 <HAL_GPIO_Init+0x56>
+ 80010f2:	2404      	movs	r4, #4
+ 80010f4:	e767      	b.n	8000fc6 <HAL_GPIO_Init+0x56>
+ 80010f6:	2200      	movs	r2, #0
+ 80010f8:	e7ad      	b.n	8001056 <HAL_GPIO_Init+0xe6>
+ 80010fa:	2201      	movs	r2, #1
+ 80010fc:	e7ab      	b.n	8001056 <HAL_GPIO_Init+0xe6>
+ 80010fe:	2202      	movs	r2, #2
+ 8001100:	e7a9      	b.n	8001056 <HAL_GPIO_Init+0xe6>
+ 8001102:	bf00      	nop
+ 8001104:	40021000 	.word	0x40021000
+ 8001108:	40010400 	.word	0x40010400
+ 800110c:	10210000 	.word	0x10210000
+ 8001110:	10110000 	.word	0x10110000
+ 8001114:	40010800 	.word	0x40010800
+ 8001118:	10220000 	.word	0x10220000
+ 800111c:	10310000 	.word	0x10310000
+
+08001120 <HAL_GPIO_WritePin>:
+ 8001120:	b10a      	cbz	r2, 8001126 <HAL_GPIO_WritePin+0x6>
+ 8001122:	6101      	str	r1, [r0, #16]
+ 8001124:	4770      	bx	lr
+ 8001126:	0409      	lsls	r1, r1, #16
+ 8001128:	e7fb      	b.n	8001122 <HAL_GPIO_WritePin+0x2>
+
+0800112a <I2C_IsAcknowledgeFailed>:
+ 800112a:	6801      	ldr	r1, [r0, #0]
+ 800112c:	2200      	movs	r2, #0
+ 800112e:	694b      	ldr	r3, [r1, #20]
+ 8001130:	f413 6380 	ands.w	r3, r3, #1024	@ 0x400
+ 8001134:	d010      	beq.n	8001158 <I2C_IsAcknowledgeFailed+0x2e>
+ 8001136:	f46f 6380 	mvn.w	r3, #1024	@ 0x400
+ 800113a:	614b      	str	r3, [r1, #20]
+ 800113c:	2320      	movs	r3, #32
+ 800113e:	6302      	str	r2, [r0, #48]	@ 0x30
+ 8001140:	f880 303d 	strb.w	r3, [r0, #61]	@ 0x3d
+ 8001144:	f880 203e 	strb.w	r2, [r0, #62]	@ 0x3e
+ 8001148:	6c03      	ldr	r3, [r0, #64]	@ 0x40
+ 800114a:	f880 203c 	strb.w	r2, [r0, #60]	@ 0x3c
+ 800114e:	f043 0304 	orr.w	r3, r3, #4
+ 8001152:	6403      	str	r3, [r0, #64]	@ 0x40
+ 8001154:	2001      	movs	r0, #1
+ 8001156:	4770      	bx	lr
+ 8001158:	4618      	mov	r0, r3
+ 800115a:	4770      	bx	lr
+
+0800115c <I2C_WaitOnFlagUntilTimeout>:
+ 800115c:	e92d 46f8 	stmdb	sp!, {r3, r4, r5, r6, r7, r9, sl, lr}
+ 8001160:	4606      	mov	r6, r0
+ 8001162:	460f      	mov	r7, r1
+ 8001164:	4691      	mov	r9, r2
+ 8001166:	461d      	mov	r5, r3
+ 8001168:	ea4f 4a11 	mov.w	sl, r1, lsr #16
+ 800116c:	6833      	ldr	r3, [r6, #0]
+ 800116e:	f1ba 0f01 	cmp.w	sl, #1
+ 8001172:	bf0c      	ite	eq
+ 8001174:	695c      	ldreq	r4, [r3, #20]
+ 8001176:	699c      	ldrne	r4, [r3, #24]
+ 8001178:	ea27 0404 	bic.w	r4, r7, r4
+ 800117c:	b2a4      	uxth	r4, r4
+ 800117e:	fab4 f484 	clz	r4, r4
+ 8001182:	0964      	lsrs	r4, r4, #5
+ 8001184:	45a1      	cmp	r9, r4
+ 8001186:	d001      	beq.n	800118c <I2C_WaitOnFlagUntilTimeout+0x30>
+ 8001188:	2000      	movs	r0, #0
+ 800118a:	e025      	b.n	80011d8 <I2C_WaitOnFlagUntilTimeout+0x7c>
+ 800118c:	1c6a      	adds	r2, r5, #1
+ 800118e:	d0ee      	beq.n	800116e <I2C_WaitOnFlagUntilTimeout+0x12>
+ 8001190:	f7ff fd5e 	bl	8000c50 <HAL_GetTick>
+ 8001194:	9b08      	ldr	r3, [sp, #32]
+ 8001196:	1ac0      	subs	r0, r0, r3
+ 8001198:	42a8      	cmp	r0, r5
+ 800119a:	d801      	bhi.n	80011a0 <I2C_WaitOnFlagUntilTimeout+0x44>
+ 800119c:	2d00      	cmp	r5, #0
+ 800119e:	d1e5      	bne.n	800116c <I2C_WaitOnFlagUntilTimeout+0x10>
+ 80011a0:	6833      	ldr	r3, [r6, #0]
+ 80011a2:	f1ba 0f01 	cmp.w	sl, #1
+ 80011a6:	bf0c      	ite	eq
+ 80011a8:	695b      	ldreq	r3, [r3, #20]
+ 80011aa:	699b      	ldrne	r3, [r3, #24]
+ 80011ac:	ea27 0303 	bic.w	r3, r7, r3
+ 80011b0:	b29b      	uxth	r3, r3
+ 80011b2:	fab3 f383 	clz	r3, r3
+ 80011b6:	095b      	lsrs	r3, r3, #5
+ 80011b8:	4599      	cmp	r9, r3
+ 80011ba:	d1d7      	bne.n	800116c <I2C_WaitOnFlagUntilTimeout+0x10>
+ 80011bc:	2300      	movs	r3, #0
+ 80011be:	2220      	movs	r2, #32
+ 80011c0:	2001      	movs	r0, #1
+ 80011c2:	6333      	str	r3, [r6, #48]	@ 0x30
+ 80011c4:	f886 203d 	strb.w	r2, [r6, #61]	@ 0x3d
+ 80011c8:	f886 303e 	strb.w	r3, [r6, #62]	@ 0x3e
+ 80011cc:	6c32      	ldr	r2, [r6, #64]	@ 0x40
+ 80011ce:	f886 303c 	strb.w	r3, [r6, #60]	@ 0x3c
+ 80011d2:	f042 0220 	orr.w	r2, r2, #32
+ 80011d6:	6432      	str	r2, [r6, #64]	@ 0x40
+ 80011d8:	e8bd 86f8 	ldmia.w	sp!, {r3, r4, r5, r6, r7, r9, sl, pc}
+
+080011dc <I2C_WaitOnMasterAddressFlagUntilTimeout>:
+ 80011dc:	e92d 41f0 	stmdb	sp!, {r4, r5, r6, r7, r8, lr}
+ 80011e0:	4604      	mov	r4, r0
+ 80011e2:	460f      	mov	r7, r1
+ 80011e4:	4616      	mov	r6, r2
+ 80011e6:	4698      	mov	r8, r3
+ 80011e8:	6825      	ldr	r5, [r4, #0]
+ 80011ea:	6968      	ldr	r0, [r5, #20]
+ 80011ec:	ea27 0000 	bic.w	r0, r7, r0
+ 80011f0:	b280      	uxth	r0, r0
+ 80011f2:	b1c0      	cbz	r0, 8001226 <I2C_WaitOnMasterAddressFlagUntilTimeout+0x4a>
+ 80011f4:	696b      	ldr	r3, [r5, #20]
+ 80011f6:	055a      	lsls	r2, r3, #21
+ 80011f8:	d517      	bpl.n	800122a <I2C_WaitOnMasterAddressFlagUntilTimeout+0x4e>
+ 80011fa:	682b      	ldr	r3, [r5, #0]
+ 80011fc:	2220      	movs	r2, #32
+ 80011fe:	f443 7300 	orr.w	r3, r3, #512	@ 0x200
+ 8001202:	602b      	str	r3, [r5, #0]
+ 8001204:	f46f 6380 	mvn.w	r3, #1024	@ 0x400
+ 8001208:	616b      	str	r3, [r5, #20]
+ 800120a:	2300      	movs	r3, #0
+ 800120c:	6323      	str	r3, [r4, #48]	@ 0x30
+ 800120e:	f884 203d 	strb.w	r2, [r4, #61]	@ 0x3d
+ 8001212:	f884 303e 	strb.w	r3, [r4, #62]	@ 0x3e
+ 8001216:	6c23      	ldr	r3, [r4, #64]	@ 0x40
+ 8001218:	f043 0304 	orr.w	r3, r3, #4
+ 800121c:	6423      	str	r3, [r4, #64]	@ 0x40
+ 800121e:	2300      	movs	r3, #0
+ 8001220:	2001      	movs	r0, #1
+ 8001222:	f884 303c 	strb.w	r3, [r4, #60]	@ 0x3c
+ 8001226:	e8bd 81f0 	ldmia.w	sp!, {r4, r5, r6, r7, r8, pc}
+ 800122a:	1c73      	adds	r3, r6, #1
+ 800122c:	d0dd      	beq.n	80011ea <I2C_WaitOnMasterAddressFlagUntilTimeout+0xe>
+ 800122e:	f7ff fd0f 	bl	8000c50 <HAL_GetTick>
+ 8001232:	eba0 0008 	sub.w	r0, r0, r8
+ 8001236:	42b0      	cmp	r0, r6
+ 8001238:	d801      	bhi.n	800123e <I2C_WaitOnMasterAddressFlagUntilTimeout+0x62>
+ 800123a:	2e00      	cmp	r6, #0
+ 800123c:	d1d4      	bne.n	80011e8 <I2C_WaitOnMasterAddressFlagUntilTimeout+0xc>
+ 800123e:	6823      	ldr	r3, [r4, #0]
+ 8001240:	695a      	ldr	r2, [r3, #20]
+ 8001242:	ea27 0202 	bic.w	r2, r7, r2
+ 8001246:	b292      	uxth	r2, r2
+ 8001248:	2a00      	cmp	r2, #0
+ 800124a:	d0cd      	beq.n	80011e8 <I2C_WaitOnMasterAddressFlagUntilTimeout+0xc>
+ 800124c:	2300      	movs	r3, #0
+ 800124e:	2220      	movs	r2, #32
+ 8001250:	6323      	str	r3, [r4, #48]	@ 0x30
+ 8001252:	f884 203d 	strb.w	r2, [r4, #61]	@ 0x3d
+ 8001256:	f884 303e 	strb.w	r3, [r4, #62]	@ 0x3e
+ 800125a:	6c23      	ldr	r3, [r4, #64]	@ 0x40
+ 800125c:	4313      	orrs	r3, r2
+ 800125e:	e7dd      	b.n	800121c <I2C_WaitOnMasterAddressFlagUntilTimeout+0x40>
+
+08001260 <I2C_WaitOnTXEFlagUntilTimeout>:
+ 8001260:	b570      	push	{r4, r5, r6, lr}
+ 8001262:	4604      	mov	r4, r0
+ 8001264:	460d      	mov	r5, r1
+ 8001266:	4616      	mov	r6, r2
+ 8001268:	6823      	ldr	r3, [r4, #0]
+ 800126a:	695b      	ldr	r3, [r3, #20]
+ 800126c:	061b      	lsls	r3, r3, #24
+ 800126e:	d501      	bpl.n	8001274 <I2C_WaitOnTXEFlagUntilTimeout+0x14>
+ 8001270:	2000      	movs	r0, #0
+ 8001272:	e01e      	b.n	80012b2 <I2C_WaitOnTXEFlagUntilTimeout+0x52>
+ 8001274:	4620      	mov	r0, r4
+ 8001276:	f7ff ff58 	bl	800112a <I2C_IsAcknowledgeFailed>
+ 800127a:	b9c8      	cbnz	r0, 80012b0 <I2C_WaitOnTXEFlagUntilTimeout+0x50>
+ 800127c:	1c6a      	adds	r2, r5, #1
+ 800127e:	d0f3      	beq.n	8001268 <I2C_WaitOnTXEFlagUntilTimeout+0x8>
+ 8001280:	f7ff fce6 	bl	8000c50 <HAL_GetTick>
+ 8001284:	1b80      	subs	r0, r0, r6
+ 8001286:	42a8      	cmp	r0, r5
+ 8001288:	d801      	bhi.n	800128e <I2C_WaitOnTXEFlagUntilTimeout+0x2e>
+ 800128a:	2d00      	cmp	r5, #0
+ 800128c:	d1ec      	bne.n	8001268 <I2C_WaitOnTXEFlagUntilTimeout+0x8>
+ 800128e:	6823      	ldr	r3, [r4, #0]
+ 8001290:	695b      	ldr	r3, [r3, #20]
+ 8001292:	f013 0380 	ands.w	r3, r3, #128	@ 0x80
+ 8001296:	d1e7      	bne.n	8001268 <I2C_WaitOnTXEFlagUntilTimeout+0x8>
+ 8001298:	2220      	movs	r2, #32
+ 800129a:	6323      	str	r3, [r4, #48]	@ 0x30
+ 800129c:	f884 203d 	strb.w	r2, [r4, #61]	@ 0x3d
+ 80012a0:	f884 303e 	strb.w	r3, [r4, #62]	@ 0x3e
+ 80012a4:	6c22      	ldr	r2, [r4, #64]	@ 0x40
+ 80012a6:	f884 303c 	strb.w	r3, [r4, #60]	@ 0x3c
+ 80012aa:	f042 0220 	orr.w	r2, r2, #32
+ 80012ae:	6422      	str	r2, [r4, #64]	@ 0x40
+ 80012b0:	2001      	movs	r0, #1
+ 80012b2:	bd70      	pop	{r4, r5, r6, pc}
+
+080012b4 <I2C_RequestMemoryRead>:
+ 80012b4:	e92d 47ff 	stmdb	sp!, {r0, r1, r2, r3, r4, r5, r6, r7, r8, r9, sl, lr}
+ 80012b8:	469a      	mov	sl, r3
+ 80012ba:	e9dd 780c 	ldrd	r7, r8, [sp, #48]	@ 0x30
+ 80012be:	6803      	ldr	r3, [r0, #0]
+ 80012c0:	4615      	mov	r5, r2
+ 80012c2:	681a      	ldr	r2, [r3, #0]
+ 80012c4:	460e      	mov	r6, r1
+ 80012c6:	f442 6280 	orr.w	r2, r2, #1024	@ 0x400
+ 80012ca:	601a      	str	r2, [r3, #0]
+ 80012cc:	681a      	ldr	r2, [r3, #0]
+ 80012ce:	f04f 1101 	mov.w	r1, #65537	@ 0x10001
+ 80012d2:	f442 7280 	orr.w	r2, r2, #256	@ 0x100
+ 80012d6:	601a      	str	r2, [r3, #0]
+ 80012d8:	463b      	mov	r3, r7
+ 80012da:	2200      	movs	r2, #0
+ 80012dc:	f8cd 8000 	str.w	r8, [sp]
+ 80012e0:	4604      	mov	r4, r0
+ 80012e2:	f7ff ff3b 	bl	800115c <I2C_WaitOnFlagUntilTimeout>
+ 80012e6:	6823      	ldr	r3, [r4, #0]
+ 80012e8:	b148      	cbz	r0, 80012fe <I2C_RequestMemoryRead+0x4a>
+ 80012ea:	681b      	ldr	r3, [r3, #0]
+ 80012ec:	05db      	lsls	r3, r3, #23
+ 80012ee:	bf48      	it	mi
+ 80012f0:	f44f 7300 	movmi.w	r3, #512	@ 0x200
+ 80012f4:	f04f 0003 	mov.w	r0, #3
+ 80012f8:	bf48      	it	mi
+ 80012fa:	6423      	strmi	r3, [r4, #64]	@ 0x40
+ 80012fc:	e021      	b.n	8001342 <I2C_RequestMemoryRead+0x8e>
+ 80012fe:	fa5f f986 	uxtb.w	r9, r6
+ 8001302:	f006 06fe 	and.w	r6, r6, #254	@ 0xfe
+ 8001306:	611e      	str	r6, [r3, #16]
+ 8001308:	463a      	mov	r2, r7
+ 800130a:	4643      	mov	r3, r8
+ 800130c:	4620      	mov	r0, r4
+ 800130e:	492a      	ldr	r1, [pc, #168]	@ (80013b8 <I2C_RequestMemoryRead+0x104>)
+ 8001310:	f7ff ff64 	bl	80011dc <I2C_WaitOnMasterAddressFlagUntilTimeout>
+ 8001314:	b9a0      	cbnz	r0, 8001340 <I2C_RequestMemoryRead+0x8c>
+ 8001316:	6823      	ldr	r3, [r4, #0]
+ 8001318:	9003      	str	r0, [sp, #12]
+ 800131a:	695a      	ldr	r2, [r3, #20]
+ 800131c:	4639      	mov	r1, r7
+ 800131e:	9203      	str	r2, [sp, #12]
+ 8001320:	699b      	ldr	r3, [r3, #24]
+ 8001322:	4642      	mov	r2, r8
+ 8001324:	9303      	str	r3, [sp, #12]
+ 8001326:	4620      	mov	r0, r4
+ 8001328:	9b03      	ldr	r3, [sp, #12]
+ 800132a:	f7ff ff99 	bl	8001260 <I2C_WaitOnTXEFlagUntilTimeout>
+ 800132e:	b158      	cbz	r0, 8001348 <I2C_RequestMemoryRead+0x94>
+ 8001330:	6c23      	ldr	r3, [r4, #64]	@ 0x40
+ 8001332:	2b04      	cmp	r3, #4
+ 8001334:	bf01      	itttt	eq
+ 8001336:	6822      	ldreq	r2, [r4, #0]
+ 8001338:	6813      	ldreq	r3, [r2, #0]
+ 800133a:	f443 7300 	orreq.w	r3, r3, #512	@ 0x200
+ 800133e:	6013      	streq	r3, [r2, #0]
+ 8001340:	2001      	movs	r0, #1
+ 8001342:	b004      	add	sp, #16
+ 8001344:	e8bd 87f0 	ldmia.w	sp!, {r4, r5, r6, r7, r8, r9, sl, pc}
+ 8001348:	f1ba 0f01 	cmp.w	sl, #1
+ 800134c:	6823      	ldr	r3, [r4, #0]
+ 800134e:	d11a      	bne.n	8001386 <I2C_RequestMemoryRead+0xd2>
+ 8001350:	b2ed      	uxtb	r5, r5
+ 8001352:	4642      	mov	r2, r8
+ 8001354:	4639      	mov	r1, r7
+ 8001356:	4620      	mov	r0, r4
+ 8001358:	611d      	str	r5, [r3, #16]
+ 800135a:	f7ff ff81 	bl	8001260 <I2C_WaitOnTXEFlagUntilTimeout>
+ 800135e:	4602      	mov	r2, r0
+ 8001360:	2800      	cmp	r0, #0
+ 8001362:	d1e5      	bne.n	8001330 <I2C_RequestMemoryRead+0x7c>
+ 8001364:	6821      	ldr	r1, [r4, #0]
+ 8001366:	4620      	mov	r0, r4
+ 8001368:	680b      	ldr	r3, [r1, #0]
+ 800136a:	f443 7380 	orr.w	r3, r3, #256	@ 0x100
+ 800136e:	600b      	str	r3, [r1, #0]
+ 8001370:	463b      	mov	r3, r7
+ 8001372:	f04f 1101 	mov.w	r1, #65537	@ 0x10001
+ 8001376:	f8cd 8000 	str.w	r8, [sp]
+ 800137a:	f7ff feef 	bl	800115c <I2C_WaitOnFlagUntilTimeout>
+ 800137e:	6822      	ldr	r2, [r4, #0]
+ 8001380:	b160      	cbz	r0, 800139c <I2C_RequestMemoryRead+0xe8>
+ 8001382:	6813      	ldr	r3, [r2, #0]
+ 8001384:	e7b2      	b.n	80012ec <I2C_RequestMemoryRead+0x38>
+ 8001386:	0a2a      	lsrs	r2, r5, #8
+ 8001388:	611a      	str	r2, [r3, #16]
+ 800138a:	4639      	mov	r1, r7
+ 800138c:	4642      	mov	r2, r8
+ 800138e:	4620      	mov	r0, r4
+ 8001390:	f7ff ff66 	bl	8001260 <I2C_WaitOnTXEFlagUntilTimeout>
+ 8001394:	2800      	cmp	r0, #0
+ 8001396:	d1cb      	bne.n	8001330 <I2C_RequestMemoryRead+0x7c>
+ 8001398:	6823      	ldr	r3, [r4, #0]
+ 800139a:	e7d9      	b.n	8001350 <I2C_RequestMemoryRead+0x9c>
+ 800139c:	f049 0301 	orr.w	r3, r9, #1
+ 80013a0:	6113      	str	r3, [r2, #16]
+ 80013a2:	4620      	mov	r0, r4
+ 80013a4:	4643      	mov	r3, r8
+ 80013a6:	463a      	mov	r2, r7
+ 80013a8:	4903      	ldr	r1, [pc, #12]	@ (80013b8 <I2C_RequestMemoryRead+0x104>)
+ 80013aa:	f7ff ff17 	bl	80011dc <I2C_WaitOnMasterAddressFlagUntilTimeout>
+ 80013ae:	3800      	subs	r0, #0
+ 80013b0:	bf18      	it	ne
+ 80013b2:	2001      	movne	r0, #1
+ 80013b4:	e7c5      	b.n	8001342 <I2C_RequestMemoryRead+0x8e>
+ 80013b6:	bf00      	nop
+ 80013b8:	00010002 	.word	0x00010002
+
+080013bc <I2C_WaitOnRXNEFlagUntilTimeout>:
+ 80013bc:	b570      	push	{r4, r5, r6, lr}
+ 80013be:	4604      	mov	r4, r0
+ 80013c0:	460d      	mov	r5, r1
+ 80013c2:	4616      	mov	r6, r2
+ 80013c4:	6821      	ldr	r1, [r4, #0]
+ 80013c6:	694b      	ldr	r3, [r1, #20]
+ 80013c8:	f013 0340 	ands.w	r3, r3, #64	@ 0x40
+ 80013cc:	d001      	beq.n	80013d2 <I2C_WaitOnRXNEFlagUntilTimeout+0x16>
+ 80013ce:	2000      	movs	r0, #0
+ 80013d0:	e011      	b.n	80013f6 <I2C_WaitOnRXNEFlagUntilTimeout+0x3a>
+ 80013d2:	694a      	ldr	r2, [r1, #20]
+ 80013d4:	06d2      	lsls	r2, r2, #27
+ 80013d6:	d50f      	bpl.n	80013f8 <I2C_WaitOnRXNEFlagUntilTimeout+0x3c>
+ 80013d8:	f06f 0210 	mvn.w	r2, #16
+ 80013dc:	614a      	str	r2, [r1, #20]
+ 80013de:	2220      	movs	r2, #32
+ 80013e0:	6323      	str	r3, [r4, #48]	@ 0x30
+ 80013e2:	f884 203d 	strb.w	r2, [r4, #61]	@ 0x3d
+ 80013e6:	f884 303e 	strb.w	r3, [r4, #62]	@ 0x3e
+ 80013ea:	6c23      	ldr	r3, [r4, #64]	@ 0x40
+ 80013ec:	6423      	str	r3, [r4, #64]	@ 0x40
+ 80013ee:	2300      	movs	r3, #0
+ 80013f0:	2001      	movs	r0, #1
+ 80013f2:	f884 303c 	strb.w	r3, [r4, #60]	@ 0x3c
+ 80013f6:	bd70      	pop	{r4, r5, r6, pc}
+ 80013f8:	f7ff fc2a 	bl	8000c50 <HAL_GetTick>
+ 80013fc:	1b80      	subs	r0, r0, r6
+ 80013fe:	42a8      	cmp	r0, r5
+ 8001400:	d801      	bhi.n	8001406 <I2C_WaitOnRXNEFlagUntilTimeout+0x4a>
+ 8001402:	2d00      	cmp	r5, #0
+ 8001404:	d1de      	bne.n	80013c4 <I2C_WaitOnRXNEFlagUntilTimeout+0x8>
+ 8001406:	6823      	ldr	r3, [r4, #0]
+ 8001408:	695b      	ldr	r3, [r3, #20]
+ 800140a:	f013 0340 	ands.w	r3, r3, #64	@ 0x40
+ 800140e:	d1d9      	bne.n	80013c4 <I2C_WaitOnRXNEFlagUntilTimeout+0x8>
+ 8001410:	2220      	movs	r2, #32
+ 8001412:	6323      	str	r3, [r4, #48]	@ 0x30
+ 8001414:	f884 203d 	strb.w	r2, [r4, #61]	@ 0x3d
+ 8001418:	f884 303e 	strb.w	r3, [r4, #62]	@ 0x3e
+ 800141c:	6c23      	ldr	r3, [r4, #64]	@ 0x40
+ 800141e:	4313      	orrs	r3, r2
+ 8001420:	e7e4      	b.n	80013ec <I2C_WaitOnRXNEFlagUntilTimeout+0x30>
+	...
+
+08001424 <HAL_I2C_Init>:
+ 8001424:	b570      	push	{r4, r5, r6, lr}
+ 8001426:	4604      	mov	r4, r0
+ 8001428:	b908      	cbnz	r0, 800142e <HAL_I2C_Init+0xa>
+ 800142a:	2001      	movs	r0, #1
+ 800142c:	bd70      	pop	{r4, r5, r6, pc}
+ 800142e:	f890 303d 	ldrb.w	r3, [r0, #61]	@ 0x3d
+ 8001432:	f003 02ff 	and.w	r2, r3, #255	@ 0xff
+ 8001436:	b91b      	cbnz	r3, 8001440 <HAL_I2C_Init+0x1c>
+ 8001438:	f880 203c 	strb.w	r2, [r0, #60]	@ 0x3c
+ 800143c:	f7ff f904 	bl	8000648 <HAL_I2C_MspInit>
+ 8001440:	2324      	movs	r3, #36	@ 0x24
+ 8001442:	f884 303d 	strb.w	r3, [r4, #61]	@ 0x3d
+ 8001446:	6823      	ldr	r3, [r4, #0]
+ 8001448:	681a      	ldr	r2, [r3, #0]
+ 800144a:	f022 0201 	bic.w	r2, r2, #1
+ 800144e:	601a      	str	r2, [r3, #0]
+ 8001450:	681a      	ldr	r2, [r3, #0]
+ 8001452:	f442 4200 	orr.w	r2, r2, #32768	@ 0x8000
+ 8001456:	601a      	str	r2, [r3, #0]
+ 8001458:	681a      	ldr	r2, [r3, #0]
+ 800145a:	f422 4200 	bic.w	r2, r2, #32768	@ 0x8000
+ 800145e:	601a      	str	r2, [r3, #0]
+ 8001460:	f000 fc22 	bl	8001ca8 <HAL_RCC_GetPCLK1Freq>
+ 8001464:	4b3f      	ldr	r3, [pc, #252]	@ (8001564 <HAL_I2C_Init+0x140>)
+ 8001466:	6865      	ldr	r5, [r4, #4]
+ 8001468:	429d      	cmp	r5, r3
+ 800146a:	bf94      	ite	ls
+ 800146c:	4b3e      	ldrls	r3, [pc, #248]	@ (8001568 <HAL_I2C_Init+0x144>)
+ 800146e:	4b3f      	ldrhi	r3, [pc, #252]	@ (800156c <HAL_I2C_Init+0x148>)
+ 8001470:	4298      	cmp	r0, r3
+ 8001472:	bf8c      	ite	hi
+ 8001474:	2300      	movhi	r3, #0
+ 8001476:	2301      	movls	r3, #1
+ 8001478:	2b00      	cmp	r3, #0
+ 800147a:	d1d6      	bne.n	800142a <HAL_I2C_Init+0x6>
+ 800147c:	4e39      	ldr	r6, [pc, #228]	@ (8001564 <HAL_I2C_Init+0x140>)
+ 800147e:	4b3c      	ldr	r3, [pc, #240]	@ (8001570 <HAL_I2C_Init+0x14c>)
+ 8001480:	42b5      	cmp	r5, r6
+ 8001482:	fbb0 f3f3 	udiv	r3, r0, r3
+ 8001486:	bf88      	it	hi
+ 8001488:	f44f 7696 	movhi.w	r6, #300	@ 0x12c
+ 800148c:	6822      	ldr	r2, [r4, #0]
+ 800148e:	6851      	ldr	r1, [r2, #4]
+ 8001490:	f021 013f 	bic.w	r1, r1, #63	@ 0x3f
+ 8001494:	ea41 0103 	orr.w	r1, r1, r3
+ 8001498:	bf82      	ittt	hi
+ 800149a:	4373      	mulhi	r3, r6
+ 800149c:	f44f 767a 	movhi.w	r6, #1000	@ 0x3e8
+ 80014a0:	fbb3 f3f6 	udivhi	r3, r3, r6
+ 80014a4:	6051      	str	r1, [r2, #4]
+ 80014a6:	6a11      	ldr	r1, [r2, #32]
+ 80014a8:	3301      	adds	r3, #1
+ 80014aa:	f021 013f 	bic.w	r1, r1, #63	@ 0x3f
+ 80014ae:	430b      	orrs	r3, r1
+ 80014b0:	6213      	str	r3, [r2, #32]
+ 80014b2:	69d1      	ldr	r1, [r2, #28]
+ 80014b4:	1e43      	subs	r3, r0, #1
+ 80014b6:	482b      	ldr	r0, [pc, #172]	@ (8001564 <HAL_I2C_Init+0x140>)
+ 80014b8:	f421 414f 	bic.w	r1, r1, #52992	@ 0xcf00
+ 80014bc:	4285      	cmp	r5, r0
+ 80014be:	f021 01ff 	bic.w	r1, r1, #255	@ 0xff
+ 80014c2:	d832      	bhi.n	800152a <HAL_I2C_Init+0x106>
+ 80014c4:	006d      	lsls	r5, r5, #1
+ 80014c6:	fbb3 f3f5 	udiv	r3, r3, r5
+ 80014ca:	f640 70fc 	movw	r0, #4092	@ 0xffc
+ 80014ce:	3301      	adds	r3, #1
+ 80014d0:	4203      	tst	r3, r0
+ 80014d2:	d042      	beq.n	800155a <HAL_I2C_Init+0x136>
+ 80014d4:	f3c3 030b 	ubfx	r3, r3, #0, #12
+ 80014d8:	4319      	orrs	r1, r3
+ 80014da:	61d1      	str	r1, [r2, #28]
+ 80014dc:	6811      	ldr	r1, [r2, #0]
+ 80014de:	e9d4 3007 	ldrd	r3, r0, [r4, #28]
+ 80014e2:	f021 01c0 	bic.w	r1, r1, #192	@ 0xc0
+ 80014e6:	4303      	orrs	r3, r0
+ 80014e8:	430b      	orrs	r3, r1
+ 80014ea:	6013      	str	r3, [r2, #0]
+ 80014ec:	6891      	ldr	r1, [r2, #8]
+ 80014ee:	e9d4 0303 	ldrd	r0, r3, [r4, #12]
+ 80014f2:	f421 4103 	bic.w	r1, r1, #33536	@ 0x8300
+ 80014f6:	4303      	orrs	r3, r0
+ 80014f8:	f021 01ff 	bic.w	r1, r1, #255	@ 0xff
+ 80014fc:	430b      	orrs	r3, r1
+ 80014fe:	6093      	str	r3, [r2, #8]
+ 8001500:	68d1      	ldr	r1, [r2, #12]
+ 8001502:	e9d4 3005 	ldrd	r3, r0, [r4, #20]
+ 8001506:	f021 01ff 	bic.w	r1, r1, #255	@ 0xff
+ 800150a:	4303      	orrs	r3, r0
+ 800150c:	430b      	orrs	r3, r1
+ 800150e:	60d3      	str	r3, [r2, #12]
+ 8001510:	6813      	ldr	r3, [r2, #0]
+ 8001512:	2000      	movs	r0, #0
+ 8001514:	f043 0301 	orr.w	r3, r3, #1
+ 8001518:	6013      	str	r3, [r2, #0]
+ 800151a:	2320      	movs	r3, #32
+ 800151c:	6420      	str	r0, [r4, #64]	@ 0x40
+ 800151e:	f884 303d 	strb.w	r3, [r4, #61]	@ 0x3d
+ 8001522:	6320      	str	r0, [r4, #48]	@ 0x30
+ 8001524:	f884 003e 	strb.w	r0, [r4, #62]	@ 0x3e
+ 8001528:	e780      	b.n	800142c <HAL_I2C_Init+0x8>
+ 800152a:	68a0      	ldr	r0, [r4, #8]
+ 800152c:	b950      	cbnz	r0, 8001544 <HAL_I2C_Init+0x120>
+ 800152e:	eb05 0545 	add.w	r5, r5, r5, lsl #1
+ 8001532:	fbb3 f3f5 	udiv	r3, r3, r5
+ 8001536:	3301      	adds	r3, #1
+ 8001538:	f3c3 030b 	ubfx	r3, r3, #0, #12
+ 800153c:	b17b      	cbz	r3, 800155e <HAL_I2C_Init+0x13a>
+ 800153e:	f443 4300 	orr.w	r3, r3, #32768	@ 0x8000
+ 8001542:	e7c9      	b.n	80014d8 <HAL_I2C_Init+0xb4>
+ 8001544:	2019      	movs	r0, #25
+ 8001546:	4368      	muls	r0, r5
+ 8001548:	fbb3 f3f0 	udiv	r3, r3, r0
+ 800154c:	3301      	adds	r3, #1
+ 800154e:	f3c3 030b 	ubfx	r3, r3, #0, #12
+ 8001552:	b123      	cbz	r3, 800155e <HAL_I2C_Init+0x13a>
+ 8001554:	f443 4340 	orr.w	r3, r3, #49152	@ 0xc000
+ 8001558:	e7be      	b.n	80014d8 <HAL_I2C_Init+0xb4>
+ 800155a:	2304      	movs	r3, #4
+ 800155c:	e7bc      	b.n	80014d8 <HAL_I2C_Init+0xb4>
+ 800155e:	2301      	movs	r3, #1
+ 8001560:	e7ba      	b.n	80014d8 <HAL_I2C_Init+0xb4>
+ 8001562:	bf00      	nop
+ 8001564:	000186a0 	.word	0x000186a0
+ 8001568:	001e847f 	.word	0x001e847f
+ 800156c:	003d08ff 	.word	0x003d08ff
+ 8001570:	000f4240 	.word	0x000f4240
+
+08001574 <HAL_I2C_Mem_Read>:
+ 8001574:	e92d 43f0 	stmdb	sp!, {r4, r5, r6, r7, r8, r9, lr}
+ 8001578:	4699      	mov	r9, r3
+ 800157a:	2300      	movs	r3, #0
+ 800157c:	4604      	mov	r4, r0
+ 800157e:	b089      	sub	sp, #36	@ 0x24
+ 8001580:	9303      	str	r3, [sp, #12]
+ 8001582:	460d      	mov	r5, r1
+ 8001584:	4690      	mov	r8, r2
+ 8001586:	9f12      	ldr	r7, [sp, #72]	@ 0x48
+ 8001588:	f7ff fb62 	bl	8000c50 <HAL_GetTick>
+ 800158c:	f894 303d 	ldrb.w	r3, [r4, #61]	@ 0x3d
+ 8001590:	4606      	mov	r6, r0
+ 8001592:	2b20      	cmp	r3, #32
+ 8001594:	d004      	beq.n	80015a0 <HAL_I2C_Mem_Read+0x2c>
+ 8001596:	2502      	movs	r5, #2
+ 8001598:	4628      	mov	r0, r5
+ 800159a:	b009      	add	sp, #36	@ 0x24
+ 800159c:	e8bd 83f0 	ldmia.w	sp!, {r4, r5, r6, r7, r8, r9, pc}
+ 80015a0:	9000      	str	r0, [sp, #0]
+ 80015a2:	2319      	movs	r3, #25
+ 80015a4:	2201      	movs	r2, #1
+ 80015a6:	4620      	mov	r0, r4
+ 80015a8:	498c      	ldr	r1, [pc, #560]	@ (80017dc <HAL_I2C_Mem_Read+0x268>)
+ 80015aa:	f7ff fdd7 	bl	800115c <I2C_WaitOnFlagUntilTimeout>
+ 80015ae:	2800      	cmp	r0, #0
+ 80015b0:	d1f1      	bne.n	8001596 <HAL_I2C_Mem_Read+0x22>
+ 80015b2:	f894 303c 	ldrb.w	r3, [r4, #60]	@ 0x3c
+ 80015b6:	2b01      	cmp	r3, #1
+ 80015b8:	d0ed      	beq.n	8001596 <HAL_I2C_Mem_Read+0x22>
+ 80015ba:	2301      	movs	r3, #1
+ 80015bc:	6820      	ldr	r0, [r4, #0]
+ 80015be:	f884 303c 	strb.w	r3, [r4, #60]	@ 0x3c
+ 80015c2:	6803      	ldr	r3, [r0, #0]
+ 80015c4:	4629      	mov	r1, r5
+ 80015c6:	07db      	lsls	r3, r3, #31
+ 80015c8:	bf58      	it	pl
+ 80015ca:	6803      	ldrpl	r3, [r0, #0]
+ 80015cc:	4642      	mov	r2, r8
+ 80015ce:	bf5c      	itt	pl
+ 80015d0:	f043 0301 	orrpl.w	r3, r3, #1
+ 80015d4:	6003      	strpl	r3, [r0, #0]
+ 80015d6:	6803      	ldr	r3, [r0, #0]
+ 80015d8:	f423 6300 	bic.w	r3, r3, #2048	@ 0x800
+ 80015dc:	6003      	str	r3, [r0, #0]
+ 80015de:	2322      	movs	r3, #34	@ 0x22
+ 80015e0:	f884 303d 	strb.w	r3, [r4, #61]	@ 0x3d
+ 80015e4:	2340      	movs	r3, #64	@ 0x40
+ 80015e6:	f884 303e 	strb.w	r3, [r4, #62]	@ 0x3e
+ 80015ea:	2300      	movs	r3, #0
+ 80015ec:	6423      	str	r3, [r4, #64]	@ 0x40
+ 80015ee:	9b10      	ldr	r3, [sp, #64]	@ 0x40
+ 80015f0:	4620      	mov	r0, r4
+ 80015f2:	6263      	str	r3, [r4, #36]	@ 0x24
+ 80015f4:	f8bd 3044 	ldrh.w	r3, [sp, #68]	@ 0x44
+ 80015f8:	8563      	strh	r3, [r4, #42]	@ 0x2a
+ 80015fa:	8d63      	ldrh	r3, [r4, #42]	@ 0x2a
+ 80015fc:	8523      	strh	r3, [r4, #40]	@ 0x28
+ 80015fe:	4b78      	ldr	r3, [pc, #480]	@ (80017e0 <HAL_I2C_Mem_Read+0x26c>)
+ 8001600:	62e3      	str	r3, [r4, #44]	@ 0x2c
+ 8001602:	464b      	mov	r3, r9
+ 8001604:	e9cd 7600 	strd	r7, r6, [sp]
+ 8001608:	f7ff fe54 	bl	80012b4 <I2C_RequestMemoryRead>
+ 800160c:	4605      	mov	r5, r0
+ 800160e:	2800      	cmp	r0, #0
+ 8001610:	f040 80ba 	bne.w	8001788 <HAL_I2C_Mem_Read+0x214>
+ 8001614:	8d22      	ldrh	r2, [r4, #40]	@ 0x28
+ 8001616:	6823      	ldr	r3, [r4, #0]
+ 8001618:	b9c2      	cbnz	r2, 800164c <HAL_I2C_Mem_Read+0xd8>
+ 800161a:	9004      	str	r0, [sp, #16]
+ 800161c:	695a      	ldr	r2, [r3, #20]
+ 800161e:	9204      	str	r2, [sp, #16]
+ 8001620:	699a      	ldr	r2, [r3, #24]
+ 8001622:	9204      	str	r2, [sp, #16]
+ 8001624:	9a04      	ldr	r2, [sp, #16]
+ 8001626:	681a      	ldr	r2, [r3, #0]
+ 8001628:	f442 7200 	orr.w	r2, r2, #512	@ 0x200
+ 800162c:	601a      	str	r2, [r3, #0]
+ 800162e:	f8df 81b4 	ldr.w	r8, [pc, #436]	@ 80017e4 <HAL_I2C_Mem_Read+0x270>
+ 8001632:	f8df 91b4 	ldr.w	r9, [pc, #436]	@ 80017e8 <HAL_I2C_Mem_Read+0x274>
+ 8001636:	8d23      	ldrh	r3, [r4, #40]	@ 0x28
+ 8001638:	2b00      	cmp	r3, #0
+ 800163a:	d137      	bne.n	80016ac <HAL_I2C_Mem_Read+0x138>
+ 800163c:	2220      	movs	r2, #32
+ 800163e:	f884 303c 	strb.w	r3, [r4, #60]	@ 0x3c
+ 8001642:	f884 203d 	strb.w	r2, [r4, #61]	@ 0x3d
+ 8001646:	f884 303e 	strb.w	r3, [r4, #62]	@ 0x3e
+ 800164a:	e7a5      	b.n	8001598 <HAL_I2C_Mem_Read+0x24>
+ 800164c:	2a01      	cmp	r2, #1
+ 800164e:	d111      	bne.n	8001674 <HAL_I2C_Mem_Read+0x100>
+ 8001650:	681a      	ldr	r2, [r3, #0]
+ 8001652:	f422 6280 	bic.w	r2, r2, #1024	@ 0x400
+ 8001656:	601a      	str	r2, [r3, #0]
+ 8001658:	b672      	cpsid	i
+ 800165a:	6823      	ldr	r3, [r4, #0]
+ 800165c:	9005      	str	r0, [sp, #20]
+ 800165e:	695a      	ldr	r2, [r3, #20]
+ 8001660:	9205      	str	r2, [sp, #20]
+ 8001662:	699a      	ldr	r2, [r3, #24]
+ 8001664:	9205      	str	r2, [sp, #20]
+ 8001666:	9a05      	ldr	r2, [sp, #20]
+ 8001668:	681a      	ldr	r2, [r3, #0]
+ 800166a:	f442 7200 	orr.w	r2, r2, #512	@ 0x200
+ 800166e:	601a      	str	r2, [r3, #0]
+ 8001670:	b662      	cpsie	i
+ 8001672:	e7dc      	b.n	800162e <HAL_I2C_Mem_Read+0xba>
+ 8001674:	2a02      	cmp	r2, #2
+ 8001676:	681a      	ldr	r2, [r3, #0]
+ 8001678:	d10e      	bne.n	8001698 <HAL_I2C_Mem_Read+0x124>
+ 800167a:	f442 6200 	orr.w	r2, r2, #2048	@ 0x800
+ 800167e:	601a      	str	r2, [r3, #0]
+ 8001680:	b672      	cpsid	i
+ 8001682:	6823      	ldr	r3, [r4, #0]
+ 8001684:	9006      	str	r0, [sp, #24]
+ 8001686:	695a      	ldr	r2, [r3, #20]
+ 8001688:	9206      	str	r2, [sp, #24]
+ 800168a:	699a      	ldr	r2, [r3, #24]
+ 800168c:	9206      	str	r2, [sp, #24]
+ 800168e:	9a06      	ldr	r2, [sp, #24]
+ 8001690:	681a      	ldr	r2, [r3, #0]
+ 8001692:	f422 6280 	bic.w	r2, r2, #1024	@ 0x400
+ 8001696:	e7ea      	b.n	800166e <HAL_I2C_Mem_Read+0xfa>
+ 8001698:	f442 6280 	orr.w	r2, r2, #1024	@ 0x400
+ 800169c:	601a      	str	r2, [r3, #0]
+ 800169e:	9007      	str	r0, [sp, #28]
+ 80016a0:	695a      	ldr	r2, [r3, #20]
+ 80016a2:	9207      	str	r2, [sp, #28]
+ 80016a4:	699b      	ldr	r3, [r3, #24]
+ 80016a6:	9307      	str	r3, [sp, #28]
+ 80016a8:	9b07      	ldr	r3, [sp, #28]
+ 80016aa:	e7c0      	b.n	800162e <HAL_I2C_Mem_Read+0xba>
+ 80016ac:	2b03      	cmp	r3, #3
+ 80016ae:	d878      	bhi.n	80017a2 <HAL_I2C_Mem_Read+0x22e>
+ 80016b0:	2b01      	cmp	r3, #1
+ 80016b2:	d115      	bne.n	80016e0 <HAL_I2C_Mem_Read+0x16c>
+ 80016b4:	4632      	mov	r2, r6
+ 80016b6:	4639      	mov	r1, r7
+ 80016b8:	4620      	mov	r0, r4
+ 80016ba:	f7ff fe7f 	bl	80013bc <I2C_WaitOnRXNEFlagUntilTimeout>
+ 80016be:	2800      	cmp	r0, #0
+ 80016c0:	d162      	bne.n	8001788 <HAL_I2C_Mem_Read+0x214>
+ 80016c2:	6823      	ldr	r3, [r4, #0]
+ 80016c4:	691a      	ldr	r2, [r3, #16]
+ 80016c6:	6a63      	ldr	r3, [r4, #36]	@ 0x24
+ 80016c8:	701a      	strb	r2, [r3, #0]
+ 80016ca:	6a63      	ldr	r3, [r4, #36]	@ 0x24
+ 80016cc:	3301      	adds	r3, #1
+ 80016ce:	6263      	str	r3, [r4, #36]	@ 0x24
+ 80016d0:	8d23      	ldrh	r3, [r4, #40]	@ 0x28
+ 80016d2:	3b01      	subs	r3, #1
+ 80016d4:	8523      	strh	r3, [r4, #40]	@ 0x28
+ 80016d6:	8d63      	ldrh	r3, [r4, #42]	@ 0x2a
+ 80016d8:	3b01      	subs	r3, #1
+ 80016da:	b29b      	uxth	r3, r3
+ 80016dc:	8563      	strh	r3, [r4, #42]	@ 0x2a
+ 80016de:	e7aa      	b.n	8001636 <HAL_I2C_Mem_Read+0xc2>
+ 80016e0:	2b02      	cmp	r3, #2
+ 80016e2:	f04f 0200 	mov.w	r2, #0
+ 80016e6:	463b      	mov	r3, r7
+ 80016e8:	4641      	mov	r1, r8
+ 80016ea:	4620      	mov	r0, r4
+ 80016ec:	9600      	str	r6, [sp, #0]
+ 80016ee:	d118      	bne.n	8001722 <HAL_I2C_Mem_Read+0x1ae>
+ 80016f0:	f7ff fd34 	bl	800115c <I2C_WaitOnFlagUntilTimeout>
+ 80016f4:	2800      	cmp	r0, #0
+ 80016f6:	d147      	bne.n	8001788 <HAL_I2C_Mem_Read+0x214>
+ 80016f8:	b672      	cpsid	i
+ 80016fa:	6823      	ldr	r3, [r4, #0]
+ 80016fc:	681a      	ldr	r2, [r3, #0]
+ 80016fe:	f442 7200 	orr.w	r2, r2, #512	@ 0x200
+ 8001702:	601a      	str	r2, [r3, #0]
+ 8001704:	691a      	ldr	r2, [r3, #16]
+ 8001706:	6a63      	ldr	r3, [r4, #36]	@ 0x24
+ 8001708:	701a      	strb	r2, [r3, #0]
+ 800170a:	6a63      	ldr	r3, [r4, #36]	@ 0x24
+ 800170c:	3301      	adds	r3, #1
+ 800170e:	6263      	str	r3, [r4, #36]	@ 0x24
+ 8001710:	8d23      	ldrh	r3, [r4, #40]	@ 0x28
+ 8001712:	3b01      	subs	r3, #1
+ 8001714:	8523      	strh	r3, [r4, #40]	@ 0x28
+ 8001716:	8d63      	ldrh	r3, [r4, #42]	@ 0x2a
+ 8001718:	3b01      	subs	r3, #1
+ 800171a:	b29b      	uxth	r3, r3
+ 800171c:	8563      	strh	r3, [r4, #42]	@ 0x2a
+ 800171e:	b662      	cpsie	i
+ 8001720:	e7cf      	b.n	80016c2 <HAL_I2C_Mem_Read+0x14e>
+ 8001722:	f7ff fd1b 	bl	800115c <I2C_WaitOnFlagUntilTimeout>
+ 8001726:	2800      	cmp	r0, #0
+ 8001728:	d12e      	bne.n	8001788 <HAL_I2C_Mem_Read+0x214>
+ 800172a:	6822      	ldr	r2, [r4, #0]
+ 800172c:	6813      	ldr	r3, [r2, #0]
+ 800172e:	f423 6380 	bic.w	r3, r3, #1024	@ 0x400
+ 8001732:	6013      	str	r3, [r2, #0]
+ 8001734:	b672      	cpsid	i
+ 8001736:	f246 11a8 	movw	r1, #25000	@ 0x61a8
+ 800173a:	6823      	ldr	r3, [r4, #0]
+ 800173c:	691a      	ldr	r2, [r3, #16]
+ 800173e:	6a63      	ldr	r3, [r4, #36]	@ 0x24
+ 8001740:	701a      	strb	r2, [r3, #0]
+ 8001742:	6a62      	ldr	r2, [r4, #36]	@ 0x24
+ 8001744:	1c53      	adds	r3, r2, #1
+ 8001746:	6263      	str	r3, [r4, #36]	@ 0x24
+ 8001748:	8d23      	ldrh	r3, [r4, #40]	@ 0x28
+ 800174a:	3b01      	subs	r3, #1
+ 800174c:	8523      	strh	r3, [r4, #40]	@ 0x28
+ 800174e:	8d63      	ldrh	r3, [r4, #42]	@ 0x2a
+ 8001750:	3b01      	subs	r3, #1
+ 8001752:	b29b      	uxth	r3, r3
+ 8001754:	8563      	strh	r3, [r4, #42]	@ 0x2a
+ 8001756:	f8d9 3000 	ldr.w	r3, [r9]
+ 800175a:	fbb3 f3f1 	udiv	r3, r3, r1
+ 800175e:	2123      	movs	r1, #35	@ 0x23
+ 8001760:	434b      	muls	r3, r1
+ 8001762:	9303      	str	r3, [sp, #12]
+ 8001764:	9b03      	ldr	r3, [sp, #12]
+ 8001766:	3b01      	subs	r3, #1
+ 8001768:	9303      	str	r3, [sp, #12]
+ 800176a:	9b03      	ldr	r3, [sp, #12]
+ 800176c:	b973      	cbnz	r3, 800178c <HAL_I2C_Mem_Read+0x218>
+ 800176e:	2220      	movs	r2, #32
+ 8001770:	6323      	str	r3, [r4, #48]	@ 0x30
+ 8001772:	f884 203d 	strb.w	r2, [r4, #61]	@ 0x3d
+ 8001776:	f884 303e 	strb.w	r3, [r4, #62]	@ 0x3e
+ 800177a:	6c22      	ldr	r2, [r4, #64]	@ 0x40
+ 800177c:	f042 0220 	orr.w	r2, r2, #32
+ 8001780:	6422      	str	r2, [r4, #64]	@ 0x40
+ 8001782:	b662      	cpsie	i
+ 8001784:	f884 303c 	strb.w	r3, [r4, #60]	@ 0x3c
+ 8001788:	2501      	movs	r5, #1
+ 800178a:	e705      	b.n	8001598 <HAL_I2C_Mem_Read+0x24>
+ 800178c:	6823      	ldr	r3, [r4, #0]
+ 800178e:	6959      	ldr	r1, [r3, #20]
+ 8001790:	0748      	lsls	r0, r1, #29
+ 8001792:	d5e7      	bpl.n	8001764 <HAL_I2C_Mem_Read+0x1f0>
+ 8001794:	6819      	ldr	r1, [r3, #0]
+ 8001796:	f441 7100 	orr.w	r1, r1, #512	@ 0x200
+ 800179a:	6019      	str	r1, [r3, #0]
+ 800179c:	691b      	ldr	r3, [r3, #16]
+ 800179e:	7053      	strb	r3, [r2, #1]
+ 80017a0:	e7b3      	b.n	800170a <HAL_I2C_Mem_Read+0x196>
+ 80017a2:	4632      	mov	r2, r6
+ 80017a4:	4639      	mov	r1, r7
+ 80017a6:	4620      	mov	r0, r4
+ 80017a8:	f7ff fe08 	bl	80013bc <I2C_WaitOnRXNEFlagUntilTimeout>
+ 80017ac:	2800      	cmp	r0, #0
+ 80017ae:	d1eb      	bne.n	8001788 <HAL_I2C_Mem_Read+0x214>
+ 80017b0:	6823      	ldr	r3, [r4, #0]
+ 80017b2:	691a      	ldr	r2, [r3, #16]
+ 80017b4:	6a63      	ldr	r3, [r4, #36]	@ 0x24
+ 80017b6:	701a      	strb	r2, [r3, #0]
+ 80017b8:	6a62      	ldr	r2, [r4, #36]	@ 0x24
+ 80017ba:	1c53      	adds	r3, r2, #1
+ 80017bc:	6263      	str	r3, [r4, #36]	@ 0x24
+ 80017be:	8d23      	ldrh	r3, [r4, #40]	@ 0x28
+ 80017c0:	3b01      	subs	r3, #1
+ 80017c2:	8523      	strh	r3, [r4, #40]	@ 0x28
+ 80017c4:	8d63      	ldrh	r3, [r4, #42]	@ 0x2a
+ 80017c6:	3b01      	subs	r3, #1
+ 80017c8:	b29b      	uxth	r3, r3
+ 80017ca:	8563      	strh	r3, [r4, #42]	@ 0x2a
+ 80017cc:	6823      	ldr	r3, [r4, #0]
+ 80017ce:	6959      	ldr	r1, [r3, #20]
+ 80017d0:	0749      	lsls	r1, r1, #29
+ 80017d2:	f57f af30 	bpl.w	8001636 <HAL_I2C_Mem_Read+0xc2>
+ 80017d6:	691b      	ldr	r3, [r3, #16]
+ 80017d8:	7053      	strb	r3, [r2, #1]
+ 80017da:	e776      	b.n	80016ca <HAL_I2C_Mem_Read+0x156>
+ 80017dc:	00100002 	.word	0x00100002
+ 80017e0:	ffff0000 	.word	0xffff0000
+ 80017e4:	00010004 	.word	0x00010004
+ 80017e8:	20000000 	.word	0x20000000
+
+080017ec <HAL_RCC_OscConfig>:
+ 80017ec:	e92d 41f3 	stmdb	sp!, {r0, r1, r4, r5, r6, r7, r8, lr}
+ 80017f0:	4605      	mov	r5, r0
+ 80017f2:	b338      	cbz	r0, 8001844 <HAL_RCC_OscConfig+0x58>
+ 80017f4:	6803      	ldr	r3, [r0, #0]
+ 80017f6:	07db      	lsls	r3, r3, #31
+ 80017f8:	d410      	bmi.n	800181c <HAL_RCC_OscConfig+0x30>
+ 80017fa:	682b      	ldr	r3, [r5, #0]
+ 80017fc:	079f      	lsls	r7, r3, #30
+ 80017fe:	d45e      	bmi.n	80018be <HAL_RCC_OscConfig+0xd2>
+ 8001800:	682b      	ldr	r3, [r5, #0]
+ 8001802:	0719      	lsls	r1, r3, #28
+ 8001804:	f100 8095 	bmi.w	8001932 <HAL_RCC_OscConfig+0x146>
+ 8001808:	682b      	ldr	r3, [r5, #0]
+ 800180a:	075a      	lsls	r2, r3, #29
+ 800180c:	f100 80c1 	bmi.w	8001992 <HAL_RCC_OscConfig+0x1a6>
+ 8001810:	69eb      	ldr	r3, [r5, #28]
+ 8001812:	2b00      	cmp	r3, #0
+ 8001814:	f040 812c 	bne.w	8001a70 <HAL_RCC_OscConfig+0x284>
+ 8001818:	2000      	movs	r0, #0
+ 800181a:	e029      	b.n	8001870 <HAL_RCC_OscConfig+0x84>
+ 800181c:	4c90      	ldr	r4, [pc, #576]	@ (8001a60 <HAL_RCC_OscConfig+0x274>)
+ 800181e:	6863      	ldr	r3, [r4, #4]
+ 8001820:	f003 030c 	and.w	r3, r3, #12
+ 8001824:	2b04      	cmp	r3, #4
+ 8001826:	d007      	beq.n	8001838 <HAL_RCC_OscConfig+0x4c>
+ 8001828:	6863      	ldr	r3, [r4, #4]
+ 800182a:	f003 030c 	and.w	r3, r3, #12
+ 800182e:	2b08      	cmp	r3, #8
+ 8001830:	d10a      	bne.n	8001848 <HAL_RCC_OscConfig+0x5c>
+ 8001832:	6863      	ldr	r3, [r4, #4]
+ 8001834:	03de      	lsls	r6, r3, #15
+ 8001836:	d507      	bpl.n	8001848 <HAL_RCC_OscConfig+0x5c>
+ 8001838:	6823      	ldr	r3, [r4, #0]
+ 800183a:	039c      	lsls	r4, r3, #14
+ 800183c:	d5dd      	bpl.n	80017fa <HAL_RCC_OscConfig+0xe>
+ 800183e:	686b      	ldr	r3, [r5, #4]
+ 8001840:	2b00      	cmp	r3, #0
+ 8001842:	d1da      	bne.n	80017fa <HAL_RCC_OscConfig+0xe>
+ 8001844:	2001      	movs	r0, #1
+ 8001846:	e013      	b.n	8001870 <HAL_RCC_OscConfig+0x84>
+ 8001848:	686b      	ldr	r3, [r5, #4]
+ 800184a:	f5b3 3f80 	cmp.w	r3, #65536	@ 0x10000
+ 800184e:	d112      	bne.n	8001876 <HAL_RCC_OscConfig+0x8a>
+ 8001850:	6823      	ldr	r3, [r4, #0]
+ 8001852:	f443 3380 	orr.w	r3, r3, #65536	@ 0x10000
+ 8001856:	6023      	str	r3, [r4, #0]
+ 8001858:	f7ff f9fa 	bl	8000c50 <HAL_GetTick>
+ 800185c:	4606      	mov	r6, r0
+ 800185e:	6823      	ldr	r3, [r4, #0]
+ 8001860:	0398      	lsls	r0, r3, #14
+ 8001862:	d4ca      	bmi.n	80017fa <HAL_RCC_OscConfig+0xe>
+ 8001864:	f7ff f9f4 	bl	8000c50 <HAL_GetTick>
+ 8001868:	1b80      	subs	r0, r0, r6
+ 800186a:	2864      	cmp	r0, #100	@ 0x64
+ 800186c:	d9f7      	bls.n	800185e <HAL_RCC_OscConfig+0x72>
+ 800186e:	2003      	movs	r0, #3
+ 8001870:	b002      	add	sp, #8
+ 8001872:	e8bd 81f0 	ldmia.w	sp!, {r4, r5, r6, r7, r8, pc}
+ 8001876:	b99b      	cbnz	r3, 80018a0 <HAL_RCC_OscConfig+0xb4>
+ 8001878:	6823      	ldr	r3, [r4, #0]
+ 800187a:	f423 3380 	bic.w	r3, r3, #65536	@ 0x10000
+ 800187e:	6023      	str	r3, [r4, #0]
+ 8001880:	6823      	ldr	r3, [r4, #0]
+ 8001882:	f423 2380 	bic.w	r3, r3, #262144	@ 0x40000
+ 8001886:	6023      	str	r3, [r4, #0]
+ 8001888:	f7ff f9e2 	bl	8000c50 <HAL_GetTick>
+ 800188c:	4606      	mov	r6, r0
+ 800188e:	6823      	ldr	r3, [r4, #0]
+ 8001890:	0399      	lsls	r1, r3, #14
+ 8001892:	d5b2      	bpl.n	80017fa <HAL_RCC_OscConfig+0xe>
+ 8001894:	f7ff f9dc 	bl	8000c50 <HAL_GetTick>
+ 8001898:	1b80      	subs	r0, r0, r6
+ 800189a:	2864      	cmp	r0, #100	@ 0x64
+ 800189c:	d9f7      	bls.n	800188e <HAL_RCC_OscConfig+0xa2>
+ 800189e:	e7e6      	b.n	800186e <HAL_RCC_OscConfig+0x82>
+ 80018a0:	f5b3 2fa0 	cmp.w	r3, #327680	@ 0x50000
+ 80018a4:	6823      	ldr	r3, [r4, #0]
+ 80018a6:	d103      	bne.n	80018b0 <HAL_RCC_OscConfig+0xc4>
+ 80018a8:	f443 2380 	orr.w	r3, r3, #262144	@ 0x40000
+ 80018ac:	6023      	str	r3, [r4, #0]
+ 80018ae:	e7cf      	b.n	8001850 <HAL_RCC_OscConfig+0x64>
+ 80018b0:	f423 3380 	bic.w	r3, r3, #65536	@ 0x10000
+ 80018b4:	6023      	str	r3, [r4, #0]
+ 80018b6:	6823      	ldr	r3, [r4, #0]
+ 80018b8:	f423 2380 	bic.w	r3, r3, #262144	@ 0x40000
+ 80018bc:	e7cb      	b.n	8001856 <HAL_RCC_OscConfig+0x6a>
+ 80018be:	4c68      	ldr	r4, [pc, #416]	@ (8001a60 <HAL_RCC_OscConfig+0x274>)
+ 80018c0:	6863      	ldr	r3, [r4, #4]
+ 80018c2:	f013 0f0c 	tst.w	r3, #12
+ 80018c6:	d007      	beq.n	80018d8 <HAL_RCC_OscConfig+0xec>
+ 80018c8:	6863      	ldr	r3, [r4, #4]
+ 80018ca:	f003 030c 	and.w	r3, r3, #12
+ 80018ce:	2b08      	cmp	r3, #8
+ 80018d0:	d110      	bne.n	80018f4 <HAL_RCC_OscConfig+0x108>
+ 80018d2:	6863      	ldr	r3, [r4, #4]
+ 80018d4:	03da      	lsls	r2, r3, #15
+ 80018d6:	d40d      	bmi.n	80018f4 <HAL_RCC_OscConfig+0x108>
+ 80018d8:	6823      	ldr	r3, [r4, #0]
+ 80018da:	079b      	lsls	r3, r3, #30
+ 80018dc:	d502      	bpl.n	80018e4 <HAL_RCC_OscConfig+0xf8>
+ 80018de:	692b      	ldr	r3, [r5, #16]
+ 80018e0:	2b01      	cmp	r3, #1
+ 80018e2:	d1af      	bne.n	8001844 <HAL_RCC_OscConfig+0x58>
+ 80018e4:	6823      	ldr	r3, [r4, #0]
+ 80018e6:	696a      	ldr	r2, [r5, #20]
+ 80018e8:	f023 03f8 	bic.w	r3, r3, #248	@ 0xf8
+ 80018ec:	ea43 03c2 	orr.w	r3, r3, r2, lsl #3
+ 80018f0:	6023      	str	r3, [r4, #0]
+ 80018f2:	e785      	b.n	8001800 <HAL_RCC_OscConfig+0x14>
+ 80018f4:	692a      	ldr	r2, [r5, #16]
+ 80018f6:	4b5b      	ldr	r3, [pc, #364]	@ (8001a64 <HAL_RCC_OscConfig+0x278>)
+ 80018f8:	b16a      	cbz	r2, 8001916 <HAL_RCC_OscConfig+0x12a>
+ 80018fa:	2201      	movs	r2, #1
+ 80018fc:	601a      	str	r2, [r3, #0]
+ 80018fe:	f7ff f9a7 	bl	8000c50 <HAL_GetTick>
+ 8001902:	4606      	mov	r6, r0
+ 8001904:	6823      	ldr	r3, [r4, #0]
+ 8001906:	079f      	lsls	r7, r3, #30
+ 8001908:	d4ec      	bmi.n	80018e4 <HAL_RCC_OscConfig+0xf8>
+ 800190a:	f7ff f9a1 	bl	8000c50 <HAL_GetTick>
+ 800190e:	1b80      	subs	r0, r0, r6
+ 8001910:	2802      	cmp	r0, #2
+ 8001912:	d9f7      	bls.n	8001904 <HAL_RCC_OscConfig+0x118>
+ 8001914:	e7ab      	b.n	800186e <HAL_RCC_OscConfig+0x82>
+ 8001916:	601a      	str	r2, [r3, #0]
+ 8001918:	f7ff f99a 	bl	8000c50 <HAL_GetTick>
+ 800191c:	4606      	mov	r6, r0
+ 800191e:	6823      	ldr	r3, [r4, #0]
+ 8001920:	0798      	lsls	r0, r3, #30
+ 8001922:	f57f af6d 	bpl.w	8001800 <HAL_RCC_OscConfig+0x14>
+ 8001926:	f7ff f993 	bl	8000c50 <HAL_GetTick>
+ 800192a:	1b80      	subs	r0, r0, r6
+ 800192c:	2802      	cmp	r0, #2
+ 800192e:	d9f6      	bls.n	800191e <HAL_RCC_OscConfig+0x132>
+ 8001930:	e79d      	b.n	800186e <HAL_RCC_OscConfig+0x82>
+ 8001932:	69aa      	ldr	r2, [r5, #24]
+ 8001934:	4e4a      	ldr	r6, [pc, #296]	@ (8001a60 <HAL_RCC_OscConfig+0x274>)
+ 8001936:	4b4b      	ldr	r3, [pc, #300]	@ (8001a64 <HAL_RCC_OscConfig+0x278>)
+ 8001938:	b1e2      	cbz	r2, 8001974 <HAL_RCC_OscConfig+0x188>
+ 800193a:	2201      	movs	r2, #1
+ 800193c:	f8c3 2480 	str.w	r2, [r3, #1152]	@ 0x480
+ 8001940:	f7ff f986 	bl	8000c50 <HAL_GetTick>
+ 8001944:	4604      	mov	r4, r0
+ 8001946:	6a73      	ldr	r3, [r6, #36]	@ 0x24
+ 8001948:	079b      	lsls	r3, r3, #30
+ 800194a:	d50d      	bpl.n	8001968 <HAL_RCC_OscConfig+0x17c>
+ 800194c:	f44f 52fa 	mov.w	r2, #8000	@ 0x1f40
+ 8001950:	4b45      	ldr	r3, [pc, #276]	@ (8001a68 <HAL_RCC_OscConfig+0x27c>)
+ 8001952:	681b      	ldr	r3, [r3, #0]
+ 8001954:	fbb3 f3f2 	udiv	r3, r3, r2
+ 8001958:	9301      	str	r3, [sp, #4]
+ 800195a:	bf00      	nop
+ 800195c:	9b01      	ldr	r3, [sp, #4]
+ 800195e:	1e5a      	subs	r2, r3, #1
+ 8001960:	9201      	str	r2, [sp, #4]
+ 8001962:	2b00      	cmp	r3, #0
+ 8001964:	d1f9      	bne.n	800195a <HAL_RCC_OscConfig+0x16e>
+ 8001966:	e74f      	b.n	8001808 <HAL_RCC_OscConfig+0x1c>
+ 8001968:	f7ff f972 	bl	8000c50 <HAL_GetTick>
+ 800196c:	1b00      	subs	r0, r0, r4
+ 800196e:	2802      	cmp	r0, #2
+ 8001970:	d9e9      	bls.n	8001946 <HAL_RCC_OscConfig+0x15a>
+ 8001972:	e77c      	b.n	800186e <HAL_RCC_OscConfig+0x82>
+ 8001974:	f8c3 2480 	str.w	r2, [r3, #1152]	@ 0x480
+ 8001978:	f7ff f96a 	bl	8000c50 <HAL_GetTick>
+ 800197c:	4604      	mov	r4, r0
+ 800197e:	6a73      	ldr	r3, [r6, #36]	@ 0x24
+ 8001980:	079f      	lsls	r7, r3, #30
+ 8001982:	f57f af41 	bpl.w	8001808 <HAL_RCC_OscConfig+0x1c>
+ 8001986:	f7ff f963 	bl	8000c50 <HAL_GetTick>
+ 800198a:	1b00      	subs	r0, r0, r4
+ 800198c:	2802      	cmp	r0, #2
+ 800198e:	d9f6      	bls.n	800197e <HAL_RCC_OscConfig+0x192>
+ 8001990:	e76d      	b.n	800186e <HAL_RCC_OscConfig+0x82>
+ 8001992:	4c33      	ldr	r4, [pc, #204]	@ (8001a60 <HAL_RCC_OscConfig+0x274>)
+ 8001994:	69e3      	ldr	r3, [r4, #28]
+ 8001996:	00d8      	lsls	r0, r3, #3
+ 8001998:	d424      	bmi.n	80019e4 <HAL_RCC_OscConfig+0x1f8>
+ 800199a:	2701      	movs	r7, #1
+ 800199c:	69e3      	ldr	r3, [r4, #28]
+ 800199e:	f043 5380 	orr.w	r3, r3, #268435456	@ 0x10000000
+ 80019a2:	61e3      	str	r3, [r4, #28]
+ 80019a4:	69e3      	ldr	r3, [r4, #28]
+ 80019a6:	f003 5380 	and.w	r3, r3, #268435456	@ 0x10000000
+ 80019aa:	9300      	str	r3, [sp, #0]
+ 80019ac:	9b00      	ldr	r3, [sp, #0]
+ 80019ae:	4e2f      	ldr	r6, [pc, #188]	@ (8001a6c <HAL_RCC_OscConfig+0x280>)
+ 80019b0:	6833      	ldr	r3, [r6, #0]
+ 80019b2:	05d9      	lsls	r1, r3, #23
+ 80019b4:	d518      	bpl.n	80019e8 <HAL_RCC_OscConfig+0x1fc>
+ 80019b6:	68eb      	ldr	r3, [r5, #12]
+ 80019b8:	2b01      	cmp	r3, #1
+ 80019ba:	d126      	bne.n	8001a0a <HAL_RCC_OscConfig+0x21e>
+ 80019bc:	6a23      	ldr	r3, [r4, #32]
+ 80019be:	f043 0301 	orr.w	r3, r3, #1
+ 80019c2:	6223      	str	r3, [r4, #32]
+ 80019c4:	f7ff f944 	bl	8000c50 <HAL_GetTick>
+ 80019c8:	f241 3888 	movw	r8, #5000	@ 0x1388
+ 80019cc:	4606      	mov	r6, r0
+ 80019ce:	6a23      	ldr	r3, [r4, #32]
+ 80019d0:	079b      	lsls	r3, r3, #30
+ 80019d2:	d53f      	bpl.n	8001a54 <HAL_RCC_OscConfig+0x268>
+ 80019d4:	2f00      	cmp	r7, #0
+ 80019d6:	f43f af1b 	beq.w	8001810 <HAL_RCC_OscConfig+0x24>
+ 80019da:	69e3      	ldr	r3, [r4, #28]
+ 80019dc:	f023 5380 	bic.w	r3, r3, #268435456	@ 0x10000000
+ 80019e0:	61e3      	str	r3, [r4, #28]
+ 80019e2:	e715      	b.n	8001810 <HAL_RCC_OscConfig+0x24>
+ 80019e4:	2700      	movs	r7, #0
+ 80019e6:	e7e2      	b.n	80019ae <HAL_RCC_OscConfig+0x1c2>
+ 80019e8:	6833      	ldr	r3, [r6, #0]
+ 80019ea:	f443 7380 	orr.w	r3, r3, #256	@ 0x100
+ 80019ee:	6033      	str	r3, [r6, #0]
+ 80019f0:	f7ff f92e 	bl	8000c50 <HAL_GetTick>
+ 80019f4:	4680      	mov	r8, r0
+ 80019f6:	6833      	ldr	r3, [r6, #0]
+ 80019f8:	05da      	lsls	r2, r3, #23
+ 80019fa:	d4dc      	bmi.n	80019b6 <HAL_RCC_OscConfig+0x1ca>
+ 80019fc:	f7ff f928 	bl	8000c50 <HAL_GetTick>
+ 8001a00:	eba0 0008 	sub.w	r0, r0, r8
+ 8001a04:	2864      	cmp	r0, #100	@ 0x64
+ 8001a06:	d9f6      	bls.n	80019f6 <HAL_RCC_OscConfig+0x20a>
+ 8001a08:	e731      	b.n	800186e <HAL_RCC_OscConfig+0x82>
+ 8001a0a:	b9ab      	cbnz	r3, 8001a38 <HAL_RCC_OscConfig+0x24c>
+ 8001a0c:	6a23      	ldr	r3, [r4, #32]
+ 8001a0e:	f241 3888 	movw	r8, #5000	@ 0x1388
+ 8001a12:	f023 0301 	bic.w	r3, r3, #1
+ 8001a16:	6223      	str	r3, [r4, #32]
+ 8001a18:	6a23      	ldr	r3, [r4, #32]
+ 8001a1a:	f023 0304 	bic.w	r3, r3, #4
+ 8001a1e:	6223      	str	r3, [r4, #32]
+ 8001a20:	f7ff f916 	bl	8000c50 <HAL_GetTick>
+ 8001a24:	4606      	mov	r6, r0
+ 8001a26:	6a23      	ldr	r3, [r4, #32]
+ 8001a28:	0798      	lsls	r0, r3, #30
+ 8001a2a:	d5d3      	bpl.n	80019d4 <HAL_RCC_OscConfig+0x1e8>
+ 8001a2c:	f7ff f910 	bl	8000c50 <HAL_GetTick>
+ 8001a30:	1b80      	subs	r0, r0, r6
+ 8001a32:	4540      	cmp	r0, r8
+ 8001a34:	d9f7      	bls.n	8001a26 <HAL_RCC_OscConfig+0x23a>
+ 8001a36:	e71a      	b.n	800186e <HAL_RCC_OscConfig+0x82>
+ 8001a38:	2b05      	cmp	r3, #5
+ 8001a3a:	6a23      	ldr	r3, [r4, #32]
+ 8001a3c:	d103      	bne.n	8001a46 <HAL_RCC_OscConfig+0x25a>
+ 8001a3e:	f043 0304 	orr.w	r3, r3, #4
+ 8001a42:	6223      	str	r3, [r4, #32]
+ 8001a44:	e7ba      	b.n	80019bc <HAL_RCC_OscConfig+0x1d0>
+ 8001a46:	f023 0301 	bic.w	r3, r3, #1
+ 8001a4a:	6223      	str	r3, [r4, #32]
+ 8001a4c:	6a23      	ldr	r3, [r4, #32]
+ 8001a4e:	f023 0304 	bic.w	r3, r3, #4
+ 8001a52:	e7b6      	b.n	80019c2 <HAL_RCC_OscConfig+0x1d6>
+ 8001a54:	f7ff f8fc 	bl	8000c50 <HAL_GetTick>
+ 8001a58:	1b80      	subs	r0, r0, r6
+ 8001a5a:	4540      	cmp	r0, r8
+ 8001a5c:	d9b7      	bls.n	80019ce <HAL_RCC_OscConfig+0x1e2>
+ 8001a5e:	e706      	b.n	800186e <HAL_RCC_OscConfig+0x82>
+ 8001a60:	40021000 	.word	0x40021000
+ 8001a64:	42420000 	.word	0x42420000
+ 8001a68:	20000000 	.word	0x20000000
+ 8001a6c:	40007000 	.word	0x40007000
+ 8001a70:	4c2a      	ldr	r4, [pc, #168]	@ (8001b1c <HAL_RCC_OscConfig+0x330>)
+ 8001a72:	6862      	ldr	r2, [r4, #4]
+ 8001a74:	f002 020c 	and.w	r2, r2, #12
+ 8001a78:	2a08      	cmp	r2, #8
+ 8001a7a:	d03e      	beq.n	8001afa <HAL_RCC_OscConfig+0x30e>
+ 8001a7c:	2200      	movs	r2, #0
+ 8001a7e:	2b02      	cmp	r3, #2
+ 8001a80:	4b27      	ldr	r3, [pc, #156]	@ (8001b20 <HAL_RCC_OscConfig+0x334>)
+ 8001a82:	661a      	str	r2, [r3, #96]	@ 0x60
+ 8001a84:	d12c      	bne.n	8001ae0 <HAL_RCC_OscConfig+0x2f4>
+ 8001a86:	f7ff f8e3 	bl	8000c50 <HAL_GetTick>
+ 8001a8a:	4606      	mov	r6, r0
+ 8001a8c:	6823      	ldr	r3, [r4, #0]
+ 8001a8e:	0199      	lsls	r1, r3, #6
+ 8001a90:	d420      	bmi.n	8001ad4 <HAL_RCC_OscConfig+0x2e8>
+ 8001a92:	6a2b      	ldr	r3, [r5, #32]
+ 8001a94:	f5b3 3f80 	cmp.w	r3, #65536	@ 0x10000
+ 8001a98:	d105      	bne.n	8001aa6 <HAL_RCC_OscConfig+0x2ba>
+ 8001a9a:	6862      	ldr	r2, [r4, #4]
+ 8001a9c:	68a9      	ldr	r1, [r5, #8]
+ 8001a9e:	f422 3200 	bic.w	r2, r2, #131072	@ 0x20000
+ 8001aa2:	430a      	orrs	r2, r1
+ 8001aa4:	6062      	str	r2, [r4, #4]
+ 8001aa6:	6a69      	ldr	r1, [r5, #36]	@ 0x24
+ 8001aa8:	6862      	ldr	r2, [r4, #4]
+ 8001aaa:	430b      	orrs	r3, r1
+ 8001aac:	f422 1274 	bic.w	r2, r2, #3997696	@ 0x3d0000
+ 8001ab0:	4313      	orrs	r3, r2
+ 8001ab2:	2201      	movs	r2, #1
+ 8001ab4:	6063      	str	r3, [r4, #4]
+ 8001ab6:	4b1a      	ldr	r3, [pc, #104]	@ (8001b20 <HAL_RCC_OscConfig+0x334>)
+ 8001ab8:	661a      	str	r2, [r3, #96]	@ 0x60
+ 8001aba:	f7ff f8c9 	bl	8000c50 <HAL_GetTick>
+ 8001abe:	4605      	mov	r5, r0
+ 8001ac0:	6823      	ldr	r3, [r4, #0]
+ 8001ac2:	019a      	lsls	r2, r3, #6
+ 8001ac4:	f53f aea8 	bmi.w	8001818 <HAL_RCC_OscConfig+0x2c>
+ 8001ac8:	f7ff f8c2 	bl	8000c50 <HAL_GetTick>
+ 8001acc:	1b40      	subs	r0, r0, r5
+ 8001ace:	2802      	cmp	r0, #2
+ 8001ad0:	d9f6      	bls.n	8001ac0 <HAL_RCC_OscConfig+0x2d4>
+ 8001ad2:	e6cc      	b.n	800186e <HAL_RCC_OscConfig+0x82>
+ 8001ad4:	f7ff f8bc 	bl	8000c50 <HAL_GetTick>
+ 8001ad8:	1b80      	subs	r0, r0, r6
+ 8001ada:	2802      	cmp	r0, #2
+ 8001adc:	d9d6      	bls.n	8001a8c <HAL_RCC_OscConfig+0x2a0>
+ 8001ade:	e6c6      	b.n	800186e <HAL_RCC_OscConfig+0x82>
+ 8001ae0:	f7ff f8b6 	bl	8000c50 <HAL_GetTick>
+ 8001ae4:	4605      	mov	r5, r0
+ 8001ae6:	6823      	ldr	r3, [r4, #0]
+ 8001ae8:	019b      	lsls	r3, r3, #6
+ 8001aea:	f57f ae95 	bpl.w	8001818 <HAL_RCC_OscConfig+0x2c>
+ 8001aee:	f7ff f8af 	bl	8000c50 <HAL_GetTick>
+ 8001af2:	1b40      	subs	r0, r0, r5
+ 8001af4:	2802      	cmp	r0, #2
+ 8001af6:	d9f6      	bls.n	8001ae6 <HAL_RCC_OscConfig+0x2fa>
+ 8001af8:	e6b9      	b.n	800186e <HAL_RCC_OscConfig+0x82>
+ 8001afa:	2b01      	cmp	r3, #1
+ 8001afc:	f43f aea2 	beq.w	8001844 <HAL_RCC_OscConfig+0x58>
+ 8001b00:	6860      	ldr	r0, [r4, #4]
+ 8001b02:	6a2b      	ldr	r3, [r5, #32]
+ 8001b04:	f400 3280 	and.w	r2, r0, #65536	@ 0x10000
+ 8001b08:	429a      	cmp	r2, r3
+ 8001b0a:	f47f ae9b 	bne.w	8001844 <HAL_RCC_OscConfig+0x58>
+ 8001b0e:	6a6b      	ldr	r3, [r5, #36]	@ 0x24
+ 8001b10:	f400 1070 	and.w	r0, r0, #3932160	@ 0x3c0000
+ 8001b14:	1ac0      	subs	r0, r0, r3
+ 8001b16:	bf18      	it	ne
+ 8001b18:	2001      	movne	r0, #1
+ 8001b1a:	e6a9      	b.n	8001870 <HAL_RCC_OscConfig+0x84>
+ 8001b1c:	40021000 	.word	0x40021000
+ 8001b20:	42420000 	.word	0x42420000
+
+08001b24 <HAL_RCC_GetSysClockFreq>:
+ 8001b24:	4a0d      	ldr	r2, [pc, #52]	@ (8001b5c <HAL_RCC_GetSysClockFreq+0x38>)
+ 8001b26:	6853      	ldr	r3, [r2, #4]
+ 8001b28:	f003 010c 	and.w	r1, r3, #12
+ 8001b2c:	2908      	cmp	r1, #8
+ 8001b2e:	d112      	bne.n	8001b56 <HAL_RCC_GetSysClockFreq+0x32>
+ 8001b30:	480b      	ldr	r0, [pc, #44]	@ (8001b60 <HAL_RCC_GetSysClockFreq+0x3c>)
+ 8001b32:	f3c3 4183 	ubfx	r1, r3, #18, #4
+ 8001b36:	03db      	lsls	r3, r3, #15
+ 8001b38:	5c40      	ldrb	r0, [r0, r1]
+ 8001b3a:	d509      	bpl.n	8001b50 <HAL_RCC_GetSysClockFreq+0x2c>
+ 8001b3c:	6853      	ldr	r3, [r2, #4]
+ 8001b3e:	4a09      	ldr	r2, [pc, #36]	@ (8001b64 <HAL_RCC_GetSysClockFreq+0x40>)
+ 8001b40:	f3c3 4340 	ubfx	r3, r3, #17, #1
+ 8001b44:	4350      	muls	r0, r2
+ 8001b46:	4a08      	ldr	r2, [pc, #32]	@ (8001b68 <HAL_RCC_GetSysClockFreq+0x44>)
+ 8001b48:	5cd3      	ldrb	r3, [r2, r3]
+ 8001b4a:	fbb0 f0f3 	udiv	r0, r0, r3
+ 8001b4e:	4770      	bx	lr
+ 8001b50:	4b06      	ldr	r3, [pc, #24]	@ (8001b6c <HAL_RCC_GetSysClockFreq+0x48>)
+ 8001b52:	4358      	muls	r0, r3
+ 8001b54:	4770      	bx	lr
+ 8001b56:	4803      	ldr	r0, [pc, #12]	@ (8001b64 <HAL_RCC_GetSysClockFreq+0x40>)
+ 8001b58:	4770      	bx	lr
+ 8001b5a:	bf00      	nop
+ 8001b5c:	40021000 	.word	0x40021000
+ 8001b60:	080025d6 	.word	0x080025d6
+ 8001b64:	007a1200 	.word	0x007a1200
+ 8001b68:	080025d4 	.word	0x080025d4
+ 8001b6c:	003d0900 	.word	0x003d0900
+
+08001b70 <HAL_RCC_ClockConfig>:
+ 8001b70:	e92d 41f0 	stmdb	sp!, {r4, r5, r6, r7, r8, lr}
+ 8001b74:	460d      	mov	r5, r1
+ 8001b76:	4604      	mov	r4, r0
+ 8001b78:	b910      	cbnz	r0, 8001b80 <HAL_RCC_ClockConfig+0x10>
+ 8001b7a:	2001      	movs	r0, #1
+ 8001b7c:	e8bd 81f0 	ldmia.w	sp!, {r4, r5, r6, r7, r8, pc}
+ 8001b80:	4a44      	ldr	r2, [pc, #272]	@ (8001c94 <HAL_RCC_ClockConfig+0x124>)
+ 8001b82:	6813      	ldr	r3, [r2, #0]
+ 8001b84:	f003 0307 	and.w	r3, r3, #7
+ 8001b88:	428b      	cmp	r3, r1
+ 8001b8a:	d328      	bcc.n	8001bde <HAL_RCC_ClockConfig+0x6e>
+ 8001b8c:	6821      	ldr	r1, [r4, #0]
+ 8001b8e:	078e      	lsls	r6, r1, #30
+ 8001b90:	d430      	bmi.n	8001bf4 <HAL_RCC_ClockConfig+0x84>
+ 8001b92:	07ca      	lsls	r2, r1, #31
+ 8001b94:	d443      	bmi.n	8001c1e <HAL_RCC_ClockConfig+0xae>
+ 8001b96:	4a3f      	ldr	r2, [pc, #252]	@ (8001c94 <HAL_RCC_ClockConfig+0x124>)
+ 8001b98:	6813      	ldr	r3, [r2, #0]
+ 8001b9a:	f003 0307 	and.w	r3, r3, #7
+ 8001b9e:	42ab      	cmp	r3, r5
+ 8001ba0:	d865      	bhi.n	8001c6e <HAL_RCC_ClockConfig+0xfe>
+ 8001ba2:	6822      	ldr	r2, [r4, #0]
+ 8001ba4:	4d3c      	ldr	r5, [pc, #240]	@ (8001c98 <HAL_RCC_ClockConfig+0x128>)
+ 8001ba6:	f012 0f04 	tst.w	r2, #4
+ 8001baa:	d16c      	bne.n	8001c86 <HAL_RCC_ClockConfig+0x116>
+ 8001bac:	0713      	lsls	r3, r2, #28
+ 8001bae:	d506      	bpl.n	8001bbe <HAL_RCC_ClockConfig+0x4e>
+ 8001bb0:	686b      	ldr	r3, [r5, #4]
+ 8001bb2:	6922      	ldr	r2, [r4, #16]
+ 8001bb4:	f423 5360 	bic.w	r3, r3, #14336	@ 0x3800
+ 8001bb8:	ea43 03c2 	orr.w	r3, r3, r2, lsl #3
+ 8001bbc:	606b      	str	r3, [r5, #4]
+ 8001bbe:	f7ff ffb1 	bl	8001b24 <HAL_RCC_GetSysClockFreq>
+ 8001bc2:	686b      	ldr	r3, [r5, #4]
+ 8001bc4:	4a35      	ldr	r2, [pc, #212]	@ (8001c9c <HAL_RCC_ClockConfig+0x12c>)
+ 8001bc6:	f3c3 1303 	ubfx	r3, r3, #4, #4
+ 8001bca:	5cd3      	ldrb	r3, [r2, r3]
+ 8001bcc:	40d8      	lsrs	r0, r3
+ 8001bce:	4b34      	ldr	r3, [pc, #208]	@ (8001ca0 <HAL_RCC_ClockConfig+0x130>)
+ 8001bd0:	6018      	str	r0, [r3, #0]
+ 8001bd2:	4b34      	ldr	r3, [pc, #208]	@ (8001ca4 <HAL_RCC_ClockConfig+0x134>)
+ 8001bd4:	6818      	ldr	r0, [r3, #0]
+ 8001bd6:	f7fe fff9 	bl	8000bcc <HAL_InitTick>
+ 8001bda:	2000      	movs	r0, #0
+ 8001bdc:	e7ce      	b.n	8001b7c <HAL_RCC_ClockConfig+0xc>
+ 8001bde:	6813      	ldr	r3, [r2, #0]
+ 8001be0:	f023 0307 	bic.w	r3, r3, #7
+ 8001be4:	430b      	orrs	r3, r1
+ 8001be6:	6013      	str	r3, [r2, #0]
+ 8001be8:	6813      	ldr	r3, [r2, #0]
+ 8001bea:	f003 0307 	and.w	r3, r3, #7
+ 8001bee:	428b      	cmp	r3, r1
+ 8001bf0:	d1c3      	bne.n	8001b7a <HAL_RCC_ClockConfig+0xa>
+ 8001bf2:	e7cb      	b.n	8001b8c <HAL_RCC_ClockConfig+0x1c>
+ 8001bf4:	4b28      	ldr	r3, [pc, #160]	@ (8001c98 <HAL_RCC_ClockConfig+0x128>)
+ 8001bf6:	f011 0f04 	tst.w	r1, #4
+ 8001bfa:	bf1e      	ittt	ne
+ 8001bfc:	685a      	ldrne	r2, [r3, #4]
+ 8001bfe:	f442 62e0 	orrne.w	r2, r2, #1792	@ 0x700
+ 8001c02:	605a      	strne	r2, [r3, #4]
+ 8001c04:	0708      	lsls	r0, r1, #28
+ 8001c06:	bf42      	ittt	mi
+ 8001c08:	685a      	ldrmi	r2, [r3, #4]
+ 8001c0a:	f442 5260 	orrmi.w	r2, r2, #14336	@ 0x3800
+ 8001c0e:	605a      	strmi	r2, [r3, #4]
+ 8001c10:	685a      	ldr	r2, [r3, #4]
+ 8001c12:	68a0      	ldr	r0, [r4, #8]
+ 8001c14:	f022 02f0 	bic.w	r2, r2, #240	@ 0xf0
+ 8001c18:	4302      	orrs	r2, r0
+ 8001c1a:	605a      	str	r2, [r3, #4]
+ 8001c1c:	e7b9      	b.n	8001b92 <HAL_RCC_ClockConfig+0x22>
+ 8001c1e:	6862      	ldr	r2, [r4, #4]
+ 8001c20:	4e1d      	ldr	r6, [pc, #116]	@ (8001c98 <HAL_RCC_ClockConfig+0x128>)
+ 8001c22:	2a01      	cmp	r2, #1
+ 8001c24:	6833      	ldr	r3, [r6, #0]
+ 8001c26:	d11a      	bne.n	8001c5e <HAL_RCC_ClockConfig+0xee>
+ 8001c28:	f413 3f00 	tst.w	r3, #131072	@ 0x20000
+ 8001c2c:	d0a5      	beq.n	8001b7a <HAL_RCC_ClockConfig+0xa>
+ 8001c2e:	6873      	ldr	r3, [r6, #4]
+ 8001c30:	f241 3888 	movw	r8, #5000	@ 0x1388
+ 8001c34:	f023 0303 	bic.w	r3, r3, #3
+ 8001c38:	4313      	orrs	r3, r2
+ 8001c3a:	6073      	str	r3, [r6, #4]
+ 8001c3c:	f7ff f808 	bl	8000c50 <HAL_GetTick>
+ 8001c40:	4607      	mov	r7, r0
+ 8001c42:	6873      	ldr	r3, [r6, #4]
+ 8001c44:	6862      	ldr	r2, [r4, #4]
+ 8001c46:	f003 030c 	and.w	r3, r3, #12
+ 8001c4a:	ebb3 0f82 	cmp.w	r3, r2, lsl #2
+ 8001c4e:	d0a2      	beq.n	8001b96 <HAL_RCC_ClockConfig+0x26>
+ 8001c50:	f7fe fffe 	bl	8000c50 <HAL_GetTick>
+ 8001c54:	1bc0      	subs	r0, r0, r7
+ 8001c56:	4540      	cmp	r0, r8
+ 8001c58:	d9f3      	bls.n	8001c42 <HAL_RCC_ClockConfig+0xd2>
+ 8001c5a:	2003      	movs	r0, #3
+ 8001c5c:	e78e      	b.n	8001b7c <HAL_RCC_ClockConfig+0xc>
+ 8001c5e:	2a02      	cmp	r2, #2
+ 8001c60:	d102      	bne.n	8001c68 <HAL_RCC_ClockConfig+0xf8>
+ 8001c62:	f013 7f00 	tst.w	r3, #33554432	@ 0x2000000
+ 8001c66:	e7e1      	b.n	8001c2c <HAL_RCC_ClockConfig+0xbc>
+ 8001c68:	f013 0f02 	tst.w	r3, #2
+ 8001c6c:	e7de      	b.n	8001c2c <HAL_RCC_ClockConfig+0xbc>
+ 8001c6e:	6813      	ldr	r3, [r2, #0]
+ 8001c70:	f023 0307 	bic.w	r3, r3, #7
+ 8001c74:	432b      	orrs	r3, r5
+ 8001c76:	6013      	str	r3, [r2, #0]
+ 8001c78:	6813      	ldr	r3, [r2, #0]
+ 8001c7a:	f003 0307 	and.w	r3, r3, #7
+ 8001c7e:	42ab      	cmp	r3, r5
+ 8001c80:	f47f af7b 	bne.w	8001b7a <HAL_RCC_ClockConfig+0xa>
+ 8001c84:	e78d      	b.n	8001ba2 <HAL_RCC_ClockConfig+0x32>
+ 8001c86:	686b      	ldr	r3, [r5, #4]
+ 8001c88:	68e1      	ldr	r1, [r4, #12]
+ 8001c8a:	f423 63e0 	bic.w	r3, r3, #1792	@ 0x700
+ 8001c8e:	430b      	orrs	r3, r1
+ 8001c90:	606b      	str	r3, [r5, #4]
+ 8001c92:	e78b      	b.n	8001bac <HAL_RCC_ClockConfig+0x3c>
+ 8001c94:	40022000 	.word	0x40022000
+ 8001c98:	40021000 	.word	0x40021000
+ 8001c9c:	080025c4 	.word	0x080025c4
+ 8001ca0:	20000000 	.word	0x20000000
+ 8001ca4:	20000008 	.word	0x20000008
+
+08001ca8 <HAL_RCC_GetPCLK1Freq>:
+ 8001ca8:	4b04      	ldr	r3, [pc, #16]	@ (8001cbc <HAL_RCC_GetPCLK1Freq+0x14>)
+ 8001caa:	4a05      	ldr	r2, [pc, #20]	@ (8001cc0 <HAL_RCC_GetPCLK1Freq+0x18>)
+ 8001cac:	685b      	ldr	r3, [r3, #4]
+ 8001cae:	f3c3 2302 	ubfx	r3, r3, #8, #3
+ 8001cb2:	5cd3      	ldrb	r3, [r2, r3]
+ 8001cb4:	4a03      	ldr	r2, [pc, #12]	@ (8001cc4 <HAL_RCC_GetPCLK1Freq+0x1c>)
+ 8001cb6:	6810      	ldr	r0, [r2, #0]
+ 8001cb8:	40d8      	lsrs	r0, r3
+ 8001cba:	4770      	bx	lr
+ 8001cbc:	40021000 	.word	0x40021000
+ 8001cc0:	080025bc 	.word	0x080025bc
+ 8001cc4:	20000000 	.word	0x20000000
+
+08001cc8 <HAL_RCCEx_PeriphCLKConfig>:
+ 8001cc8:	6803      	ldr	r3, [r0, #0]
+ 8001cca:	e92d 41f3 	stmdb	sp!, {r0, r1, r4, r5, r6, r7, r8, lr}
+ 8001cce:	4605      	mov	r5, r0
+ 8001cd0:	07d8      	lsls	r0, r3, #31
+ 8001cd2:	d521      	bpl.n	8001d18 <HAL_RCCEx_PeriphCLKConfig+0x50>
+ 8001cd4:	4c36      	ldr	r4, [pc, #216]	@ (8001db0 <HAL_RCCEx_PeriphCLKConfig+0xe8>)
+ 8001cd6:	69e3      	ldr	r3, [r4, #28]
+ 8001cd8:	00d9      	lsls	r1, r3, #3
+ 8001cda:	d42b      	bmi.n	8001d34 <HAL_RCCEx_PeriphCLKConfig+0x6c>
+ 8001cdc:	2601      	movs	r6, #1
+ 8001cde:	69e3      	ldr	r3, [r4, #28]
+ 8001ce0:	f043 5380 	orr.w	r3, r3, #268435456	@ 0x10000000
+ 8001ce4:	61e3      	str	r3, [r4, #28]
+ 8001ce6:	69e3      	ldr	r3, [r4, #28]
+ 8001ce8:	f003 5380 	and.w	r3, r3, #268435456	@ 0x10000000
+ 8001cec:	9301      	str	r3, [sp, #4]
+ 8001cee:	9b01      	ldr	r3, [sp, #4]
+ 8001cf0:	4f30      	ldr	r7, [pc, #192]	@ (8001db4 <HAL_RCCEx_PeriphCLKConfig+0xec>)
+ 8001cf2:	683b      	ldr	r3, [r7, #0]
+ 8001cf4:	05da      	lsls	r2, r3, #23
+ 8001cf6:	d51f      	bpl.n	8001d38 <HAL_RCCEx_PeriphCLKConfig+0x70>
+ 8001cf8:	6a23      	ldr	r3, [r4, #32]
+ 8001cfa:	686a      	ldr	r2, [r5, #4]
+ 8001cfc:	f413 7340 	ands.w	r3, r3, #768	@ 0x300
+ 8001d00:	d12e      	bne.n	8001d60 <HAL_RCCEx_PeriphCLKConfig+0x98>
+ 8001d02:	6a23      	ldr	r3, [r4, #32]
+ 8001d04:	686a      	ldr	r2, [r5, #4]
+ 8001d06:	f423 7340 	bic.w	r3, r3, #768	@ 0x300
+ 8001d0a:	4313      	orrs	r3, r2
+ 8001d0c:	6223      	str	r3, [r4, #32]
+ 8001d0e:	b11e      	cbz	r6, 8001d18 <HAL_RCCEx_PeriphCLKConfig+0x50>
+ 8001d10:	69e3      	ldr	r3, [r4, #28]
+ 8001d12:	f023 5380 	bic.w	r3, r3, #268435456	@ 0x10000000
+ 8001d16:	61e3      	str	r3, [r4, #28]
+ 8001d18:	682a      	ldr	r2, [r5, #0]
+ 8001d1a:	0791      	lsls	r1, r2, #30
+ 8001d1c:	d506      	bpl.n	8001d2c <HAL_RCCEx_PeriphCLKConfig+0x64>
+ 8001d1e:	4924      	ldr	r1, [pc, #144]	@ (8001db0 <HAL_RCCEx_PeriphCLKConfig+0xe8>)
+ 8001d20:	68a8      	ldr	r0, [r5, #8]
+ 8001d22:	684b      	ldr	r3, [r1, #4]
+ 8001d24:	f423 4340 	bic.w	r3, r3, #49152	@ 0xc000
+ 8001d28:	4303      	orrs	r3, r0
+ 8001d2a:	604b      	str	r3, [r1, #4]
+ 8001d2c:	06d3      	lsls	r3, r2, #27
+ 8001d2e:	d436      	bmi.n	8001d9e <HAL_RCCEx_PeriphCLKConfig+0xd6>
+ 8001d30:	2000      	movs	r0, #0
+ 8001d32:	e012      	b.n	8001d5a <HAL_RCCEx_PeriphCLKConfig+0x92>
+ 8001d34:	2600      	movs	r6, #0
+ 8001d36:	e7db      	b.n	8001cf0 <HAL_RCCEx_PeriphCLKConfig+0x28>
+ 8001d38:	683b      	ldr	r3, [r7, #0]
+ 8001d3a:	f443 7380 	orr.w	r3, r3, #256	@ 0x100
+ 8001d3e:	603b      	str	r3, [r7, #0]
+ 8001d40:	f7fe ff86 	bl	8000c50 <HAL_GetTick>
+ 8001d44:	4680      	mov	r8, r0
+ 8001d46:	683b      	ldr	r3, [r7, #0]
+ 8001d48:	05db      	lsls	r3, r3, #23
+ 8001d4a:	d4d5      	bmi.n	8001cf8 <HAL_RCCEx_PeriphCLKConfig+0x30>
+ 8001d4c:	f7fe ff80 	bl	8000c50 <HAL_GetTick>
+ 8001d50:	eba0 0008 	sub.w	r0, r0, r8
+ 8001d54:	2864      	cmp	r0, #100	@ 0x64
+ 8001d56:	d9f6      	bls.n	8001d46 <HAL_RCCEx_PeriphCLKConfig+0x7e>
+ 8001d58:	2003      	movs	r0, #3
+ 8001d5a:	b002      	add	sp, #8
+ 8001d5c:	e8bd 81f0 	ldmia.w	sp!, {r4, r5, r6, r7, r8, pc}
+ 8001d60:	f402 7240 	and.w	r2, r2, #768	@ 0x300
+ 8001d64:	429a      	cmp	r2, r3
+ 8001d66:	d0cc      	beq.n	8001d02 <HAL_RCCEx_PeriphCLKConfig+0x3a>
+ 8001d68:	2001      	movs	r0, #1
+ 8001d6a:	4a13      	ldr	r2, [pc, #76]	@ (8001db8 <HAL_RCCEx_PeriphCLKConfig+0xf0>)
+ 8001d6c:	6a23      	ldr	r3, [r4, #32]
+ 8001d6e:	f8c2 0440 	str.w	r0, [r2, #1088]	@ 0x440
+ 8001d72:	2000      	movs	r0, #0
+ 8001d74:	f423 7140 	bic.w	r1, r3, #768	@ 0x300
+ 8001d78:	07df      	lsls	r7, r3, #31
+ 8001d7a:	f8c2 0440 	str.w	r0, [r2, #1088]	@ 0x440
+ 8001d7e:	6221      	str	r1, [r4, #32]
+ 8001d80:	d5bf      	bpl.n	8001d02 <HAL_RCCEx_PeriphCLKConfig+0x3a>
+ 8001d82:	f7fe ff65 	bl	8000c50 <HAL_GetTick>
+ 8001d86:	f241 3888 	movw	r8, #5000	@ 0x1388
+ 8001d8a:	4607      	mov	r7, r0
+ 8001d8c:	6a23      	ldr	r3, [r4, #32]
+ 8001d8e:	0798      	lsls	r0, r3, #30
+ 8001d90:	d4b7      	bmi.n	8001d02 <HAL_RCCEx_PeriphCLKConfig+0x3a>
+ 8001d92:	f7fe ff5d 	bl	8000c50 <HAL_GetTick>
+ 8001d96:	1bc0      	subs	r0, r0, r7
+ 8001d98:	4540      	cmp	r0, r8
+ 8001d9a:	d9f7      	bls.n	8001d8c <HAL_RCCEx_PeriphCLKConfig+0xc4>
+ 8001d9c:	e7dc      	b.n	8001d58 <HAL_RCCEx_PeriphCLKConfig+0x90>
+ 8001d9e:	4a04      	ldr	r2, [pc, #16]	@ (8001db0 <HAL_RCCEx_PeriphCLKConfig+0xe8>)
+ 8001da0:	68e9      	ldr	r1, [r5, #12]
+ 8001da2:	6853      	ldr	r3, [r2, #4]
+ 8001da4:	f423 0380 	bic.w	r3, r3, #4194304	@ 0x400000
+ 8001da8:	430b      	orrs	r3, r1
+ 8001daa:	6053      	str	r3, [r2, #4]
+ 8001dac:	e7c0      	b.n	8001d30 <HAL_RCCEx_PeriphCLKConfig+0x68>
+ 8001dae:	bf00      	nop
+ 8001db0:	40021000 	.word	0x40021000
+ 8001db4:	40007000 	.word	0x40007000
+ 8001db8:	42420000 	.word	0x42420000
+
+08001dbc <TIM_OC1_SetConfig>:
+ 8001dbc:	6a03      	ldr	r3, [r0, #32]
+ 8001dbe:	6a02      	ldr	r2, [r0, #32]
+ 8001dc0:	b570      	push	{r4, r5, r6, lr}
+ 8001dc2:	f022 0201 	bic.w	r2, r2, #1
+ 8001dc6:	6202      	str	r2, [r0, #32]
+ 8001dc8:	6844      	ldr	r4, [r0, #4]
+ 8001dca:	6982      	ldr	r2, [r0, #24]
+ 8001dcc:	680d      	ldr	r5, [r1, #0]
+ 8001dce:	f022 0273 	bic.w	r2, r2, #115	@ 0x73
+ 8001dd2:	432a      	orrs	r2, r5
+ 8001dd4:	688d      	ldr	r5, [r1, #8]
+ 8001dd6:	f023 0302 	bic.w	r3, r3, #2
+ 8001dda:	432b      	orrs	r3, r5
+ 8001ddc:	4d0a      	ldr	r5, [pc, #40]	@ (8001e08 <TIM_OC1_SetConfig+0x4c>)
+ 8001dde:	42a8      	cmp	r0, r5
+ 8001de0:	d10b      	bne.n	8001dfa <TIM_OC1_SetConfig+0x3e>
+ 8001de2:	68cd      	ldr	r5, [r1, #12]
+ 8001de4:	f023 0308 	bic.w	r3, r3, #8
+ 8001de8:	432b      	orrs	r3, r5
+ 8001dea:	f424 7440 	bic.w	r4, r4, #768	@ 0x300
+ 8001dee:	e9d1 5605 	ldrd	r5, r6, [r1, #20]
+ 8001df2:	4335      	orrs	r5, r6
+ 8001df4:	f023 0304 	bic.w	r3, r3, #4
+ 8001df8:	432c      	orrs	r4, r5
+ 8001dfa:	6044      	str	r4, [r0, #4]
+ 8001dfc:	6182      	str	r2, [r0, #24]
+ 8001dfe:	684a      	ldr	r2, [r1, #4]
+ 8001e00:	6342      	str	r2, [r0, #52]	@ 0x34
+ 8001e02:	6203      	str	r3, [r0, #32]
+ 8001e04:	bd70      	pop	{r4, r5, r6, pc}
+ 8001e06:	bf00      	nop
+ 8001e08:	40012c00 	.word	0x40012c00
+
+08001e0c <TIM_OC3_SetConfig>:
+ 8001e0c:	6a03      	ldr	r3, [r0, #32]
+ 8001e0e:	6a02      	ldr	r2, [r0, #32]
+ 8001e10:	b570      	push	{r4, r5, r6, lr}
+ 8001e12:	f422 7280 	bic.w	r2, r2, #256	@ 0x100
+ 8001e16:	6202      	str	r2, [r0, #32]
+ 8001e18:	6844      	ldr	r4, [r0, #4]
+ 8001e1a:	69c2      	ldr	r2, [r0, #28]
+ 8001e1c:	680d      	ldr	r5, [r1, #0]
+ 8001e1e:	f022 0273 	bic.w	r2, r2, #115	@ 0x73
+ 8001e22:	432a      	orrs	r2, r5
+ 8001e24:	688d      	ldr	r5, [r1, #8]
+ 8001e26:	f423 7300 	bic.w	r3, r3, #512	@ 0x200
+ 8001e2a:	ea43 2305 	orr.w	r3, r3, r5, lsl #8
+ 8001e2e:	4d0b      	ldr	r5, [pc, #44]	@ (8001e5c <TIM_OC3_SetConfig+0x50>)
+ 8001e30:	42a8      	cmp	r0, r5
+ 8001e32:	d10d      	bne.n	8001e50 <TIM_OC3_SetConfig+0x44>
+ 8001e34:	68cd      	ldr	r5, [r1, #12]
+ 8001e36:	f423 6300 	bic.w	r3, r3, #2048	@ 0x800
+ 8001e3a:	ea43 2305 	orr.w	r3, r3, r5, lsl #8
+ 8001e3e:	f424 5440 	bic.w	r4, r4, #12288	@ 0x3000
+ 8001e42:	e9d1 5605 	ldrd	r5, r6, [r1, #20]
+ 8001e46:	4335      	orrs	r5, r6
+ 8001e48:	f423 6380 	bic.w	r3, r3, #1024	@ 0x400
+ 8001e4c:	ea44 1405 	orr.w	r4, r4, r5, lsl #4
+ 8001e50:	6044      	str	r4, [r0, #4]
+ 8001e52:	61c2      	str	r2, [r0, #28]
+ 8001e54:	684a      	ldr	r2, [r1, #4]
+ 8001e56:	63c2      	str	r2, [r0, #60]	@ 0x3c
+ 8001e58:	6203      	str	r3, [r0, #32]
+ 8001e5a:	bd70      	pop	{r4, r5, r6, pc}
+ 8001e5c:	40012c00 	.word	0x40012c00
+
+08001e60 <TIM_OC4_SetConfig>:
+ 8001e60:	6a03      	ldr	r3, [r0, #32]
+ 8001e62:	6a02      	ldr	r2, [r0, #32]
+ 8001e64:	b530      	push	{r4, r5, lr}
+ 8001e66:	f422 5280 	bic.w	r2, r2, #4096	@ 0x1000
+ 8001e6a:	6202      	str	r2, [r0, #32]
+ 8001e6c:	6844      	ldr	r4, [r0, #4]
+ 8001e6e:	69c2      	ldr	r2, [r0, #28]
+ 8001e70:	680d      	ldr	r5, [r1, #0]
+ 8001e72:	f422 42e6 	bic.w	r2, r2, #29440	@ 0x7300
+ 8001e76:	ea42 2205 	orr.w	r2, r2, r5, lsl #8
+ 8001e7a:	688d      	ldr	r5, [r1, #8]
+ 8001e7c:	f423 5300 	bic.w	r3, r3, #8192	@ 0x2000
+ 8001e80:	ea43 3305 	orr.w	r3, r3, r5, lsl #12
+ 8001e84:	4d06      	ldr	r5, [pc, #24]	@ (8001ea0 <TIM_OC4_SetConfig+0x40>)
+ 8001e86:	42a8      	cmp	r0, r5
+ 8001e88:	bf02      	ittt	eq
+ 8001e8a:	694d      	ldreq	r5, [r1, #20]
+ 8001e8c:	f424 4480 	biceq.w	r4, r4, #16384	@ 0x4000
+ 8001e90:	ea44 1485 	orreq.w	r4, r4, r5, lsl #6
+ 8001e94:	6044      	str	r4, [r0, #4]
+ 8001e96:	61c2      	str	r2, [r0, #28]
+ 8001e98:	684a      	ldr	r2, [r1, #4]
+ 8001e9a:	6402      	str	r2, [r0, #64]	@ 0x40
+ 8001e9c:	6203      	str	r3, [r0, #32]
+ 8001e9e:	bd30      	pop	{r4, r5, pc}
+ 8001ea0:	40012c00 	.word	0x40012c00
+
+08001ea4 <HAL_TIM_IC_MspInit>:
+ 8001ea4:	4770      	bx	lr
+	...
+
+08001ea8 <TIM_Base_SetConfig>:
+ 8001ea8:	4a1a      	ldr	r2, [pc, #104]	@ (8001f14 <TIM_Base_SetConfig+0x6c>)
+ 8001eaa:	6803      	ldr	r3, [r0, #0]
+ 8001eac:	4290      	cmp	r0, r2
+ 8001eae:	d00a      	beq.n	8001ec6 <TIM_Base_SetConfig+0x1e>
+ 8001eb0:	f1b0 4f80 	cmp.w	r0, #1073741824	@ 0x40000000
+ 8001eb4:	d007      	beq.n	8001ec6 <TIM_Base_SetConfig+0x1e>
+ 8001eb6:	f5a2 3294 	sub.w	r2, r2, #75776	@ 0x12800
+ 8001eba:	4290      	cmp	r0, r2
+ 8001ebc:	d003      	beq.n	8001ec6 <TIM_Base_SetConfig+0x1e>
+ 8001ebe:	f502 6280 	add.w	r2, r2, #1024	@ 0x400
+ 8001ec2:	4290      	cmp	r0, r2
+ 8001ec4:	d115      	bne.n	8001ef2 <TIM_Base_SetConfig+0x4a>
+ 8001ec6:	684a      	ldr	r2, [r1, #4]
+ 8001ec8:	f023 0370 	bic.w	r3, r3, #112	@ 0x70
+ 8001ecc:	4313      	orrs	r3, r2
+ 8001ece:	4a11      	ldr	r2, [pc, #68]	@ (8001f14 <TIM_Base_SetConfig+0x6c>)
+ 8001ed0:	4290      	cmp	r0, r2
+ 8001ed2:	d00a      	beq.n	8001eea <TIM_Base_SetConfig+0x42>
+ 8001ed4:	f1b0 4f80 	cmp.w	r0, #1073741824	@ 0x40000000
+ 8001ed8:	d007      	beq.n	8001eea <TIM_Base_SetConfig+0x42>
+ 8001eda:	f5a2 3294 	sub.w	r2, r2, #75776	@ 0x12800
+ 8001ede:	4290      	cmp	r0, r2
+ 8001ee0:	d003      	beq.n	8001eea <TIM_Base_SetConfig+0x42>
+ 8001ee2:	f502 6280 	add.w	r2, r2, #1024	@ 0x400
+ 8001ee6:	4290      	cmp	r0, r2
+ 8001ee8:	d103      	bne.n	8001ef2 <TIM_Base_SetConfig+0x4a>
+ 8001eea:	68ca      	ldr	r2, [r1, #12]
+ 8001eec:	f423 7340 	bic.w	r3, r3, #768	@ 0x300
+ 8001ef0:	4313      	orrs	r3, r2
+ 8001ef2:	694a      	ldr	r2, [r1, #20]
+ 8001ef4:	f023 0380 	bic.w	r3, r3, #128	@ 0x80
+ 8001ef8:	4313      	orrs	r3, r2
+ 8001efa:	6003      	str	r3, [r0, #0]
+ 8001efc:	688b      	ldr	r3, [r1, #8]
+ 8001efe:	62c3      	str	r3, [r0, #44]	@ 0x2c
+ 8001f00:	680b      	ldr	r3, [r1, #0]
+ 8001f02:	6283      	str	r3, [r0, #40]	@ 0x28
+ 8001f04:	4b03      	ldr	r3, [pc, #12]	@ (8001f14 <TIM_Base_SetConfig+0x6c>)
+ 8001f06:	4298      	cmp	r0, r3
+ 8001f08:	bf04      	itt	eq
+ 8001f0a:	690b      	ldreq	r3, [r1, #16]
+ 8001f0c:	6303      	streq	r3, [r0, #48]	@ 0x30
+ 8001f0e:	2301      	movs	r3, #1
+ 8001f10:	6143      	str	r3, [r0, #20]
+ 8001f12:	4770      	bx	lr
+ 8001f14:	40012c00 	.word	0x40012c00
+
+08001f18 <HAL_TIM_Base_Init>:
+ 8001f18:	b510      	push	{r4, lr}
+ 8001f1a:	4604      	mov	r4, r0
+ 8001f1c:	b330      	cbz	r0, 8001f6c <HAL_TIM_Base_Init+0x54>
+ 8001f1e:	f890 303d 	ldrb.w	r3, [r0, #61]	@ 0x3d
+ 8001f22:	f003 02ff 	and.w	r2, r3, #255	@ 0xff
+ 8001f26:	b91b      	cbnz	r3, 8001f30 <HAL_TIM_Base_Init+0x18>
+ 8001f28:	f880 203c 	strb.w	r2, [r0, #60]	@ 0x3c
+ 8001f2c:	f7fe fce2 	bl	80008f4 <HAL_TIM_Base_MspInit>
+ 8001f30:	2302      	movs	r3, #2
+ 8001f32:	6820      	ldr	r0, [r4, #0]
+ 8001f34:	f884 303d 	strb.w	r3, [r4, #61]	@ 0x3d
+ 8001f38:	1d21      	adds	r1, r4, #4
+ 8001f3a:	f7ff ffb5 	bl	8001ea8 <TIM_Base_SetConfig>
+ 8001f3e:	2301      	movs	r3, #1
+ 8001f40:	2000      	movs	r0, #0
+ 8001f42:	f884 3046 	strb.w	r3, [r4, #70]	@ 0x46
+ 8001f46:	f884 303e 	strb.w	r3, [r4, #62]	@ 0x3e
+ 8001f4a:	f884 303f 	strb.w	r3, [r4, #63]	@ 0x3f
+ 8001f4e:	f884 3040 	strb.w	r3, [r4, #64]	@ 0x40
+ 8001f52:	f884 3041 	strb.w	r3, [r4, #65]	@ 0x41
+ 8001f56:	f884 3042 	strb.w	r3, [r4, #66]	@ 0x42
+ 8001f5a:	f884 3043 	strb.w	r3, [r4, #67]	@ 0x43
+ 8001f5e:	f884 3044 	strb.w	r3, [r4, #68]	@ 0x44
+ 8001f62:	f884 3045 	strb.w	r3, [r4, #69]	@ 0x45
+ 8001f66:	f884 303d 	strb.w	r3, [r4, #61]	@ 0x3d
+ 8001f6a:	bd10      	pop	{r4, pc}
+ 8001f6c:	2001      	movs	r0, #1
+ 8001f6e:	e7fc      	b.n	8001f6a <HAL_TIM_Base_Init+0x52>
+
+08001f70 <HAL_TIM_PWM_Init>:
+ 8001f70:	b510      	push	{r4, lr}
+ 8001f72:	4604      	mov	r4, r0
+ 8001f74:	b330      	cbz	r0, 8001fc4 <HAL_TIM_PWM_Init+0x54>
+ 8001f76:	f890 303d 	ldrb.w	r3, [r0, #61]	@ 0x3d
+ 8001f7a:	f003 02ff 	and.w	r2, r3, #255	@ 0xff
+ 8001f7e:	b91b      	cbnz	r3, 8001f88 <HAL_TIM_PWM_Init+0x18>
+ 8001f80:	f880 203c 	strb.w	r2, [r0, #60]	@ 0x3c
+ 8001f84:	f7fe fcf4 	bl	8000970 <HAL_TIM_PWM_MspInit>
+ 8001f88:	2302      	movs	r3, #2
+ 8001f8a:	6820      	ldr	r0, [r4, #0]
+ 8001f8c:	f884 303d 	strb.w	r3, [r4, #61]	@ 0x3d
+ 8001f90:	1d21      	adds	r1, r4, #4
+ 8001f92:	f7ff ff89 	bl	8001ea8 <TIM_Base_SetConfig>
+ 8001f96:	2301      	movs	r3, #1
+ 8001f98:	2000      	movs	r0, #0
+ 8001f9a:	f884 3046 	strb.w	r3, [r4, #70]	@ 0x46
+ 8001f9e:	f884 303e 	strb.w	r3, [r4, #62]	@ 0x3e
+ 8001fa2:	f884 303f 	strb.w	r3, [r4, #63]	@ 0x3f
+ 8001fa6:	f884 3040 	strb.w	r3, [r4, #64]	@ 0x40
+ 8001faa:	f884 3041 	strb.w	r3, [r4, #65]	@ 0x41
+ 8001fae:	f884 3042 	strb.w	r3, [r4, #66]	@ 0x42
+ 8001fb2:	f884 3043 	strb.w	r3, [r4, #67]	@ 0x43
+ 8001fb6:	f884 3044 	strb.w	r3, [r4, #68]	@ 0x44
+ 8001fba:	f884 3045 	strb.w	r3, [r4, #69]	@ 0x45
+ 8001fbe:	f884 303d 	strb.w	r3, [r4, #61]	@ 0x3d
+ 8001fc2:	bd10      	pop	{r4, pc}
+ 8001fc4:	2001      	movs	r0, #1
+ 8001fc6:	e7fc      	b.n	8001fc2 <HAL_TIM_PWM_Init+0x52>
+
+08001fc8 <HAL_TIM_IC_Init>:
+ 8001fc8:	b510      	push	{r4, lr}
+ 8001fca:	4604      	mov	r4, r0
+ 8001fcc:	b330      	cbz	r0, 800201c <HAL_TIM_IC_Init+0x54>
+ 8001fce:	f890 303d 	ldrb.w	r3, [r0, #61]	@ 0x3d
+ 8001fd2:	f003 02ff 	and.w	r2, r3, #255	@ 0xff
+ 8001fd6:	b91b      	cbnz	r3, 8001fe0 <HAL_TIM_IC_Init+0x18>
+ 8001fd8:	f880 203c 	strb.w	r2, [r0, #60]	@ 0x3c
+ 8001fdc:	f7ff ff62 	bl	8001ea4 <HAL_TIM_IC_MspInit>
+ 8001fe0:	2302      	movs	r3, #2
+ 8001fe2:	6820      	ldr	r0, [r4, #0]
+ 8001fe4:	f884 303d 	strb.w	r3, [r4, #61]	@ 0x3d
+ 8001fe8:	1d21      	adds	r1, r4, #4
+ 8001fea:	f7ff ff5d 	bl	8001ea8 <TIM_Base_SetConfig>
+ 8001fee:	2301      	movs	r3, #1
+ 8001ff0:	2000      	movs	r0, #0
+ 8001ff2:	f884 3046 	strb.w	r3, [r4, #70]	@ 0x46
+ 8001ff6:	f884 303e 	strb.w	r3, [r4, #62]	@ 0x3e
+ 8001ffa:	f884 303f 	strb.w	r3, [r4, #63]	@ 0x3f
+ 8001ffe:	f884 3040 	strb.w	r3, [r4, #64]	@ 0x40
+ 8002002:	f884 3041 	strb.w	r3, [r4, #65]	@ 0x41
+ 8002006:	f884 3042 	strb.w	r3, [r4, #66]	@ 0x42
+ 800200a:	f884 3043 	strb.w	r3, [r4, #67]	@ 0x43
+ 800200e:	f884 3044 	strb.w	r3, [r4, #68]	@ 0x44
+ 8002012:	f884 3045 	strb.w	r3, [r4, #69]	@ 0x45
+ 8002016:	f884 303d 	strb.w	r3, [r4, #61]	@ 0x3d
+ 800201a:	bd10      	pop	{r4, pc}
+ 800201c:	2001      	movs	r0, #1
+ 800201e:	e7fc      	b.n	800201a <HAL_TIM_IC_Init+0x52>
+
+08002020 <TIM_OC2_SetConfig>:
+ 8002020:	6a03      	ldr	r3, [r0, #32]
+ 8002022:	6a02      	ldr	r2, [r0, #32]
+ 8002024:	b570      	push	{r4, r5, r6, lr}
+ 8002026:	f022 0210 	bic.w	r2, r2, #16
+ 800202a:	6202      	str	r2, [r0, #32]
+ 800202c:	6844      	ldr	r4, [r0, #4]
+ 800202e:	6982      	ldr	r2, [r0, #24]
+ 8002030:	680d      	ldr	r5, [r1, #0]
+ 8002032:	f422 42e6 	bic.w	r2, r2, #29440	@ 0x7300
+ 8002036:	ea42 2205 	orr.w	r2, r2, r5, lsl #8
+ 800203a:	688d      	ldr	r5, [r1, #8]
+ 800203c:	f023 0320 	bic.w	r3, r3, #32
+ 8002040:	ea43 1305 	orr.w	r3, r3, r5, lsl #4
+ 8002044:	4d0b      	ldr	r5, [pc, #44]	@ (8002074 <TIM_OC2_SetConfig+0x54>)
+ 8002046:	42a8      	cmp	r0, r5
+ 8002048:	d10d      	bne.n	8002066 <TIM_OC2_SetConfig+0x46>
+ 800204a:	68cd      	ldr	r5, [r1, #12]
+ 800204c:	f023 0380 	bic.w	r3, r3, #128	@ 0x80
+ 8002050:	ea43 1305 	orr.w	r3, r3, r5, lsl #4
+ 8002054:	f424 6440 	bic.w	r4, r4, #3072	@ 0xc00
+ 8002058:	e9d1 5605 	ldrd	r5, r6, [r1, #20]
+ 800205c:	4335      	orrs	r5, r6
+ 800205e:	f023 0340 	bic.w	r3, r3, #64	@ 0x40
+ 8002062:	ea44 0485 	orr.w	r4, r4, r5, lsl #2
+ 8002066:	6044      	str	r4, [r0, #4]
+ 8002068:	6182      	str	r2, [r0, #24]
+ 800206a:	684a      	ldr	r2, [r1, #4]
+ 800206c:	6382      	str	r2, [r0, #56]	@ 0x38
+ 800206e:	6203      	str	r3, [r0, #32]
+ 8002070:	bd70      	pop	{r4, r5, r6, pc}
+ 8002072:	bf00      	nop
+ 8002074:	40012c00 	.word	0x40012c00
+
+08002078 <HAL_TIM_PWM_ConfigChannel>:
+ 8002078:	b538      	push	{r3, r4, r5, lr}
+ 800207a:	f890 303c 	ldrb.w	r3, [r0, #60]	@ 0x3c
+ 800207e:	4604      	mov	r4, r0
+ 8002080:	2b01      	cmp	r3, #1
+ 8002082:	d04f      	beq.n	8002124 <HAL_TIM_PWM_ConfigChannel+0xac>
+ 8002084:	2001      	movs	r0, #1
+ 8002086:	2a08      	cmp	r2, #8
+ 8002088:	f884 003c 	strb.w	r0, [r4, #60]	@ 0x3c
+ 800208c:	d03a      	beq.n	8002104 <HAL_TIM_PWM_ConfigChannel+0x8c>
+ 800208e:	d806      	bhi.n	800209e <HAL_TIM_PWM_ConfigChannel+0x26>
+ 8002090:	b1ba      	cbz	r2, 80020c2 <HAL_TIM_PWM_ConfigChannel+0x4a>
+ 8002092:	2a04      	cmp	r2, #4
+ 8002094:	d026      	beq.n	80020e4 <HAL_TIM_PWM_ConfigChannel+0x6c>
+ 8002096:	2300      	movs	r3, #0
+ 8002098:	f884 303c 	strb.w	r3, [r4, #60]	@ 0x3c
+ 800209c:	bd38      	pop	{r3, r4, r5, pc}
+ 800209e:	2a0c      	cmp	r2, #12
+ 80020a0:	d1f9      	bne.n	8002096 <HAL_TIM_PWM_ConfigChannel+0x1e>
+ 80020a2:	6820      	ldr	r0, [r4, #0]
+ 80020a4:	f7ff fedc 	bl	8001e60 <TIM_OC4_SetConfig>
+ 80020a8:	69c3      	ldr	r3, [r0, #28]
+ 80020aa:	690a      	ldr	r2, [r1, #16]
+ 80020ac:	f443 6300 	orr.w	r3, r3, #2048	@ 0x800
+ 80020b0:	61c3      	str	r3, [r0, #28]
+ 80020b2:	69c3      	ldr	r3, [r0, #28]
+ 80020b4:	f423 6380 	bic.w	r3, r3, #1024	@ 0x400
+ 80020b8:	61c3      	str	r3, [r0, #28]
+ 80020ba:	69c3      	ldr	r3, [r0, #28]
+ 80020bc:	ea43 2302 	orr.w	r3, r3, r2, lsl #8
+ 80020c0:	e02e      	b.n	8002120 <HAL_TIM_PWM_ConfigChannel+0xa8>
+ 80020c2:	6820      	ldr	r0, [r4, #0]
+ 80020c4:	f7ff fe7a 	bl	8001dbc <TIM_OC1_SetConfig>
+ 80020c8:	6983      	ldr	r3, [r0, #24]
+ 80020ca:	690a      	ldr	r2, [r1, #16]
+ 80020cc:	f043 0308 	orr.w	r3, r3, #8
+ 80020d0:	6183      	str	r3, [r0, #24]
+ 80020d2:	6983      	ldr	r3, [r0, #24]
+ 80020d4:	f023 0304 	bic.w	r3, r3, #4
+ 80020d8:	6183      	str	r3, [r0, #24]
+ 80020da:	6983      	ldr	r3, [r0, #24]
+ 80020dc:	4313      	orrs	r3, r2
+ 80020de:	6183      	str	r3, [r0, #24]
+ 80020e0:	2000      	movs	r0, #0
+ 80020e2:	e7d8      	b.n	8002096 <HAL_TIM_PWM_ConfigChannel+0x1e>
+ 80020e4:	6820      	ldr	r0, [r4, #0]
+ 80020e6:	f7ff ff9b 	bl	8002020 <TIM_OC2_SetConfig>
+ 80020ea:	6983      	ldr	r3, [r0, #24]
+ 80020ec:	690a      	ldr	r2, [r1, #16]
+ 80020ee:	f443 6300 	orr.w	r3, r3, #2048	@ 0x800
+ 80020f2:	6183      	str	r3, [r0, #24]
+ 80020f4:	6983      	ldr	r3, [r0, #24]
+ 80020f6:	f423 6380 	bic.w	r3, r3, #1024	@ 0x400
+ 80020fa:	6183      	str	r3, [r0, #24]
+ 80020fc:	6983      	ldr	r3, [r0, #24]
+ 80020fe:	ea43 2302 	orr.w	r3, r3, r2, lsl #8
+ 8002102:	e7ec      	b.n	80020de <HAL_TIM_PWM_ConfigChannel+0x66>
+ 8002104:	6820      	ldr	r0, [r4, #0]
+ 8002106:	f7ff fe81 	bl	8001e0c <TIM_OC3_SetConfig>
+ 800210a:	69c3      	ldr	r3, [r0, #28]
+ 800210c:	690a      	ldr	r2, [r1, #16]
+ 800210e:	f043 0308 	orr.w	r3, r3, #8
+ 8002112:	61c3      	str	r3, [r0, #28]
+ 8002114:	69c3      	ldr	r3, [r0, #28]
+ 8002116:	f023 0304 	bic.w	r3, r3, #4
+ 800211a:	61c3      	str	r3, [r0, #28]
+ 800211c:	69c3      	ldr	r3, [r0, #28]
+ 800211e:	4313      	orrs	r3, r2
+ 8002120:	61c3      	str	r3, [r0, #28]
+ 8002122:	e7dd      	b.n	80020e0 <HAL_TIM_PWM_ConfigChannel+0x68>
+ 8002124:	2002      	movs	r0, #2
+ 8002126:	e7b9      	b.n	800209c <HAL_TIM_PWM_ConfigChannel+0x24>
+
+08002128 <TIM_TI1_SetConfig>:
+ 8002128:	b570      	push	{r4, r5, r6, lr}
+ 800212a:	6a05      	ldr	r5, [r0, #32]
+ 800212c:	6a04      	ldr	r4, [r0, #32]
+ 800212e:	4e12      	ldr	r6, [pc, #72]	@ (8002178 <TIM_TI1_SetConfig+0x50>)
+ 8002130:	f024 0401 	bic.w	r4, r4, #1
+ 8002134:	6204      	str	r4, [r0, #32]
+ 8002136:	42b0      	cmp	r0, r6
+ 8002138:	6984      	ldr	r4, [r0, #24]
+ 800213a:	d019      	beq.n	8002170 <TIM_TI1_SetConfig+0x48>
+ 800213c:	f1b0 4f80 	cmp.w	r0, #1073741824	@ 0x40000000
+ 8002140:	d016      	beq.n	8002170 <TIM_TI1_SetConfig+0x48>
+ 8002142:	f5a6 3694 	sub.w	r6, r6, #75776	@ 0x12800
+ 8002146:	42b0      	cmp	r0, r6
+ 8002148:	d012      	beq.n	8002170 <TIM_TI1_SetConfig+0x48>
+ 800214a:	f506 6680 	add.w	r6, r6, #1024	@ 0x400
+ 800214e:	42b0      	cmp	r0, r6
+ 8002150:	d00e      	beq.n	8002170 <TIM_TI1_SetConfig+0x48>
+ 8002152:	f044 0201 	orr.w	r2, r4, #1
+ 8002156:	011b      	lsls	r3, r3, #4
+ 8002158:	f022 02f0 	bic.w	r2, r2, #240	@ 0xf0
+ 800215c:	b2db      	uxtb	r3, r3
+ 800215e:	4313      	orrs	r3, r2
+ 8002160:	f001 010a 	and.w	r1, r1, #10
+ 8002164:	f025 020a 	bic.w	r2, r5, #10
+ 8002168:	4311      	orrs	r1, r2
+ 800216a:	6183      	str	r3, [r0, #24]
+ 800216c:	6201      	str	r1, [r0, #32]
+ 800216e:	bd70      	pop	{r4, r5, r6, pc}
+ 8002170:	f024 0403 	bic.w	r4, r4, #3
+ 8002174:	4322      	orrs	r2, r4
+ 8002176:	e7ee      	b.n	8002156 <TIM_TI1_SetConfig+0x2e>
+ 8002178:	40012c00 	.word	0x40012c00
+
+0800217c <HAL_TIM_IC_ConfigChannel>:
+ 800217c:	b5f8      	push	{r3, r4, r5, r6, r7, lr}
+ 800217e:	f890 303c 	ldrb.w	r3, [r0, #60]	@ 0x3c
+ 8002182:	4605      	mov	r5, r0
+ 8002184:	2b01      	cmp	r3, #1
+ 8002186:	460c      	mov	r4, r1
+ 8002188:	f000 8088 	beq.w	800229c <HAL_TIM_IC_ConfigChannel+0x120>
+ 800218c:	2001      	movs	r0, #1
+ 800218e:	f885 003c 	strb.w	r0, [r5, #60]	@ 0x3c
+ 8002192:	b98a      	cbnz	r2, 80021b8 <HAL_TIM_IC_ConfigChannel+0x3c>
+ 8002194:	6828      	ldr	r0, [r5, #0]
+ 8002196:	68cb      	ldr	r3, [r1, #12]
+ 8002198:	c906      	ldmia	r1, {r1, r2}
+ 800219a:	f7ff ffc5 	bl	8002128 <TIM_TI1_SetConfig>
+ 800219e:	6983      	ldr	r3, [r0, #24]
+ 80021a0:	68a2      	ldr	r2, [r4, #8]
+ 80021a2:	f023 030c 	bic.w	r3, r3, #12
+ 80021a6:	6183      	str	r3, [r0, #24]
+ 80021a8:	6983      	ldr	r3, [r0, #24]
+ 80021aa:	4313      	orrs	r3, r2
+ 80021ac:	6183      	str	r3, [r0, #24]
+ 80021ae:	2000      	movs	r0, #0
+ 80021b0:	2300      	movs	r3, #0
+ 80021b2:	f885 303c 	strb.w	r3, [r5, #60]	@ 0x3c
+ 80021b6:	bdf8      	pop	{r3, r4, r5, r6, r7, pc}
+ 80021b8:	2a04      	cmp	r2, #4
+ 80021ba:	d124      	bne.n	8002206 <HAL_TIM_IC_ConfigChannel+0x8a>
+ 80021bc:	e9d1 2700 	ldrd	r2, r7, [r1]
+ 80021c0:	682b      	ldr	r3, [r5, #0]
+ 80021c2:	68c9      	ldr	r1, [r1, #12]
+ 80021c4:	6a1e      	ldr	r6, [r3, #32]
+ 80021c6:	6a18      	ldr	r0, [r3, #32]
+ 80021c8:	0309      	lsls	r1, r1, #12
+ 80021ca:	f020 0010 	bic.w	r0, r0, #16
+ 80021ce:	6218      	str	r0, [r3, #32]
+ 80021d0:	6998      	ldr	r0, [r3, #24]
+ 80021d2:	b289      	uxth	r1, r1
+ 80021d4:	f420 7040 	bic.w	r0, r0, #768	@ 0x300
+ 80021d8:	ea40 2007 	orr.w	r0, r0, r7, lsl #8
+ 80021dc:	f420 4070 	bic.w	r0, r0, #61440	@ 0xf000
+ 80021e0:	0112      	lsls	r2, r2, #4
+ 80021e2:	4301      	orrs	r1, r0
+ 80021e4:	f002 02a0 	and.w	r2, r2, #160	@ 0xa0
+ 80021e8:	f026 00a0 	bic.w	r0, r6, #160	@ 0xa0
+ 80021ec:	4302      	orrs	r2, r0
+ 80021ee:	6199      	str	r1, [r3, #24]
+ 80021f0:	621a      	str	r2, [r3, #32]
+ 80021f2:	699a      	ldr	r2, [r3, #24]
+ 80021f4:	68a1      	ldr	r1, [r4, #8]
+ 80021f6:	f422 6240 	bic.w	r2, r2, #3072	@ 0xc00
+ 80021fa:	619a      	str	r2, [r3, #24]
+ 80021fc:	699a      	ldr	r2, [r3, #24]
+ 80021fe:	ea42 2201 	orr.w	r2, r2, r1, lsl #8
+ 8002202:	619a      	str	r2, [r3, #24]
+ 8002204:	e7d3      	b.n	80021ae <HAL_TIM_IC_ConfigChannel+0x32>
+ 8002206:	2a08      	cmp	r2, #8
+ 8002208:	d122      	bne.n	8002250 <HAL_TIM_IC_ConfigChannel+0xd4>
+ 800220a:	e9d1 2000 	ldrd	r2, r0, [r1]
+ 800220e:	682b      	ldr	r3, [r5, #0]
+ 8002210:	68c9      	ldr	r1, [r1, #12]
+ 8002212:	6a1e      	ldr	r6, [r3, #32]
+ 8002214:	6a1f      	ldr	r7, [r3, #32]
+ 8002216:	0109      	lsls	r1, r1, #4
+ 8002218:	f427 7780 	bic.w	r7, r7, #256	@ 0x100
+ 800221c:	621f      	str	r7, [r3, #32]
+ 800221e:	69df      	ldr	r7, [r3, #28]
+ 8002220:	b2c9      	uxtb	r1, r1
+ 8002222:	f027 0703 	bic.w	r7, r7, #3
+ 8002226:	4338      	orrs	r0, r7
+ 8002228:	f020 00f0 	bic.w	r0, r0, #240	@ 0xf0
+ 800222c:	0212      	lsls	r2, r2, #8
+ 800222e:	4301      	orrs	r1, r0
+ 8002230:	f402 7200 	and.w	r2, r2, #512	@ 0x200
+ 8002234:	f426 7000 	bic.w	r0, r6, #512	@ 0x200
+ 8002238:	4302      	orrs	r2, r0
+ 800223a:	61d9      	str	r1, [r3, #28]
+ 800223c:	621a      	str	r2, [r3, #32]
+ 800223e:	69da      	ldr	r2, [r3, #28]
+ 8002240:	68a1      	ldr	r1, [r4, #8]
+ 8002242:	f022 020c 	bic.w	r2, r2, #12
+ 8002246:	61da      	str	r2, [r3, #28]
+ 8002248:	69da      	ldr	r2, [r3, #28]
+ 800224a:	430a      	orrs	r2, r1
+ 800224c:	61da      	str	r2, [r3, #28]
+ 800224e:	e7ae      	b.n	80021ae <HAL_TIM_IC_ConfigChannel+0x32>
+ 8002250:	2a0c      	cmp	r2, #12
+ 8002252:	d1ad      	bne.n	80021b0 <HAL_TIM_IC_ConfigChannel+0x34>
+ 8002254:	e9d1 2700 	ldrd	r2, r7, [r1]
+ 8002258:	682b      	ldr	r3, [r5, #0]
+ 800225a:	68c9      	ldr	r1, [r1, #12]
+ 800225c:	6a1e      	ldr	r6, [r3, #32]
+ 800225e:	6a18      	ldr	r0, [r3, #32]
+ 8002260:	0309      	lsls	r1, r1, #12
+ 8002262:	f420 5080 	bic.w	r0, r0, #4096	@ 0x1000
+ 8002266:	6218      	str	r0, [r3, #32]
+ 8002268:	69d8      	ldr	r0, [r3, #28]
+ 800226a:	b289      	uxth	r1, r1
+ 800226c:	f420 7040 	bic.w	r0, r0, #768	@ 0x300
+ 8002270:	ea40 2007 	orr.w	r0, r0, r7, lsl #8
+ 8002274:	f420 4070 	bic.w	r0, r0, #61440	@ 0xf000
+ 8002278:	0312      	lsls	r2, r2, #12
+ 800227a:	4301      	orrs	r1, r0
+ 800227c:	f402 5200 	and.w	r2, r2, #8192	@ 0x2000
+ 8002280:	f426 5000 	bic.w	r0, r6, #8192	@ 0x2000
+ 8002284:	4302      	orrs	r2, r0
+ 8002286:	61d9      	str	r1, [r3, #28]
+ 8002288:	621a      	str	r2, [r3, #32]
+ 800228a:	69da      	ldr	r2, [r3, #28]
+ 800228c:	68a1      	ldr	r1, [r4, #8]
+ 800228e:	f422 6240 	bic.w	r2, r2, #3072	@ 0xc00
+ 8002292:	61da      	str	r2, [r3, #28]
+ 8002294:	69da      	ldr	r2, [r3, #28]
+ 8002296:	ea42 2201 	orr.w	r2, r2, r1, lsl #8
+ 800229a:	e7d7      	b.n	800224c <HAL_TIM_IC_ConfigChannel+0xd0>
+ 800229c:	2002      	movs	r0, #2
+ 800229e:	e78a      	b.n	80021b6 <HAL_TIM_IC_ConfigChannel+0x3a>
+
+080022a0 <TIM_ETR_SetConfig>:
+ 80022a0:	b510      	push	{r4, lr}
+ 80022a2:	6884      	ldr	r4, [r0, #8]
+ 80022a4:	430a      	orrs	r2, r1
+ 80022a6:	f424 447f 	bic.w	r4, r4, #65280	@ 0xff00
+ 80022aa:	ea42 2203 	orr.w	r2, r2, r3, lsl #8
+ 80022ae:	4322      	orrs	r2, r4
+ 80022b0:	6082      	str	r2, [r0, #8]
+ 80022b2:	bd10      	pop	{r4, pc}
+
+080022b4 <HAL_TIM_ConfigClockSource>:
+ 80022b4:	b538      	push	{r3, r4, r5, lr}
+ 80022b6:	f890 303c 	ldrb.w	r3, [r0, #60]	@ 0x3c
+ 80022ba:	4604      	mov	r4, r0
+ 80022bc:	2b01      	cmp	r3, #1
+ 80022be:	f04f 0002 	mov.w	r0, #2
+ 80022c2:	f000 808e 	beq.w	80023e2 <HAL_TIM_ConfigClockSource+0x12e>
+ 80022c6:	2201      	movs	r2, #1
+ 80022c8:	f884 003d 	strb.w	r0, [r4, #61]	@ 0x3d
+ 80022cc:	6820      	ldr	r0, [r4, #0]
+ 80022ce:	f884 203c 	strb.w	r2, [r4, #60]	@ 0x3c
+ 80022d2:	6883      	ldr	r3, [r0, #8]
+ 80022d4:	f423 437f 	bic.w	r3, r3, #65280	@ 0xff00
+ 80022d8:	f023 0377 	bic.w	r3, r3, #119	@ 0x77
+ 80022dc:	6083      	str	r3, [r0, #8]
+ 80022de:	680b      	ldr	r3, [r1, #0]
+ 80022e0:	2b60      	cmp	r3, #96	@ 0x60
+ 80022e2:	d04f      	beq.n	8002384 <HAL_TIM_ConfigClockSource+0xd0>
+ 80022e4:	d832      	bhi.n	800234c <HAL_TIM_ConfigClockSource+0x98>
+ 80022e6:	2b40      	cmp	r3, #64	@ 0x40
+ 80022e8:	d064      	beq.n	80023b4 <HAL_TIM_ConfigClockSource+0x100>
+ 80022ea:	d816      	bhi.n	800231a <HAL_TIM_ConfigClockSource+0x66>
+ 80022ec:	2b20      	cmp	r3, #32
+ 80022ee:	d00d      	beq.n	800230c <HAL_TIM_ConfigClockSource+0x58>
+ 80022f0:	d80a      	bhi.n	8002308 <HAL_TIM_ConfigClockSource+0x54>
+ 80022f2:	f033 0110 	bics.w	r1, r3, #16
+ 80022f6:	d009      	beq.n	800230c <HAL_TIM_ConfigClockSource+0x58>
+ 80022f8:	2301      	movs	r3, #1
+ 80022fa:	f884 303d 	strb.w	r3, [r4, #61]	@ 0x3d
+ 80022fe:	2300      	movs	r3, #0
+ 8002300:	f884 303c 	strb.w	r3, [r4, #60]	@ 0x3c
+ 8002304:	4610      	mov	r0, r2
+ 8002306:	bd38      	pop	{r3, r4, r5, pc}
+ 8002308:	2b30      	cmp	r3, #48	@ 0x30
+ 800230a:	d1f5      	bne.n	80022f8 <HAL_TIM_ConfigClockSource+0x44>
+ 800230c:	6882      	ldr	r2, [r0, #8]
+ 800230e:	f022 0270 	bic.w	r2, r2, #112	@ 0x70
+ 8002312:	4313      	orrs	r3, r2
+ 8002314:	f043 0307 	orr.w	r3, r3, #7
+ 8002318:	e028      	b.n	800236c <HAL_TIM_ConfigClockSource+0xb8>
+ 800231a:	2b50      	cmp	r3, #80	@ 0x50
+ 800231c:	d1ec      	bne.n	80022f8 <HAL_TIM_ConfigClockSource+0x44>
+ 800231e:	684a      	ldr	r2, [r1, #4]
+ 8002320:	68cd      	ldr	r5, [r1, #12]
+ 8002322:	6a01      	ldr	r1, [r0, #32]
+ 8002324:	6a03      	ldr	r3, [r0, #32]
+ 8002326:	f021 010a 	bic.w	r1, r1, #10
+ 800232a:	f023 0301 	bic.w	r3, r3, #1
+ 800232e:	6203      	str	r3, [r0, #32]
+ 8002330:	6983      	ldr	r3, [r0, #24]
+ 8002332:	430a      	orrs	r2, r1
+ 8002334:	f023 03f0 	bic.w	r3, r3, #240	@ 0xf0
+ 8002338:	ea43 1305 	orr.w	r3, r3, r5, lsl #4
+ 800233c:	6183      	str	r3, [r0, #24]
+ 800233e:	6202      	str	r2, [r0, #32]
+ 8002340:	6883      	ldr	r3, [r0, #8]
+ 8002342:	f023 0370 	bic.w	r3, r3, #112	@ 0x70
+ 8002346:	f043 0357 	orr.w	r3, r3, #87	@ 0x57
+ 800234a:	e00f      	b.n	800236c <HAL_TIM_ConfigClockSource+0xb8>
+ 800234c:	f5b3 5f80 	cmp.w	r3, #4096	@ 0x1000
+ 8002350:	d00d      	beq.n	800236e <HAL_TIM_ConfigClockSource+0xba>
+ 8002352:	f5b3 5f00 	cmp.w	r3, #8192	@ 0x2000
+ 8002356:	d00c      	beq.n	8002372 <HAL_TIM_ConfigClockSource+0xbe>
+ 8002358:	2b70      	cmp	r3, #112	@ 0x70
+ 800235a:	d1cd      	bne.n	80022f8 <HAL_TIM_ConfigClockSource+0x44>
+ 800235c:	68cb      	ldr	r3, [r1, #12]
+ 800235e:	e9d1 2101 	ldrd	r2, r1, [r1, #4]
+ 8002362:	f7ff ff9d 	bl	80022a0 <TIM_ETR_SetConfig>
+ 8002366:	6883      	ldr	r3, [r0, #8]
+ 8002368:	f043 0377 	orr.w	r3, r3, #119	@ 0x77
+ 800236c:	6083      	str	r3, [r0, #8]
+ 800236e:	2200      	movs	r2, #0
+ 8002370:	e7c2      	b.n	80022f8 <HAL_TIM_ConfigClockSource+0x44>
+ 8002372:	68cb      	ldr	r3, [r1, #12]
+ 8002374:	e9d1 2101 	ldrd	r2, r1, [r1, #4]
+ 8002378:	f7ff ff92 	bl	80022a0 <TIM_ETR_SetConfig>
+ 800237c:	6883      	ldr	r3, [r0, #8]
+ 800237e:	f443 4380 	orr.w	r3, r3, #16384	@ 0x4000
+ 8002382:	e7f3      	b.n	800236c <HAL_TIM_ConfigClockSource+0xb8>
+ 8002384:	6a03      	ldr	r3, [r0, #32]
+ 8002386:	6a02      	ldr	r2, [r0, #32]
+ 8002388:	684d      	ldr	r5, [r1, #4]
+ 800238a:	f022 0210 	bic.w	r2, r2, #16
+ 800238e:	68c9      	ldr	r1, [r1, #12]
+ 8002390:	6202      	str	r2, [r0, #32]
+ 8002392:	6982      	ldr	r2, [r0, #24]
+ 8002394:	f023 03a0 	bic.w	r3, r3, #160	@ 0xa0
+ 8002398:	f422 4270 	bic.w	r2, r2, #61440	@ 0xf000
+ 800239c:	ea43 1305 	orr.w	r3, r3, r5, lsl #4
+ 80023a0:	ea42 3201 	orr.w	r2, r2, r1, lsl #12
+ 80023a4:	6182      	str	r2, [r0, #24]
+ 80023a6:	6203      	str	r3, [r0, #32]
+ 80023a8:	6883      	ldr	r3, [r0, #8]
+ 80023aa:	f023 0370 	bic.w	r3, r3, #112	@ 0x70
+ 80023ae:	f043 0367 	orr.w	r3, r3, #103	@ 0x67
+ 80023b2:	e7db      	b.n	800236c <HAL_TIM_ConfigClockSource+0xb8>
+ 80023b4:	684a      	ldr	r2, [r1, #4]
+ 80023b6:	68cd      	ldr	r5, [r1, #12]
+ 80023b8:	6a01      	ldr	r1, [r0, #32]
+ 80023ba:	6a03      	ldr	r3, [r0, #32]
+ 80023bc:	f021 010a 	bic.w	r1, r1, #10
+ 80023c0:	f023 0301 	bic.w	r3, r3, #1
+ 80023c4:	6203      	str	r3, [r0, #32]
+ 80023c6:	6983      	ldr	r3, [r0, #24]
+ 80023c8:	430a      	orrs	r2, r1
+ 80023ca:	f023 03f0 	bic.w	r3, r3, #240	@ 0xf0
+ 80023ce:	ea43 1305 	orr.w	r3, r3, r5, lsl #4
+ 80023d2:	6183      	str	r3, [r0, #24]
+ 80023d4:	6202      	str	r2, [r0, #32]
+ 80023d6:	6883      	ldr	r3, [r0, #8]
+ 80023d8:	f023 0370 	bic.w	r3, r3, #112	@ 0x70
+ 80023dc:	f043 0347 	orr.w	r3, r3, #71	@ 0x47
+ 80023e0:	e7c4      	b.n	800236c <HAL_TIM_ConfigClockSource+0xb8>
+ 80023e2:	4602      	mov	r2, r0
+ 80023e4:	e78e      	b.n	8002304 <HAL_TIM_ConfigClockSource+0x50>
+
+080023e6 <TIM_CCxChannelCmd>:
+ 80023e6:	b510      	push	{r4, lr}
+ 80023e8:	2401      	movs	r4, #1
+ 80023ea:	6a03      	ldr	r3, [r0, #32]
+ 80023ec:	f001 011f 	and.w	r1, r1, #31
+ 80023f0:	408c      	lsls	r4, r1
+ 80023f2:	ea23 0304 	bic.w	r3, r3, r4
+ 80023f6:	6203      	str	r3, [r0, #32]
+ 80023f8:	6a03      	ldr	r3, [r0, #32]
+ 80023fa:	408a      	lsls	r2, r1
+ 80023fc:	431a      	orrs	r2, r3
+ 80023fe:	6202      	str	r2, [r0, #32]
+ 8002400:	bd10      	pop	{r4, pc}
+	...
+
+08002404 <HAL_TIM_OC_Start>:
+ 8002404:	b508      	push	{r3, lr}
+ 8002406:	b929      	cbnz	r1, 8002414 <HAL_TIM_OC_Start+0x10>
+ 8002408:	f890 303e 	ldrb.w	r3, [r0, #62]	@ 0x3e
+ 800240c:	2b01      	cmp	r3, #1
+ 800240e:	d01d      	beq.n	800244c <HAL_TIM_OC_Start+0x48>
+ 8002410:	2001      	movs	r0, #1
+ 8002412:	e02e      	b.n	8002472 <HAL_TIM_OC_Start+0x6e>
+ 8002414:	2904      	cmp	r1, #4
+ 8002416:	d107      	bne.n	8002428 <HAL_TIM_OC_Start+0x24>
+ 8002418:	f890 303f 	ldrb.w	r3, [r0, #63]	@ 0x3f
+ 800241c:	2b01      	cmp	r3, #1
+ 800241e:	d1f7      	bne.n	8002410 <HAL_TIM_OC_Start+0xc>
+ 8002420:	2302      	movs	r3, #2
+ 8002422:	f880 303f 	strb.w	r3, [r0, #63]	@ 0x3f
+ 8002426:	e014      	b.n	8002452 <HAL_TIM_OC_Start+0x4e>
+ 8002428:	2908      	cmp	r1, #8
+ 800242a:	d107      	bne.n	800243c <HAL_TIM_OC_Start+0x38>
+ 800242c:	f890 3040 	ldrb.w	r3, [r0, #64]	@ 0x40
+ 8002430:	2b01      	cmp	r3, #1
+ 8002432:	d1ed      	bne.n	8002410 <HAL_TIM_OC_Start+0xc>
+ 8002434:	2302      	movs	r3, #2
+ 8002436:	f880 3040 	strb.w	r3, [r0, #64]	@ 0x40
+ 800243a:	e00a      	b.n	8002452 <HAL_TIM_OC_Start+0x4e>
+ 800243c:	f890 3041 	ldrb.w	r3, [r0, #65]	@ 0x41
+ 8002440:	2b01      	cmp	r3, #1
+ 8002442:	d1e5      	bne.n	8002410 <HAL_TIM_OC_Start+0xc>
+ 8002444:	2302      	movs	r3, #2
+ 8002446:	f880 3041 	strb.w	r3, [r0, #65]	@ 0x41
+ 800244a:	e002      	b.n	8002452 <HAL_TIM_OC_Start+0x4e>
+ 800244c:	2302      	movs	r3, #2
+ 800244e:	f880 303e 	strb.w	r3, [r0, #62]	@ 0x3e
+ 8002452:	6800      	ldr	r0, [r0, #0]
+ 8002454:	2201      	movs	r2, #1
+ 8002456:	f7ff ffc6 	bl	80023e6 <TIM_CCxChannelCmd>
+ 800245a:	4b0f      	ldr	r3, [pc, #60]	@ (8002498 <HAL_TIM_OC_Start+0x94>)
+ 800245c:	4298      	cmp	r0, r3
+ 800245e:	d009      	beq.n	8002474 <HAL_TIM_OC_Start+0x70>
+ 8002460:	f1b0 4f80 	cmp.w	r0, #1073741824	@ 0x40000000
+ 8002464:	d10b      	bne.n	800247e <HAL_TIM_OC_Start+0x7a>
+ 8002466:	6883      	ldr	r3, [r0, #8]
+ 8002468:	f003 0307 	and.w	r3, r3, #7
+ 800246c:	2b06      	cmp	r3, #6
+ 800246e:	d10d      	bne.n	800248c <HAL_TIM_OC_Start+0x88>
+ 8002470:	2000      	movs	r0, #0
+ 8002472:	bd08      	pop	{r3, pc}
+ 8002474:	6c43      	ldr	r3, [r0, #68]	@ 0x44
+ 8002476:	f443 4300 	orr.w	r3, r3, #32768	@ 0x8000
+ 800247a:	6443      	str	r3, [r0, #68]	@ 0x44
+ 800247c:	e7f3      	b.n	8002466 <HAL_TIM_OC_Start+0x62>
+ 800247e:	4b07      	ldr	r3, [pc, #28]	@ (800249c <HAL_TIM_OC_Start+0x98>)
+ 8002480:	4298      	cmp	r0, r3
+ 8002482:	d0f0      	beq.n	8002466 <HAL_TIM_OC_Start+0x62>
+ 8002484:	f503 6380 	add.w	r3, r3, #1024	@ 0x400
+ 8002488:	4298      	cmp	r0, r3
+ 800248a:	d0ec      	beq.n	8002466 <HAL_TIM_OC_Start+0x62>
+ 800248c:	6803      	ldr	r3, [r0, #0]
+ 800248e:	f043 0301 	orr.w	r3, r3, #1
+ 8002492:	6003      	str	r3, [r0, #0]
+ 8002494:	e7ec      	b.n	8002470 <HAL_TIM_OC_Start+0x6c>
+ 8002496:	bf00      	nop
+ 8002498:	40012c00 	.word	0x40012c00
+ 800249c:	40000400 	.word	0x40000400
+
+080024a0 <HAL_TIM_PWM_Start>:
+ 80024a0:	f7ff bfb0 	b.w	8002404 <HAL_TIM_OC_Start>
+
+080024a4 <HAL_TIMEx_MasterConfigSynchronization>:
+ 80024a4:	b530      	push	{r4, r5, lr}
+ 80024a6:	f890 303c 	ldrb.w	r3, [r0, #60]	@ 0x3c
+ 80024aa:	4602      	mov	r2, r0
+ 80024ac:	2b01      	cmp	r3, #1
+ 80024ae:	f04f 0002 	mov.w	r0, #2
+ 80024b2:	d022      	beq.n	80024fa <HAL_TIMEx_MasterConfigSynchronization+0x56>
+ 80024b4:	6813      	ldr	r3, [r2, #0]
+ 80024b6:	f882 003d 	strb.w	r0, [r2, #61]	@ 0x3d
+ 80024ba:	685c      	ldr	r4, [r3, #4]
+ 80024bc:	680d      	ldr	r5, [r1, #0]
+ 80024be:	f024 0470 	bic.w	r4, r4, #112	@ 0x70
+ 80024c2:	432c      	orrs	r4, r5
+ 80024c4:	6898      	ldr	r0, [r3, #8]
+ 80024c6:	605c      	str	r4, [r3, #4]
+ 80024c8:	4c0c      	ldr	r4, [pc, #48]	@ (80024fc <HAL_TIMEx_MasterConfigSynchronization+0x58>)
+ 80024ca:	42a3      	cmp	r3, r4
+ 80024cc:	d00a      	beq.n	80024e4 <HAL_TIMEx_MasterConfigSynchronization+0x40>
+ 80024ce:	f1b3 4f80 	cmp.w	r3, #1073741824	@ 0x40000000
+ 80024d2:	d007      	beq.n	80024e4 <HAL_TIMEx_MasterConfigSynchronization+0x40>
+ 80024d4:	f5a4 3494 	sub.w	r4, r4, #75776	@ 0x12800
+ 80024d8:	42a3      	cmp	r3, r4
+ 80024da:	d003      	beq.n	80024e4 <HAL_TIMEx_MasterConfigSynchronization+0x40>
+ 80024dc:	f504 6480 	add.w	r4, r4, #1024	@ 0x400
+ 80024e0:	42a3      	cmp	r3, r4
+ 80024e2:	d104      	bne.n	80024ee <HAL_TIMEx_MasterConfigSynchronization+0x4a>
+ 80024e4:	6849      	ldr	r1, [r1, #4]
+ 80024e6:	f020 0080 	bic.w	r0, r0, #128	@ 0x80
+ 80024ea:	4301      	orrs	r1, r0
+ 80024ec:	6099      	str	r1, [r3, #8]
+ 80024ee:	2301      	movs	r3, #1
+ 80024f0:	2000      	movs	r0, #0
+ 80024f2:	f882 303d 	strb.w	r3, [r2, #61]	@ 0x3d
+ 80024f6:	f882 003c 	strb.w	r0, [r2, #60]	@ 0x3c
+ 80024fa:	bd30      	pop	{r4, r5, pc}
+ 80024fc:	40012c00 	.word	0x40012c00
+
+08002500 <HAL_TIMEx_ConfigBreakDeadTime>:
+ 8002500:	f890 303c 	ldrb.w	r3, [r0, #60]	@ 0x3c
+ 8002504:	4602      	mov	r2, r0
+ 8002506:	2b01      	cmp	r3, #1
+ 8002508:	d01e      	beq.n	8002548 <HAL_TIMEx_ConfigBreakDeadTime+0x48>
+ 800250a:	68cb      	ldr	r3, [r1, #12]
+ 800250c:	6888      	ldr	r0, [r1, #8]
+ 800250e:	f423 7340 	bic.w	r3, r3, #768	@ 0x300
+ 8002512:	4303      	orrs	r3, r0
+ 8002514:	6848      	ldr	r0, [r1, #4]
+ 8002516:	f423 6380 	bic.w	r3, r3, #1024	@ 0x400
+ 800251a:	4303      	orrs	r3, r0
+ 800251c:	6808      	ldr	r0, [r1, #0]
+ 800251e:	f423 6300 	bic.w	r3, r3, #2048	@ 0x800
+ 8002522:	4303      	orrs	r3, r0
+ 8002524:	6908      	ldr	r0, [r1, #16]
+ 8002526:	f423 5380 	bic.w	r3, r3, #4096	@ 0x1000
+ 800252a:	4303      	orrs	r3, r0
+ 800252c:	6948      	ldr	r0, [r1, #20]
+ 800252e:	f423 5300 	bic.w	r3, r3, #8192	@ 0x2000
+ 8002532:	4303      	orrs	r3, r0
+ 8002534:	2000      	movs	r0, #0
+ 8002536:	69c9      	ldr	r1, [r1, #28]
+ 8002538:	f423 4380 	bic.w	r3, r3, #16384	@ 0x4000
+ 800253c:	430b      	orrs	r3, r1
+ 800253e:	6811      	ldr	r1, [r2, #0]
+ 8002540:	644b      	str	r3, [r1, #68]	@ 0x44
+ 8002542:	f882 003c 	strb.w	r0, [r2, #60]	@ 0x3c
+ 8002546:	4770      	bx	lr
+ 8002548:	2002      	movs	r0, #2
+ 800254a:	4770      	bx	lr
+
+0800254c <memset>:
+ 800254c:	4603      	mov	r3, r0
+ 800254e:	4402      	add	r2, r0
+ 8002550:	4293      	cmp	r3, r2
+ 8002552:	d100      	bne.n	8002556 <memset+0xa>
+ 8002554:	4770      	bx	lr
+ 8002556:	f803 1b01 	strb.w	r1, [r3], #1
+ 800255a:	e7f9      	b.n	8002550 <memset+0x4>
+
+0800255c <__libc_init_array>:
+ 800255c:	b570      	push	{r4, r5, r6, lr}
+ 800255e:	2600      	movs	r6, #0
+ 8002560:	4d0c      	ldr	r5, [pc, #48]	@ (8002594 <__libc_init_array+0x38>)
+ 8002562:	4c0d      	ldr	r4, [pc, #52]	@ (8002598 <__libc_init_array+0x3c>)
+ 8002564:	1b64      	subs	r4, r4, r5
+ 8002566:	10a4      	asrs	r4, r4, #2
+ 8002568:	42a6      	cmp	r6, r4
+ 800256a:	d109      	bne.n	8002580 <__libc_init_array+0x24>
+ 800256c:	f000 f81a 	bl	80025a4 <_init>
+ 8002570:	2600      	movs	r6, #0
+ 8002572:	4d0a      	ldr	r5, [pc, #40]	@ (800259c <__libc_init_array+0x40>)
+ 8002574:	4c0a      	ldr	r4, [pc, #40]	@ (80025a0 <__libc_init_array+0x44>)
+ 8002576:	1b64      	subs	r4, r4, r5
+ 8002578:	10a4      	asrs	r4, r4, #2
+ 800257a:	42a6      	cmp	r6, r4
+ 800257c:	d105      	bne.n	800258a <__libc_init_array+0x2e>
+ 800257e:	bd70      	pop	{r4, r5, r6, pc}
+ 8002580:	f855 3b04 	ldr.w	r3, [r5], #4
+ 8002584:	4798      	blx	r3
+ 8002586:	3601      	adds	r6, #1
+ 8002588:	e7ee      	b.n	8002568 <__libc_init_array+0xc>
+ 800258a:	f855 3b04 	ldr.w	r3, [r5], #4
+ 800258e:	4798      	blx	r3
+ 8002590:	3601      	adds	r6, #1
+ 8002592:	e7f2      	b.n	800257a <__libc_init_array+0x1e>
+ 8002594:	080025e8 	.word	0x080025e8
+ 8002598:	080025e8 	.word	0x080025e8
+ 800259c:	080025e8 	.word	0x080025e8
+ 80025a0:	080025ec 	.word	0x080025ec
+
+080025a4 <_init>:
+ 80025a4:	b5f8      	push	{r3, r4, r5, r6, r7, lr}
+ 80025a6:	bf00      	nop
+ 80025a8:	bcf8      	pop	{r3, r4, r5, r6, r7}
+ 80025aa:	bc08      	pop	{r3}
+ 80025ac:	469e      	mov	lr, r3
+ 80025ae:	4770      	bx	lr
+
+080025b0 <_fini>:
+ 80025b0:	b5f8      	push	{r3, r4, r5, r6, r7, lr}
+ 80025b2:	bf00      	nop
+ 80025b4:	bcf8      	pop	{r3, r4, r5, r6, r7}
+ 80025b6:	bc08      	pop	{r3}
+ 80025b8:	469e      	mov	lr, r3
+ 80025ba:	4770      	bx	lr
