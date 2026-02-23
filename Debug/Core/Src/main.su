@@ -1,4 +1,10 @@
-../Core/Src/main.c:67:17:MT6701_ReadRaw14	32	static
-../Core/Src/main.c:89:5:main	16	static
-../Core/Src/main.c:171:6:SystemClock_Config	88	static
-../Core/Src/main.c:221:6:Error_Handler	4	static,ignoring_inline_asm
+../Core/Src/main.c:101:6:HAL_TIM_IC_CaptureCallback	16	static
+../Core/Src/main.c:134:17:MT6701_ReadRaw14	32	static
+../Core/Src/main.c:151:14:Setpoint_To_Deg	16	static
+../Core/Src/main.c:160:14:Update_PID	40	static
+../Core/Src/main.c:191:13:FOC_SetDuty	72	static
+../Core/Src/main.c:221:16:Read_Hall	16	static
+../Core/Src/main.c:229:14:Hall_To_Angle	16	static
+../Core/Src/main.c:248:5:main	16	static
+../Core/Src/main.c:367:6:SystemClock_Config	88	static
+../Core/Src/main.c:416:6:Error_Handler	4	static,ignoring_inline_asm

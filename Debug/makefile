@@ -1,6 +1,6 @@
 ################################################################################
 # Automatically-generated file. Do not edit!
-# Toolchain: GNU Tools for STM32 (12.3.rel1)
+# Toolchain: GNU Tools for STM32 (13.3.rel1)
 ################################################################################
 
 -include ../makefile.init
@@ -60,8 +60,8 @@ all: main-build
 main-build: DHS110.elf secondary-outputs
 
 # Tool invocations
-DHS110.elf DHS110.map: $(OBJS) $(USER_OBJS) C:\Users\Goli\STM32CubeIDE\workspace_1.15.0\DHS110\STM32F103C8TX_FLASH.ld makefile objects.list $(OPTIONAL_TOOL_DEPS)
-	arm-none-eabi-gcc -o "DHS110.elf" @"objects.list" $(USER_OBJS) $(LIBS) -mcpu=cortex-m3 -T"C:\Users\Goli\STM32CubeIDE\workspace_1.15.0\DHS110\STM32F103C8TX_FLASH.ld" --specs=nosys.specs -Wl,-Map="DHS110.map" -Wl,--gc-sections -static --specs=nano.specs -mfloat-abi=soft -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+DHS110.elf DHS110.map: $(OBJS) $(USER_OBJS) C:\Users\Tavan\STM32CubeIDE\workspace_1.19.0\DHS110\STM32F103C8TX_FLASH.ld makefile objects.list $(OPTIONAL_TOOL_DEPS)
+	arm-none-eabi-gcc -o "DHS110.elf" @"objects.list" $(USER_OBJS) $(LIBS) -mcpu=cortex-m3 -T"C:\Users\Tavan\STM32CubeIDE\workspace_1.19.0\DHS110\STM32F103C8TX_FLASH.ld" --specs=nosys.specs -Wl,-Map="DHS110.map" -Wl,--gc-sections -static --specs=nano.specs -mfloat-abi=soft -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
 	@echo 'Finished building target: $@'
 	@echo ' '
 
